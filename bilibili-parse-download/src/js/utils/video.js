@@ -1,4 +1,4 @@
-import { videoQualityMap } from '../ui/config'
+import { videoQualityMap } from '../ui/config-data'
 import { user } from '../user'
 import { Bangumi, Cheese, Video, VideoBase, VideoFestival, VideoList } from './video-base'
 

@@ -26,171 +26,123 @@
 /******/ (function() { // webpackBootstrap
 /******/ 	"use strict";
 /*!**************************************!*\
-  !*** ./src/js/index.js + 27 modules ***!
+  !*** ./src/js/index.js + 28 modules ***!
   \**************************************/
 
-;// ./src/js/user.js
+;// ./src/js/store.js
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
 function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r; if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) { var i = r.call(t, e || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === e ? String : Number)(t); }
-;
-var User = /*#__PURE__*/function () {
-  function User() {
-    _classCallCheck(this, User);
-    this.is_login = false;
-    this.vip_status = 0;
-    this.mid = '';
-    this.uname = '';
-    this.has_init = false;
-    this.lazyInit();
+var Store = /*#__PURE__*/function () {
+  function Store() {
+    _classCallCheck(this, Store);
+    this.prefix = 'bp_';
   }
-  _createClass(User, [{
-    key: "needReplace",
-    value: function needReplace() {
-      return !this.is_login || !this.vip_status && video.base().needVip();
-    }
-  }, {
-    key: "isVIP",
-    value: function isVIP() {
-      return this.vip_status === 1;
-    }
-  }, {
-    key: "lazyInit",
-    value: function lazyInit(last_init) {
-      if (!this.has_init) {
-        if (window.__BILI_USER_INFO__) {
-          this.is_login = window.__BILI_USER_INFO__.isLogin;
-          this.vip_status = window.__BILI_USER_INFO__.vipStatus;
-          this.mid = window.__BILI_USER_INFO__.mid || '';
-          this.uname = window.__BILI_USER_INFO__.uname || '';
-        } else if (window.__BiliUser__) {
-          this.is_login = window.__BiliUser__.isLogin;
-          if (window.__BiliUser__.cache) {
-            this.vip_status = window.__BiliUser__.cache.data.vipStatus;
-            this.mid = window.__BiliUser__.cache.data.mid || '';
-            this.uname = window.__BiliUser__.cache.data.uname || '';
-          } else {
-            this.vip_status = 0;
-            this.mid = '';
-            this.uname = '';
-          }
-        }
-        this.has_init = last_init;
-      }
-    }
-  }]);
-  return User;
-}();
-var user = new User();
-;// ./src/js/utils/cache.js
-function cache_typeof(o) { "@babel/helpers - typeof"; return cache_typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, cache_typeof(o); }
-function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
-function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) { n[e] = r[e]; } return n; }
-function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0) { ; } } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
-function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-function cache_classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
-function cache_defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, cache_toPropertyKey(o.key), o); } }
-function cache_createClass(e, r, t) { return r && cache_defineProperties(e.prototype, r), t && cache_defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
-function _defineProperty(e, r, t) { return (r = cache_toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function cache_toPropertyKey(t) { var i = cache_toPrimitive(t, "string"); return "symbol" == cache_typeof(i) ? i : i + ""; }
-function cache_toPrimitive(t, e) { if ("object" != cache_typeof(t) || !t) return t; var r; if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) { var i = r.call(t, e || "default"); if ("object" != cache_typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === e ? String : Number)(t); }
-var CacheFactory = /*#__PURE__*/function () {
-  function CacheFactory() {
-    cache_classCallCheck(this, CacheFactory);
-  }
-  cache_createClass(CacheFactory, null, [{
-    key: "get",
-    value: function get() {
-      var name = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'default';
-      var cache = new Cache(); // for code
-      if (CacheFactory.map[name] instanceof Cache) {
-        cache = CacheFactory.map[name];
-      } else {
-        CacheFactory.map[name] = cache;
-      }
-      return cache;
-    }
-  }, {
-    key: "setValue",
-    value: function setValue() {
-      var key = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
-      var value = arguments.length > 1 ? arguments[1] : undefined;
-      var _key$split = key.split('.', 2),
-        _key$split2 = _slicedToArray(_key$split, 2),
-        cacheName = _key$split2[0],
-        cacheKey = _key$split2[1];
-      if (!cacheName || !cacheKey) {
-        return;
-      }
-      var cache = CacheFactory.get(cacheName);
-      if (cache instanceof Cache) {
-        cache.set(cacheKey, value);
-      }
-    }
-  }, {
-    key: "getValue",
-    value: function getValue() {
-      var key = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
-      var _key$split3 = key.split('.', 2),
-        _key$split4 = _slicedToArray(_key$split3, 2),
-        cacheName = _key$split4[0],
-        cacheKey = _key$split4[1];
-      if (!cacheName || !cacheKey) {
-        return null;
-      }
-      var cache = CacheFactory.get(cacheName);
-      if (cache instanceof Cache) {
-        return cache.get(cacheKey);
-      }
-    }
-  }, {
-    key: "clear",
-    value: function clear(name) {
-      if (name) {
-        var cache = CacheFactory.map[name];
-        if (cache) {
-          cache.clear();
-        }
-      } else {
-        CacheFactory.map = {};
-      }
-    }
-  }]);
-  return CacheFactory;
-}();
-_defineProperty(CacheFactory, "map", {});
-var Cache = /*#__PURE__*/function () {
-  function Cache() {
-    cache_classCallCheck(this, Cache);
-    this.data = {};
-  }
-  cache_createClass(Cache, [{
+  _createClass(Store, [{
     key: "get",
     value: function get() {
       var key = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
-      return this.data[key];
+      return localStorage.getItem(this.prefix + key) || '';
     }
   }, {
     key: "set",
     value: function set() {
       var key = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
       var value = arguments.length > 1 ? arguments[1] : undefined;
-      this.data[key] = value;
-    }
-  }, {
-    key: "clear",
-    value: function clear() {
-      this.data = {};
+      localStorage.setItem(this.prefix + key, value);
     }
   }]);
-  return Cache;
+  return Store;
 }();
-/* harmony default export */ var cache = (CacheFactory);
+var store = new Store();
+;// ./src/js/ui/config-data.js
+var _document$head$innerH;
+
+var config = {
+  base_api: 'https://api.injahow.cn/bparse/',
+  request_type: 'auto',
+  format: 'mp4',
+  host_key: '0',
+  replace_force: '0',
+  download_type: 'web',
+  batch_download_type: 'rpc',
+  filename_template: '',
+  // rpc
+  rpc_domain: 'http://localhost',
+  rpc_port: '16800',
+  rpc_token: '',
+  rpc_path: '/jsonrpc',
+  rpc_dir: '',
+  // aria2
+  aria2c_connection_level: 'min',
+  aria2c_addition_parameters: '',
+  ariang_host: 'http://ariang.injahow.cn/',
+  ariang_dir: '',
+  download_api: 'http://localhost:16880/download',
+  download_api_secret: '',
+  auto_download: '0',
+  video_quality: '0',
+  danmaku_speed: '15',
+  danmaku_fontsize: '22',
+  show_ui_timeout: '8',
+  show_ui_confirm: '0',
+  show_ui_confirm_load_force: '0',
+  show_motrix_confirm: '0',
+  show_motrix_confirm_open_auto: '0',
+  video_list_auto_scroll_load: '0'
+};
+var defaultConfig = Object.assign({}, config); // 浅拷贝
+// 差量保存配置，供设置面板和批量下载弹窗共用
+function saveConfig() {
+  var config_str = {};
+  for (var key in defaultConfig) {
+    if (config[key] !== defaultConfig[key]) {
+      config_str[key] = config[key];
+    }
+  }
+  store.set('config_str', JSON.stringify(config_str));
+}
+var hostMap = {
+  local: ((_document$head$innerH = document.head.innerHTML.match(/up[\w-]+\.bilivideo\.com/)) === null || _document$head$innerH === void 0 ? void 0 : _document$head$innerH[0]) || '未发现本地CDN',
+  bd: 'upos-sz-mirrorbd.bilivideo.com',
+  ks3: 'upos-sz-mirrorks3.bilivideo.com',
+  ks3b: 'upos-sz-mirrorks3b.bilivideo.com',
+  ks3c: 'upos-sz-mirrorks3c.bilivideo.com',
+  ks32: 'upos-sz-mirrorks32.bilivideo.com',
+  kodo: 'upos-sz-mirrorkodo.bilivideo.com',
+  kodob: 'upos-sz-mirrorkodob.bilivideo.com',
+  cos: 'upos-sz-mirrorcos.bilivideo.com',
+  cosb: 'upos-sz-mirrorcosb.bilivideo.com',
+  bos: 'upos-sz-mirrorbos.bilivideo.com',
+  wcs: 'upos-sz-mirrorwcs.bilivideo.com',
+  wcsb: 'upos-sz-mirrorwcsb.bilivideo.com',
+  /* 不限CROS, 限制UA */
+  hw: 'upos-sz-mirrorhw.bilivideo.com',
+  hwb: 'upos-sz-mirrorhwb.bilivideo.com',
+  upbda2: 'upos-sz-upcdnbda2.bilivideo.com',
+  upws: 'upos-sz-upcdnws.bilivideo.com',
+  uptx: 'upos-sz-upcdntx.bilivideo.com',
+  uphw: 'upos-sz-upcdnhw.bilivideo.com',
+  js: 'upos-tf-all-js.bilivideo.com',
+  hk: 'cn-hk-eq-bcache-01.bilivideo.com',
+  akamai: 'upos-hz-mirrorakam.akamaized.net'
+};
+var videoQualityMap = {
+  127: '8K 超高清',
+  120: '4K 超高清',
+  116: '1080P 60帧',
+  112: '1080P 高码率',
+  80: '1080P 高清',
+  74: '720P 60帧',
+  64: '720P 准高清',
+  48: '720P 高清(MP4)',
+  32: '480P 清晰',
+  16: '360P 流畅'
+};
+
 ;// ./src/js/ui/scroll.js
 function show_scroll() {
   if ($('div#bp_config').is(':hidden') && $('div#message_box').is(':hidden')) {
@@ -205,13 +157,13 @@ var scroll_scroll = {
   hide: hide_scroll
 };
 ;// ./src/js/utils/html.js
-function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || html_unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
-function _arrayWithoutHoles(r) { if (Array.isArray(r)) return html_arrayLikeToArray(r); }
-function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = html_unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t.return || t.return(); } finally { if (u) throw o; } } }; }
-function html_unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return html_arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? html_arrayLikeToArray(r, a) : void 0; } }
-function html_arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) { n[e] = r[e]; } return n; }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t.return || t.return(); } finally { if (u) throw o; } } }; }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) { n[e] = r[e]; } return n; }
 // 消息内容按不可信处理：只留标签/属性白名单，移除脚本、事件处理器和危险 URL
 var ALLOWED_TAGS = new Set(['a', 'abbr', 'article', 'aside', 'b', 'blockquote', 'br', 'button', 'caption', 'code', 'dd', 'del', 'details', 'div', 'dl', 'dt', 'em', 'figcaption', 'figure', 'footer', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'hr', 'i', 'img', 'input', 'ins', 'kbd', 'label', 'li', 'main', 'mark', 'nav', 'ol', 'option', 'p', 'pre', 's', 'section', 'select', 'small', 'span', 'strong', 'sub', 'summary', 'sup', 'table', 'tbody', 'td', 'textarea', 'tfoot', 'th', 'thead', 'time', 'tr', 'u', 'ul']);
 
@@ -697,6 +649,1027 @@ function _ajax(obj) {
   });
 }
 
+;// ./src/js/utils/runtime-lib.js
+function runtime_lib_createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = runtime_lib_unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t.return || t.return(); } finally { if (u) throw o; } } }; }
+function runtime_lib_unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return runtime_lib_arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? runtime_lib_arrayLikeToArray(r, a) : void 0; } }
+function runtime_lib_arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) { n[e] = r[e]; } return n; }
+function runtime_lib_typeof(o) { "@babel/helpers - typeof"; return runtime_lib_typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, runtime_lib_typeof(o); }
+function _regeneratorRuntime() { "use strict"; var r = _regenerator(), e = r.m(_regeneratorRuntime), t = (Object.getPrototypeOf ? Object.getPrototypeOf(e) : e.__proto__).constructor; function n(r) { var e = "function" == typeof r && r.constructor; return !!e && (e === t || "GeneratorFunction" === (e.displayName || e.name)); } var o = { throw: 1, return: 2, break: 3, continue: 3 }; function a(r) { var e, t; return function (n) { e || (e = { stop: function stop() { return t(n.a, 2); }, catch: function _catch() { return n.v; }, abrupt: function abrupt(r, e) { return t(n.a, o[r], e); }, delegateYield: function delegateYield(r, o, a) { return e.resultName = o, t(n.d, _regeneratorValues(r), a); }, finish: function finish(r) { return t(n.f, r); } }, t = function t(r, _t, o) { n.p = e.prev, n.n = e.next; try { return r(_t, o); } finally { e.next = n.n; } }), e.resultName && (e[e.resultName] = n.v, e.resultName = void 0), e.sent = n.v, e.next = n.n; try { return r.call(this, e); } finally { n.p = e.prev, n.n = e.next; } }; } return (_regeneratorRuntime = function _regeneratorRuntime() { return { wrap: function wrap(e, t, n, o) { return r.w(a(e), t, n, o && o.reverse()); }, isGeneratorFunction: n, mark: r.m, awrap: function awrap(r, e) { return new _OverloadYield(r, e); }, AsyncIterator: _regeneratorAsyncIterator, async: function async(r, e, t, o, u) { return (n(e) ? _regeneratorAsyncGen : _regeneratorAsync)(a(r), e, t, o, u); }, keys: _regeneratorKeys, values: _regeneratorValues }; })(); }
+function _regeneratorValues(e) { if (null != e) { var t = e["function" == typeof Symbol && Symbol.iterator || "@@iterator"], r = 0; if (t) return t.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) return { next: function next() { return e && r >= e.length && (e = void 0), { value: e && e[r++], done: !e }; } }; } throw new TypeError(runtime_lib_typeof(e) + " is not iterable"); }
+function _regeneratorKeys(e) { var n = Object(e), r = []; for (var t in n) { r.unshift(t); } return function e() { for (; r.length;) { if ((t = r.pop()) in n) return e.value = t, e.done = !1, e; } return e.done = !0, e; }; }
+function _regeneratorAsync(n, e, r, t, o) { var a = _regeneratorAsyncGen(n, e, r, t, o); return a.next().then(function (n) { return n.done ? n.value : a.next(); }); }
+function _regeneratorAsyncGen(r, e, t, o, n) { return new _regeneratorAsyncIterator(_regenerator().w(r, e, t, o), n || Promise); }
+function _regeneratorAsyncIterator(t, e) { function n(r, o, i, f) { try { var c = t[r](o), u = c.value; return u instanceof _OverloadYield ? e.resolve(u.v).then(function (t) { n("next", t, i, f); }, function (t) { n("throw", t, i, f); }) : e.resolve(u).then(function (t) { c.value = t, i(c); }, function (t) { return n("throw", t, i, f); }); } catch (t) { f(t); } } var r; this.next || (_regeneratorDefine2(_regeneratorAsyncIterator.prototype), _regeneratorDefine2(_regeneratorAsyncIterator.prototype, "function" == typeof Symbol && Symbol.asyncIterator || "@asyncIterator", function () { return this; })), _regeneratorDefine2(this, "_invoke", function (t, o, i) { function f() { return new e(function (e, r) { n(t, i, e, r); }); } return r = r ? r.then(f, f) : f(); }, !0); }
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? (c > 1 && (G.n = c < 3 ? -1 : u), d(c, u)) : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i.return) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function _OverloadYield(e, d) { this.v = e, this.k = d; }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function runtime_lib_classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function runtime_lib_defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, runtime_lib_toPropertyKey(o.key), o); } }
+function runtime_lib_createClass(e, r, t) { return r && runtime_lib_defineProperties(e.prototype, r), t && runtime_lib_defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function runtime_lib_toPropertyKey(t) { var i = runtime_lib_toPrimitive(t, "string"); return "symbol" == runtime_lib_typeof(i) ? i : i + ""; }
+function runtime_lib_toPrimitive(t, e) { if ("object" != runtime_lib_typeof(t) || !t) return t; var r; if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) { var i = r.call(t, e || "default"); if ("object" != runtime_lib_typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === e ? String : Number)(t); }
+;
+var RuntimeLib = /*#__PURE__*/function () {
+  function RuntimeLib(config) {
+    runtime_lib_classCallCheck(this, RuntimeLib);
+    this.config = config;
+    this.moduleAsync;
+    this.anyResolved = false;
+  }
+  runtime_lib_createClass(RuntimeLib, [{
+    key: "getModulePromise",
+    value: function getModulePromise() {
+      var _this = this;
+      var _this$config = this.config,
+        urls = _this$config.urls,
+        getModule = _this$config.getModule;
+      var errs = [];
+      if (!urls || !urls.length) {
+        return Promise.reject(new Error('No urls provided'));
+      }
+      return new Promise(function (resolve, reject) {
+        var i = 0;
+        urls.forEach(function (url) {
+          // 延时并发
+          setTimeout(/*#__PURE__*/_asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+            var code;
+            return _regeneratorRuntime().wrap(function _callee$(_context) {
+              while (1) {
+                switch (_context.prev = _context.next) {
+                  case 0:
+                    _context.prev = 0;
+                    if (!_this.anyResolved) {
+                      _context.next = 3;
+                      break;
+                    }
+                    return _context.abrupt("return");
+                  case 3:
+                    console.log("[Runtime Library] Start download from ".concat(url));
+                    _context.next = 6;
+                    return _ajax({
+                      url: url,
+                      type: 'GET',
+                      dataType: 'text',
+                      cache: true
+                    });
+                  case 6:
+                    code = _context.sent;
+                    if (!_this.anyResolved) {
+                      _context.next = 9;
+                      break;
+                    }
+                    return _context.abrupt("return");
+                  case 9:
+                    console.log("[Runtime Library] Downloaded from ".concat(url, " , length = ").concat(code.length));
+                    _this.anyResolved = true;
+                    resolve(code);
+                    _context.next = 20;
+                    break;
+                  case 14:
+                    _context.prev = 14;
+                    _context.t0 = _context["catch"](0);
+                    if (!_this.anyResolved) {
+                      _context.next = 18;
+                      break;
+                    }
+                    return _context.abrupt("return");
+                  case 18:
+                    errs.push({
+                      url: url,
+                      err: _context.t0
+                    });
+                    if (--i === 0) {
+                      console.error(errs);
+                      reject(errs);
+                    }
+                  case 20:
+                  case "end":
+                    return _context.stop();
+                }
+              }
+            }, _callee, null, [[0, 14]]);
+          })), i++ * 1000);
+        });
+      });
+    }
+  }]);
+  return RuntimeLib;
+}(); // for unpkg & jsdelivr
+var filename_npm_mapping = {
+  'jszip.min.js': 'dist/jszip.min.js',
+  'flv.min.js': 'dist/flv.min.js',
+  'DPlayer.min.js': 'dist/DPlayer.min.js'
+};
+var cdn_supports_mapping = {
+  '@ffmpeg/ffmpeg': ['unpkg', 'jsdelivr']
+};
+var cdn_map = {
+  cloudflare: function cloudflare(name, ver, filename) {
+    return "https://cdnjs.cloudflare.com/ajax/libs/".concat(name, "/").concat(ver, "/").concat(filename);
+  },
+  unpkg: function unpkg(name, ver, filename) {
+    filename = filename_npm_mapping[filename] || filename;
+    return "https://unpkg.com/".concat(name, "@").concat(ver, "/").concat(filename);
+  },
+  jsdelivr: function jsdelivr(name, ver, filename) {
+    filename = filename_npm_mapping[filename] || filename;
+    return "https://cdn.jsdelivr.net/npm/".concat(name, "@").concat(ver, "/").concat(filename);
+  },
+  staticfile: function staticfile(name, ver, filename) {
+    return "https://cdn.staticfile.org/".concat(name, "/").concat(ver, "/").concat(filename);
+  },
+  bootcdn: function bootcdn(name, ver, filename) {
+    return "https://cdn.bootcdn.net/ajax/libs/".concat(name, "/").concat(ver, "/").concat(filename);
+  }
+};
+var urls = function urls(_ref2) {
+  var name = _ref2.name,
+    ver = _ref2.ver,
+    filename = _ref2.filename,
+    cdn_keys = _ref2.cdn_keys;
+  var supports = cdn_supports_mapping[name];
+  if (supports) {
+    cdn_keys = cdn_keys ? cdn_keys.filter(function (key) {
+      return key in cdn_map && supports.includes(key);
+    }) : supports.filter(function (key) {
+      return key in cdn_map;
+    });
+  } else {
+    cdn_keys = cdn_keys ? cdn_keys.filter(function (key) {
+      return key in cdn_map;
+    }) : Object.keys(cdn_map);
+  }
+  return cdn_keys.map(function (k) {
+    return cdn_map[k](name, ver, filename);
+  });
+};
+
+// iframe隔离加载（部分不兼容）
+var runtime_div = document.createElement('div');
+runtime_div.id = 'bp_runtime_div';
+runtime_div.style.display = 'none';
+if (!document.getElementById(runtime_div.id)) {
+  document.body.appendChild(runtime_div);
+}
+var iframeInvoke = function iframeInvoke(scripts, getModules) {
+  console.log('[Runtime Library] iframe invoke scripts, size =', scripts.length);
+  // ! html
+  var scriptTags = scripts.map(function (code) {
+    return "<script>".concat(code, "</script>");
+  }).join('');
+  var html = "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><title>Runtime Library</title></head><body>".concat(scriptTags, "</body></html>");
+  var blobUrl = URL.createObjectURL(new Blob([html], {
+    type: 'text/html'
+  }));
+  var iframe = document.createElement('iframe');
+  var clearIframe = function clearIframe() {
+    clearTimeout(timeoutId);
+    URL.revokeObjectURL(blobUrl);
+    // iframe.remove()
+  };
+  var timeoutId = setTimeout(function () {
+    // 超时处理
+    console.error('[Runtime Library] Script loading timed out');
+    clearIframe();
+  }, 10000);
+  iframe.src = blobUrl;
+  iframe.onload = function () {
+    console.log('[Runtime Library] Script loaded in iframe');
+    var _iterator = runtime_lib_createForOfIteratorHelper(getModules),
+      _step;
+    try {
+      for (_iterator.s(); !(_step = _iterator.n()).done;) {
+        var getModule = _step.value;
+        try {
+          getModule(iframe.contentWindow);
+        } catch (err) {
+          console.error('[Runtime Library] Error in getModule:', err);
+        }
+      }
+    } catch (err) {
+      _iterator.e(err);
+    } finally {
+      _iterator.f();
+    }
+    clearIframe();
+  };
+  iframe.onerror = function () {
+    console.error('[Runtime Library] Failed to load script in iframe');
+    clearIframe();
+  };
+  runtime_div.appendChild(iframe);
+};
+var count = 0;
+var scripts = [],
+  getModules = [];
+var initIframe = function initIframe(name, ver, filename, getModule) {
+  count++;
+  new RuntimeLib({
+    urls: urls({
+      name: name,
+      ver: ver,
+      filename: filename
+    }),
+    getModule: getModule
+  }).getModulePromise().then(function (script) {
+    scripts.push(script);
+    getModules.push(getModule);
+  }).catch(function (err) {
+    console.error("[Runtime Library] Failed to load ".concat(name, " from CDN"), err);
+  }).finally(function () {
+    if (--count === 0) {
+      iframeInvoke(scripts, getModules);
+      console.log('[Runtime Library] iframe invoke complete');
+    }
+  });
+};
+var initLocal = function initLocal(name, ver, filename, getModule, handleScript) {
+  handleScript = handleScript || function (script) {
+    return script;
+  };
+  try {
+    _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+      var script, blob, blob_url, script_tag;
+      return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+        while (1) {
+          switch (_context2.prev = _context2.next) {
+            case 0:
+              _context2.next = 2;
+              return new RuntimeLib({
+                urls: urls({
+                  name: name,
+                  ver: ver,
+                  filename: filename
+                }),
+                getModule: getModule
+              }).getModulePromise();
+            case 2:
+              script = _context2.sent;
+              _context2.t0 = Blob;
+              _context2.next = 6;
+              return handleScript(script);
+            case 6:
+              _context2.t1 = _context2.sent;
+              _context2.t2 = [_context2.t1];
+              _context2.t3 = {
+                type: 'text/javascript'
+              };
+              blob = new _context2.t0(_context2.t2, _context2.t3);
+              blob_url = URL.createObjectURL(blob);
+              script_tag = document.createElement('script');
+              script_tag.src = blob_url;
+              script_tag.onload = function () {
+                console.log("[Runtime Library] Loaded ".concat(name, " from local"));
+                getModule(window);
+                URL.revokeObjectURL(blob_url);
+              };
+              script_tag.onerror = function () {
+                console.error("[Runtime Library] Failed to load ".concat(name, " from local"));
+                URL.revokeObjectURL(blob_url);
+              };
+              runtime_div.appendChild(script_tag);
+            case 16:
+            case "end":
+              return _context2.stop();
+          }
+        }
+      }, _callee2);
+    }))();
+  } catch (err) {
+    console.error("[Runtime Library] Failed to load ".concat(name, " from local"), err);
+  }
+};
+var JSZip;
+initLocal('jszip', '3.10.0', 'jszip.min.js', function (w) {
+  return JSZip = w.JSZip;
+});
+var flvjs;
+initLocal('flv.js', '1.6.2', 'flv.min.js', function (w) {
+  return flvjs = w.flvjs;
+});
+var DPlayer;
+initLocal('dplayer', '1.26.0', 'DPlayer.min.js', function (w) {
+  return DPlayer = w.DPlayer;
+}, function (script) {
+  return script.replace('"About author"', '"About DIYgod"');
+});
+var QRCode;
+initLocal('qrcodejs', '1.0.0', 'qrcode.min.js', function (w) {
+  return QRCode = w.QRCode;
+});
+var md5;
+initLocal('blueimp-md5', '2.19.0', 'js/md5.min.js', function (w) {
+  return md5 = w.md5;
+});
+var FFmpegWASM;
+initLocal('@ffmpeg/ffmpeg', '0.12.15', 'dist/umd/ffmpeg.js', function (w) {
+  return FFmpegWASM = w.FFmpegWASM;
+}, function (script) {
+  return script.replace('new URL(e.p+e.u(814),e.b)', "r.workerLoadURL");
+});
+;// ./src/js/utils/cookie.js
+function getCookie(cookieName) {
+  var cookieList = document.cookie.split(';');
+  for (var i = 0; i < cookieList.length; ++i) {
+    var arr = cookieList[i].split('=');
+    if (cookieName === arr[0].trim()) {
+      return arr[1];
+    }
+  }
+  return null;
+}
+
+;// ./src/js/utils/common.js
+function common_typeof(o) { "@babel/helpers - typeof"; return common_typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, common_typeof(o); }
+function common_regeneratorRuntime() { "use strict"; var r = common_regenerator(), e = r.m(common_regeneratorRuntime), t = (Object.getPrototypeOf ? Object.getPrototypeOf(e) : e.__proto__).constructor; function n(r) { var e = "function" == typeof r && r.constructor; return !!e && (e === t || "GeneratorFunction" === (e.displayName || e.name)); } var o = { throw: 1, return: 2, break: 3, continue: 3 }; function a(r) { var e, t; return function (n) { e || (e = { stop: function stop() { return t(n.a, 2); }, catch: function _catch() { return n.v; }, abrupt: function abrupt(r, e) { return t(n.a, o[r], e); }, delegateYield: function delegateYield(r, o, a) { return e.resultName = o, t(n.d, common_regeneratorValues(r), a); }, finish: function finish(r) { return t(n.f, r); } }, t = function t(r, _t, o) { n.p = e.prev, n.n = e.next; try { return r(_t, o); } finally { e.next = n.n; } }), e.resultName && (e[e.resultName] = n.v, e.resultName = void 0), e.sent = n.v, e.next = n.n; try { return r.call(this, e); } finally { n.p = e.prev, n.n = e.next; } }; } return (common_regeneratorRuntime = function _regeneratorRuntime() { return { wrap: function wrap(e, t, n, o) { return r.w(a(e), t, n, o && o.reverse()); }, isGeneratorFunction: n, mark: r.m, awrap: function awrap(r, e) { return new common_OverloadYield(r, e); }, AsyncIterator: common_regeneratorAsyncIterator, async: function async(r, e, t, o, u) { return (n(e) ? common_regeneratorAsyncGen : common_regeneratorAsync)(a(r), e, t, o, u); }, keys: common_regeneratorKeys, values: common_regeneratorValues }; })(); }
+function common_regeneratorValues(e) { if (null != e) { var t = e["function" == typeof Symbol && Symbol.iterator || "@@iterator"], r = 0; if (t) return t.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) return { next: function next() { return e && r >= e.length && (e = void 0), { value: e && e[r++], done: !e }; } }; } throw new TypeError(common_typeof(e) + " is not iterable"); }
+function common_regeneratorKeys(e) { var n = Object(e), r = []; for (var t in n) { r.unshift(t); } return function e() { for (; r.length;) { if ((t = r.pop()) in n) return e.value = t, e.done = !1, e; } return e.done = !0, e; }; }
+function common_regeneratorAsync(n, e, r, t, o) { var a = common_regeneratorAsyncGen(n, e, r, t, o); return a.next().then(function (n) { return n.done ? n.value : a.next(); }); }
+function common_regeneratorAsyncGen(r, e, t, o, n) { return new common_regeneratorAsyncIterator(common_regenerator().w(r, e, t, o), n || Promise); }
+function common_regeneratorAsyncIterator(t, e) { function n(r, o, i, f) { try { var c = t[r](o), u = c.value; return u instanceof common_OverloadYield ? e.resolve(u.v).then(function (t) { n("next", t, i, f); }, function (t) { n("throw", t, i, f); }) : e.resolve(u).then(function (t) { c.value = t, i(c); }, function (t) { return n("throw", t, i, f); }); } catch (t) { f(t); } } var r; this.next || (common_regeneratorDefine2(common_regeneratorAsyncIterator.prototype), common_regeneratorDefine2(common_regeneratorAsyncIterator.prototype, "function" == typeof Symbol && Symbol.asyncIterator || "@asyncIterator", function () { return this; })), common_regeneratorDefine2(this, "_invoke", function (t, o, i) { function f() { return new e(function (e, r) { n(t, i, e, r); }); } return r = r ? r.then(f, f) : f(); }, !0); }
+function common_regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return common_regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? (c > 1 && (G.n = c < 3 ? -1 : u), d(c, u)) : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i.return) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (common_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, common_regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, common_regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), common_regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", common_regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), common_regeneratorDefine2(u), common_regeneratorDefine2(u, o, "Generator"), common_regeneratorDefine2(u, n, function () { return this; }), common_regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (common_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function common_regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } common_regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { common_regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, common_regeneratorDefine2(e, r, n, t); }
+function common_OverloadYield(e, d) { this.v = e, this.k = d; }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || common_unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function common_unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return common_arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? common_arrayLikeToArray(r, a) : void 0; } }
+function common_arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) { n[e] = r[e]; } return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0) { ; } } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = common_toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function common_toPropertyKey(t) { var i = common_toPrimitive(t, "string"); return "symbol" == common_typeof(i) ? i : i + ""; }
+function common_toPrimitive(t, e) { if ("object" != common_typeof(t) || !t) return t; var r; if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) { var i = r.call(t, e || "default"); if ("object" != common_typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === e ? String : Number)(t); }
+function common_asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function common_asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { common_asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { common_asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+;
+
+/**
+ * 获取文件并返回 Blob URL
+ * @param {string} url - 文件 URL
+ * @param {string} mimeType - 文件的 MIME 类型
+ * @returns {Promise<string>} - BlobURL
+ */
+function toBlobURL(_x, _x2) {
+  return _toBlobURL.apply(this, arguments);
+}
+/**
+ * 使用浏览器a标签下载 Blob URL
+ * @param {string} blobUrl - Blob URL
+ * @param {string} downloadname - 含后缀的文件名
+ */
+function _toBlobURL() {
+  _toBlobURL = common_asyncToGenerator(/*#__PURE__*/common_regeneratorRuntime().mark(function _callee(url, mimeType) {
+    var response, errorMsg, buffer, blob, blobUrl;
+    return common_regeneratorRuntime().wrap(function _callee$(_context) {
+      while (1) {
+        switch (_context.prev = _context.next) {
+          case 0:
+            console.log("toBlobURL: Fetching ".concat(url));
+            _context.next = 3;
+            return fetch(url);
+          case 3:
+            response = _context.sent;
+            if (response.ok) {
+              _context.next = 8;
+              break;
+            }
+            errorMsg = "toBlobURL: Failed to fetch ".concat(url, ": ").concat(response.status, " ").concat(response.statusText);
+            console.error(errorMsg);
+            throw new Error(errorMsg);
+          case 8:
+            _context.next = 10;
+            return response.arrayBuffer();
+          case 10:
+            buffer = _context.sent;
+            blob = new Blob([buffer], {
+              type: mimeType
+            });
+            blobUrl = URL.createObjectURL(blob);
+            console.log("toBlobURL: Created Blob URL for ".concat(url));
+            return _context.abrupt("return", blobUrl);
+          case 15:
+          case "end":
+            return _context.stop();
+        }
+      }
+    }, _callee);
+  }));
+  return _toBlobURL.apply(this, arguments);
+}
+function downloadBlobURL(blobUrl, downloadname) {
+  var a = document.createElement('a');
+  a.href = blobUrl;
+  a.download = downloadname;
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function () {
+    return URL.revokeObjectURL(blobUrl);
+  }, 100);
+}
+
+/**
+ * 使用浏览器a标签下载 Blob 对象
+ * @param {Blob} blob - Blob 对象
+ * @param {string} downloadname - 含后缀的文件名
+ */
+function downloadBlob(blob, downloadname) {
+  var blobUrl = URL.createObjectURL(blob);
+  downloadBlobURL(blobUrl, downloadname);
+}
+
+/**
+ * 下载文件
+ * @param {string} url - 文件 URL
+ * @returns {Promise<Uint8Array>} - 获取的文件数据
+ */
+function fetchFile(_x3) {
+  return _fetchFile.apply(this, arguments);
+}
+/**
+ * 带进度下载文件
+ * @param {string} url - 文件 URL
+ * @param {Object} options - 配置选项
+ * @param {Function} [options.onProgress] - 进度回调函数，接收 (loaded: number, total: number) 两个参数
+ * @param {AbortSignal} [options.signal] - 可选的 AbortSignal，用于取消请求（来自 AbortController.signal）
+ * @returns {Promise<Uint8Array>} 下载的数据
+ */
+function _fetchFile() {
+  _fetchFile = common_asyncToGenerator(/*#__PURE__*/common_regeneratorRuntime().mark(function _callee2(url) {
+    var resp, buffer;
+    return common_regeneratorRuntime().wrap(function _callee2$(_context2) {
+      while (1) {
+        switch (_context2.prev = _context2.next) {
+          case 0:
+            _context2.next = 2;
+            return fetch(url);
+          case 2:
+            resp = _context2.sent;
+            _context2.next = 5;
+            return resp.arrayBuffer();
+          case 5:
+            buffer = _context2.sent;
+            return _context2.abrupt("return", new Uint8Array(buffer));
+          case 7:
+          case "end":
+            return _context2.stop();
+        }
+      }
+    }, _callee2);
+  }));
+  return _fetchFile.apply(this, arguments);
+}
+function fetchFileWithProgress(_x4, _x5) {
+  return _fetchFileWithProgress.apply(this, arguments);
+}
+/**
+ * 将字节大小格式化为可读的字符串（自动选择单位）
+ * @param {number} bytes - 字节数
+ * @param {number} [decimalPlaces=2] - 小数位数
+ * @returns {string} 格式化后的大小，如 "1.23 GB"
+ */
+function _fetchFileWithProgress() {
+  _fetchFileWithProgress = common_asyncToGenerator(/*#__PURE__*/common_regeneratorRuntime().mark(function _callee3(url, _ref) {
+    var onProgress, signal, res, contentLength, total, reader, loaded, chunks, _yield$reader$read, done, value, dataArray, pos, _i, _chunks, chunk;
+    return common_regeneratorRuntime().wrap(function _callee3$(_context3) {
+      while (1) {
+        switch (_context3.prev = _context3.next) {
+          case 0:
+            onProgress = _ref.onProgress, signal = _ref.signal;
+            _context3.next = 3;
+            return fetch(url, {
+              signal: signal
+            });
+          case 3:
+            res = _context3.sent;
+            if (res.body) {
+              _context3.next = 6;
+              break;
+            }
+            throw new Error('URL下载失败: ' + url);
+          case 6:
+            contentLength = res.headers.get('content-length');
+            total = contentLength ? parseInt(contentLength, 10) : 0;
+            reader = res.body.getReader();
+            loaded = 0;
+            chunks = [];
+          case 11:
+            if (false) // removed by dead control flow
+{}
+            _context3.next = 14;
+            return reader.read();
+          case 14:
+            _yield$reader$read = _context3.sent;
+            done = _yield$reader$read.done;
+            value = _yield$reader$read.value;
+            if (value) {
+              chunks.push(value);
+              loaded += value.length;
+              // 调用进度回调
+              if (onProgress) {
+                onProgress(loaded, total);
+              }
+            }
+            if (!done) {
+              _context3.next = 20;
+              break;
+            }
+            return _context3.abrupt("break", 22);
+          case 20:
+            _context3.next = 11;
+            break;
+          case 22:
+            // 合并 chunk
+            dataArray = new Uint8Array(loaded);
+            pos = 0;
+            for (_i = 0, _chunks = chunks; _i < _chunks.length; _i++) {
+              chunk = _chunks[_i];
+              dataArray.set(chunk, pos);
+              pos += chunk.length;
+            }
+            return _context3.abrupt("return", dataArray);
+          case 26:
+          case "end":
+            return _context3.stop();
+        }
+      }
+    }, _callee3);
+  }));
+  return _fetchFileWithProgress.apply(this, arguments);
+}
+function prettyBytes(bytes) {
+  var decimalPlaces = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 2;
+  if (bytes === 0) return '0 B';
+  var units = ['B', 'KB', 'MB', 'GB', 'TB'];
+  var size = bytes;
+  var unitIndex = 0;
+  while (size >= 1024 && unitIndex < units.length - 1) {
+    size /= 1024;
+    unitIndex++;
+  }
+  // 保留指定小数位
+  var formatted = size.toFixed(decimalPlaces);
+  return "".concat(formatted, " ").concat(units[unitIndex]);
+}
+
+/**
+ * 创建 API 签名数据
+ */
+function getSignData(param, sec) {
+  return _objectSpread(_objectSpread({}, param), {}, {
+    sign: md5("".concat(Object.entries(param).filter(function (_ref2) {
+      var _ref3 = _slicedToArray(_ref2, 1),
+        k = _ref3[0];
+      return k !== 'sign';
+    }).map(function (e) {
+      return "".concat(e[0], "=").concat(e[1]);
+    }).join('&')).concat(sec))
+  });
+}
+
+;// ./src/js/auth.js
+function auth_typeof(o) { "@babel/helpers - typeof"; return auth_typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, auth_typeof(o); }
+function auth_ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function auth_objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? auth_ownKeys(Object(t), !0).forEach(function (r) { auth_defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : auth_ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function auth_defineProperty(e, r, t) { return (r = auth_toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function auth_classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function auth_defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, auth_toPropertyKey(o.key), o); } }
+function auth_createClass(e, r, t) { return r && auth_defineProperties(e.prototype, r), t && auth_defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function auth_toPropertyKey(t) { var i = auth_toPrimitive(t, "string"); return "symbol" == auth_typeof(i) ? i : i + ""; }
+function auth_toPrimitive(t, e) { if ("object" != auth_typeof(t) || !t) return t; var r; if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) { var i = r.call(t, e || "default"); if ("object" != auth_typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === e ? String : Number)(t); }
+;
+
+
+
+
+
+
+var Auth = /*#__PURE__*/function () {
+  function Auth() {
+    auth_classCallCheck(this, Auth);
+    this.auth_clicked = false;
+    this.auth_window = null;
+    this.TV_KEY = '4409e2ce8ffd12b8';
+    this.TV_SEC = '59b43e04ad6965f34319062b478f83dd';
+  }
+  auth_createClass(Auth, [{
+    key: "hasAuth",
+    value: function hasAuth() {
+      return store.get('auth_id') && store.get('auth_sec');
+    }
+  }, {
+    key: "checkLoginStatus",
+    value: function checkLoginStatus() {
+      var _this = this;
+      var _ref = [store.get('auth_id'), store.get('auth_sec'), store.get('access_key'), store.get('auth_time') || 0],
+        auth_id = _ref[0],
+        auth_sec = _ref[1],
+        access_key = _ref[2],
+        auth_time = _ref[3];
+      if (!auth_id && !auth_sec) return;
+      if (config.base_api !== store.get('pre_base_api') || Date.now() - parseInt(auth_time) > 24 * 3600 * 1e3) {
+        if (!access_key) {
+          Message.info('授权已失效');
+          this.reLogin();
+          return;
+        }
+        ajax({
+          url: "https://passport.bilibili.com/api/oauth?access_key=".concat(access_key),
+          type: 'GET',
+          dataType: 'json'
+        }).then(function (res) {
+          if (res.code) {
+            Message.info('授权已过期，准备重新授权');
+            _this.reLogin();
+            return;
+          }
+          store.set('auth_time', Date.now());
+          ajax({
+            url: "".concat(config.base_api).concat(config.base_api.endsWith('/') ? '' : '/', "auth/?act=check&auth_id=").concat(auth_id, "&auth_sec=").concat(auth_sec),
+            type: 'GET',
+            dataType: 'json'
+          }).then(function (res) {
+            if (res.code) {
+              Message.info('检查失败，准备重新授权');
+              _this.reLogin();
+            }
+          });
+        });
+      }
+      store.set('pre_base_api', config.base_api);
+    }
+  }, {
+    key: "_login",
+    value: function _login(resolve) {
+      var _this2 = this;
+      if (this.auth_clicked) {
+        Message.miaow();
+        return;
+      }
+      this.auth_clicked = true;
+      ajax({
+        url: 'https://passport.bilibili.com/x/passport-tv-login/qrcode/auth_code',
+        type: 'POST',
+        data: getSignData({
+          appkey: this.TV_KEY,
+          csrf: getCookie('bili_jct') || '',
+          local_id: '0',
+          ts: Date.now()
+        }, this.TV_SEC)
+      }).then(resolve).catch(function () {
+        return _this2.auth_clicked = false;
+      });
+    }
+  }, {
+    key: "login",
+    value: function login() {
+      var useApp = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '1';
+      var do_login = useApp === '1' // 绑定 this
+      ? this.loginApp.bind(this) : this.loginWeb.bind(this);
+      if (store.get('auth_id')) {
+        MessageBox.confirm('发现授权记录，是否重新授权？', do_login);
+        return;
+      }
+      do_login();
+    }
+  }, {
+    key: "reLogin",
+    value: function reLogin() {
+      this.logout();
+      store.set('auth_time', '0');
+      this.loginApp();
+    }
+  }, {
+    key: "loginApp",
+    value: function loginApp() {
+      var _this3 = this;
+      this._login(function (res) {
+        if (!res || res.code) {
+          return;
+        }
+        var _res$data = res.data,
+          url = _res$data.url,
+          auth_code = _res$data.auth_code;
+        var is_login = 0;
+        var box = MessageBox.alert('<p>请使用<a href="https://app.bilibili.com/" target="_blank">哔哩哔哩客户端</a>扫码登录</p><div id="login_qrcode"></div>', function () {
+          if (!is_login) {
+            Message.info('登陆失败！');
+          }
+          clearInterval(timer);
+          _this3.auth_clicked = false;
+        });
+        new QRCode(document.getElementById('login_qrcode'), url);
+        var timer = setInterval(function () {
+          _ajax({
+            url: "https://passport.bilibili.com/x/passport-tv-login/qrcode/poll",
+            type: 'POST',
+            data: getSignData({
+              appkey: _this3.TV_KEY,
+              auth_code: auth_code,
+              csrf: getCookie('bili_jct') || '',
+              local_id: '0',
+              ts: Date.now().toString()
+            }, _this3.TV_SEC)
+          }).then(function (res) {
+            if (!res.code && res.data) {
+              console.log('login success');
+              is_login = 1;
+              _this3.doAuth(res.data);
+              box.affirm();
+            } else if (res.code === 86038) {
+              box.affirm();
+            }
+          });
+        }, 3000);
+      });
+    }
+  }, {
+    key: "loginWeb",
+    value: function loginWeb() {
+      var _this4 = this;
+      this._login(function (res) {
+        if (!res || res.code) {
+          return;
+        }
+        var _res$data2 = res.data,
+          url = _res$data2.url,
+          auth_code = _res$data2.auth_code;
+        _this4.auth_window = window.open(url);
+        var is_login = 0;
+        var timer = setInterval(function () {
+          if (!_this4.auth_window || _this4.auth_window.closed) {
+            clearInterval(timer);
+            _this4.auth_clicked = false;
+            if (!is_login) {
+              Message.info('登陆失败！');
+            }
+            return;
+          }
+          _ajax({
+            url: "https://passport.bilibili.com/x/passport-tv-login/qrcode/poll",
+            type: 'POST',
+            data: getSignData({
+              appkey: _this4.TV_KEY,
+              auth_code: auth_code,
+              csrf: getCookie('bili_jct') || '',
+              local_id: '0',
+              ts: Date.now().toString()
+            }, _this4.TV_SEC)
+          }).then(function (res) {
+            if (!res.code && res.data) {
+              console.log('login success');
+              _this4.doAuth(res.data);
+              is_login = 1;
+              _this4.auth_window.close();
+            } else if (res.code === 86038) {
+              _this4.auth_window.close();
+            }
+          }).catch(function () {
+            return _this4.auth_window.close();
+          });
+        }, 3000);
+      });
+    }
+  }, {
+    key: "logout",
+    value: function logout() {
+      var _this5 = this;
+      if (!store.get('auth_id')) {
+        MessageBox.alert('没有发现授权记录');
+        return;
+      }
+      if (this.auth_clicked) {
+        Message.miaow();
+        return;
+      }
+      var _ref2 = [store.get('auth_id'), store.get('auth_sec')],
+        auth_id = _ref2[0],
+        auth_sec = _ref2[1];
+      ajax({
+        url: "".concat(config.base_api).concat(config.base_api.endsWith('/') ? '' : '/', "auth/?act=logout&auth_id=").concat(auth_id, "&auth_sec=").concat(auth_sec),
+        type: 'GET',
+        dataType: 'json'
+      }).then(function (res) {
+        if (!res.code) {
+          Message.success('注销成功');
+          store.set('auth_id', '');
+          store.set('auth_sec', '');
+          store.set('auth_time', '0');
+          store.set('access_key', '');
+          $('#auth').val('0');
+        } else {
+          Message.warning('注销失败');
+        }
+      }).finally(function () {
+        return _this5.auth_clicked = false;
+      });
+    }
+  }, {
+    key: "doAuth",
+    value: function doAuth(param) {
+      var _this6 = this;
+      if (this.auth_window && !this.auth_window.closed) {
+        this.auth_window.close();
+        this.auth_window = null;
+      }
+      ajax({
+        url: "".concat(config.base_api).concat(config.base_api.endsWith('/') ? '' : '/', "auth/?act=login&").concat(Object.entries({
+          auth_id: store.get('auth_id'),
+          auth_sec: store.get('auth_sec')
+        }).map(function (e) {
+          return "".concat(e[0], "=").concat(e[1]);
+        }).join('&')),
+        type: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify(auth_objectSpread({}, param))
+      }).then(function (res) {
+        if (!res.code) {
+          Message.success('授权成功');
+          if (res.auth_id && res.auth_sec) {
+            store.set('auth_id', res.auth_id);
+            store.set('auth_sec', res.auth_sec);
+          }
+          store.set('access_key', param.access_token);
+          store.set('auth_time', Date.now());
+          $('#auth').val('1');
+        } else {
+          Message.warning('授权失败');
+        }
+      }).finally(function () {
+        return _this6.auth_clicked = false;
+      });
+    }
+  }]);
+  return Auth;
+}();
+var auth = new Auth();
+;// ./src/js/user.js
+function user_typeof(o) { "@babel/helpers - typeof"; return user_typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, user_typeof(o); }
+function user_classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function user_defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, user_toPropertyKey(o.key), o); } }
+function user_createClass(e, r, t) { return r && user_defineProperties(e.prototype, r), t && user_defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function user_toPropertyKey(t) { var i = user_toPrimitive(t, "string"); return "symbol" == user_typeof(i) ? i : i + ""; }
+function user_toPrimitive(t, e) { if ("object" != user_typeof(t) || !t) return t; var r; if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) { var i = r.call(t, e || "default"); if ("object" != user_typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === e ? String : Number)(t); }
+;
+var User = /*#__PURE__*/function () {
+  function User() {
+    user_classCallCheck(this, User);
+    this.is_login = false;
+    this.vip_status = 0;
+    this.mid = '';
+    this.uname = '';
+    this.has_init = false;
+    this.lazyInit();
+  }
+  user_createClass(User, [{
+    key: "needReplace",
+    value: function needReplace() {
+      return !this.is_login || !this.vip_status && video.base().needVip();
+    }
+  }, {
+    key: "isVIP",
+    value: function isVIP() {
+      return this.vip_status === 1;
+    }
+  }, {
+    key: "lazyInit",
+    value: function lazyInit(last_init) {
+      if (!this.has_init) {
+        if (window.__BILI_USER_INFO__) {
+          this.is_login = window.__BILI_USER_INFO__.isLogin;
+          this.vip_status = window.__BILI_USER_INFO__.vipStatus;
+          this.mid = window.__BILI_USER_INFO__.mid || '';
+          this.uname = window.__BILI_USER_INFO__.uname || '';
+        } else if (window.__BiliUser__) {
+          this.is_login = window.__BiliUser__.isLogin;
+          if (window.__BiliUser__.cache) {
+            this.vip_status = window.__BiliUser__.cache.data.vipStatus;
+            this.mid = window.__BiliUser__.cache.data.mid || '';
+            this.uname = window.__BiliUser__.cache.data.uname || '';
+          } else {
+            this.vip_status = 0;
+            this.mid = '';
+            this.uname = '';
+          }
+        }
+        this.has_init = last_init;
+      }
+    }
+  }]);
+  return User;
+}();
+var user = new User();
+;// ./src/js/utils/cache.js
+function cache_typeof(o) { "@babel/helpers - typeof"; return cache_typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, cache_typeof(o); }
+function cache_slicedToArray(r, e) { return cache_arrayWithHoles(r) || cache_iterableToArrayLimit(r, e) || cache_unsupportedIterableToArray(r, e) || cache_nonIterableRest(); }
+function cache_nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function cache_unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return cache_arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? cache_arrayLikeToArray(r, a) : void 0; } }
+function cache_arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) { n[e] = r[e]; } return n; }
+function cache_iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0) { ; } } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function cache_arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+function cache_classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function cache_defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, cache_toPropertyKey(o.key), o); } }
+function cache_createClass(e, r, t) { return r && cache_defineProperties(e.prototype, r), t && cache_defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function cache_defineProperty(e, r, t) { return (r = cache_toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function cache_toPropertyKey(t) { var i = cache_toPrimitive(t, "string"); return "symbol" == cache_typeof(i) ? i : i + ""; }
+function cache_toPrimitive(t, e) { if ("object" != cache_typeof(t) || !t) return t; var r; if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) { var i = r.call(t, e || "default"); if ("object" != cache_typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === e ? String : Number)(t); }
+var CacheFactory = /*#__PURE__*/function () {
+  function CacheFactory() {
+    cache_classCallCheck(this, CacheFactory);
+  }
+  cache_createClass(CacheFactory, null, [{
+    key: "get",
+    value: function get() {
+      var name = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'default';
+      var cache = new Cache(); // for code
+      if (CacheFactory.map[name] instanceof Cache) {
+        cache = CacheFactory.map[name];
+      } else {
+        CacheFactory.map[name] = cache;
+      }
+      return cache;
+    }
+  }, {
+    key: "setValue",
+    value: function setValue() {
+      var key = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
+      var value = arguments.length > 1 ? arguments[1] : undefined;
+      var _key$split = key.split('.', 2),
+        _key$split2 = cache_slicedToArray(_key$split, 2),
+        cacheName = _key$split2[0],
+        cacheKey = _key$split2[1];
+      if (!cacheName || !cacheKey) {
+        return;
+      }
+      var cache = CacheFactory.get(cacheName);
+      if (cache instanceof Cache) {
+        cache.set(cacheKey, value);
+      }
+    }
+  }, {
+    key: "getValue",
+    value: function getValue() {
+      var key = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
+      var _key$split3 = key.split('.', 2),
+        _key$split4 = cache_slicedToArray(_key$split3, 2),
+        cacheName = _key$split4[0],
+        cacheKey = _key$split4[1];
+      if (!cacheName || !cacheKey) {
+        return null;
+      }
+      var cache = CacheFactory.get(cacheName);
+      if (cache instanceof Cache) {
+        return cache.get(cacheKey);
+      }
+    }
+  }, {
+    key: "clear",
+    value: function clear(name) {
+      if (name) {
+        var cache = CacheFactory.map[name];
+        if (cache) {
+          cache.clear();
+        }
+      } else {
+        CacheFactory.map = {};
+      }
+    }
+  }]);
+  return CacheFactory;
+}();
+cache_defineProperty(CacheFactory, "map", {});
+var Cache = /*#__PURE__*/function () {
+  function Cache() {
+    cache_classCallCheck(this, Cache);
+    this.data = {};
+  }
+  cache_createClass(Cache, [{
+    key: "get",
+    value: function get() {
+      var key = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
+      return this.data[key];
+    }
+  }, {
+    key: "set",
+    value: function set() {
+      var key = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
+      var value = arguments.length > 1 ? arguments[1] : undefined;
+      this.data[key] = value;
+    }
+  }, {
+    key: "clear",
+    value: function clear() {
+      this.data = {};
+    }
+  }]);
+  return Cache;
+}();
+/* harmony default export */ var cache = (CacheFactory);
 ;// ./src/js/utils/video-base.js
 function video_base_toConsumableArray(r) { return video_base_arrayWithoutHoles(r) || video_base_iterableToArray(r) || video_base_unsupportedIterableToArray(r) || video_base_nonIterableSpread(); }
 function video_base_nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -715,8 +1688,8 @@ function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError(
 function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
 function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
 function video_base_typeof(o) { "@babel/helpers - typeof"; return video_base_typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, video_base_typeof(o); }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { video_base_defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function video_base_ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function video_base_objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? video_base_ownKeys(Object(t), !0).forEach(function (r) { video_base_defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : video_base_ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function video_base_defineProperty(e, r, t) { return (r = video_base_toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function video_base_classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
 function video_base_defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, video_base_toPropertyKey(o.key), o); } }
@@ -757,7 +1730,7 @@ var VideoBase = /*#__PURE__*/function () {
         isLimited: false
       };
       var clazz = clazzMap[this.constructor.name];
-      prop = _objectSpread(_objectSpread({}, prop), Object.fromEntries(Object.getOwnPropertyNames(VideoBase.prototype).filter(function (key) {
+      prop = video_base_objectSpread(video_base_objectSpread({}, prop), Object.fromEntries(Object.getOwnPropertyNames(VideoBase.prototype).filter(function (key) {
         return key in prop;
       }).map(function (key) {
         return [key, clazz.prototype[key].call(_this, p)];
@@ -1594,35 +2567,6 @@ var video = {
   get_quality: get_quality,
   get_quality_support: get_quality_support
 };
-;// ./src/js/store.js
-function store_typeof(o) { "@babel/helpers - typeof"; return store_typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, store_typeof(o); }
-function store_classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
-function store_defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, store_toPropertyKey(o.key), o); } }
-function store_createClass(e, r, t) { return r && store_defineProperties(e.prototype, r), t && store_defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
-function store_toPropertyKey(t) { var i = store_toPrimitive(t, "string"); return "symbol" == store_typeof(i) ? i : i + ""; }
-function store_toPrimitive(t, e) { if ("object" != store_typeof(t) || !t) return t; var r; if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) { var i = r.call(t, e || "default"); if ("object" != store_typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === e ? String : Number)(t); }
-var Store = /*#__PURE__*/function () {
-  function Store() {
-    store_classCallCheck(this, Store);
-    this.prefix = 'bp_';
-  }
-  store_createClass(Store, [{
-    key: "get",
-    value: function get() {
-      var key = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
-      return localStorage.getItem(this.prefix + key) || '';
-    }
-  }, {
-    key: "set",
-    value: function set() {
-      var key = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
-      var value = arguments.length > 1 ? arguments[1] : undefined;
-      localStorage.setItem(this.prefix + key, value);
-    }
-  }]);
-  return Store;
-}();
-var store = new Store();
 ;// ./src/js/utils/api.js
 function api_typeof(o) { "@babel/helpers - typeof"; return api_typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, api_typeof(o); }
 function api_createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = api_unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t.return || t.return(); } finally { if (u) throw o; } } }; }
@@ -1632,17 +2576,17 @@ function api_unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof 
 function api_iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
 function api_arrayWithoutHoles(r) { if (Array.isArray(r)) return api_arrayLikeToArray(r); }
 function api_arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) { n[e] = r[e]; } return n; }
-function _regeneratorRuntime() { "use strict"; var r = _regenerator(), e = r.m(_regeneratorRuntime), t = (Object.getPrototypeOf ? Object.getPrototypeOf(e) : e.__proto__).constructor; function n(r) { var e = "function" == typeof r && r.constructor; return !!e && (e === t || "GeneratorFunction" === (e.displayName || e.name)); } var o = { throw: 1, return: 2, break: 3, continue: 3 }; function a(r) { var e, t; return function (n) { e || (e = { stop: function stop() { return t(n.a, 2); }, catch: function _catch() { return n.v; }, abrupt: function abrupt(r, e) { return t(n.a, o[r], e); }, delegateYield: function delegateYield(r, o, a) { return e.resultName = o, t(n.d, _regeneratorValues(r), a); }, finish: function finish(r) { return t(n.f, r); } }, t = function t(r, _t, o) { n.p = e.prev, n.n = e.next; try { return r(_t, o); } finally { e.next = n.n; } }), e.resultName && (e[e.resultName] = n.v, e.resultName = void 0), e.sent = n.v, e.next = n.n; try { return r.call(this, e); } finally { n.p = e.prev, n.n = e.next; } }; } return (_regeneratorRuntime = function _regeneratorRuntime() { return { wrap: function wrap(e, t, n, o) { return r.w(a(e), t, n, o && o.reverse()); }, isGeneratorFunction: n, mark: r.m, awrap: function awrap(r, e) { return new _OverloadYield(r, e); }, AsyncIterator: _regeneratorAsyncIterator, async: function async(r, e, t, o, u) { return (n(e) ? _regeneratorAsyncGen : _regeneratorAsync)(a(r), e, t, o, u); }, keys: _regeneratorKeys, values: _regeneratorValues }; })(); }
-function _regeneratorValues(e) { if (null != e) { var t = e["function" == typeof Symbol && Symbol.iterator || "@@iterator"], r = 0; if (t) return t.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) return { next: function next() { return e && r >= e.length && (e = void 0), { value: e && e[r++], done: !e }; } }; } throw new TypeError(api_typeof(e) + " is not iterable"); }
-function _regeneratorKeys(e) { var n = Object(e), r = []; for (var t in n) { r.unshift(t); } return function e() { for (; r.length;) { if ((t = r.pop()) in n) return e.value = t, e.done = !1, e; } return e.done = !0, e; }; }
-function _regeneratorAsync(n, e, r, t, o) { var a = _regeneratorAsyncGen(n, e, r, t, o); return a.next().then(function (n) { return n.done ? n.value : a.next(); }); }
-function _regeneratorAsyncGen(r, e, t, o, n) { return new _regeneratorAsyncIterator(_regenerator().w(r, e, t, o), n || Promise); }
-function _regeneratorAsyncIterator(t, e) { function n(r, o, i, f) { try { var c = t[r](o), u = c.value; return u instanceof _OverloadYield ? e.resolve(u.v).then(function (t) { n("next", t, i, f); }, function (t) { n("throw", t, i, f); }) : e.resolve(u).then(function (t) { c.value = t, i(c); }, function (t) { return n("throw", t, i, f); }); } catch (t) { f(t); } } var r; this.next || (_regeneratorDefine2(_regeneratorAsyncIterator.prototype), _regeneratorDefine2(_regeneratorAsyncIterator.prototype, "function" == typeof Symbol && Symbol.asyncIterator || "@asyncIterator", function () { return this; })), _regeneratorDefine2(this, "_invoke", function (t, o, i) { function f() { return new e(function (e, r) { n(t, i, e, r); }); } return r = r ? r.then(f, f) : f(); }, !0); }
-function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? (c > 1 && (G.n = c < 3 ? -1 : u), d(c, u)) : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i.return) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
-function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
-function _OverloadYield(e, d) { this.v = e, this.k = d; }
-function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
-function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function api_regeneratorRuntime() { "use strict"; var r = api_regenerator(), e = r.m(api_regeneratorRuntime), t = (Object.getPrototypeOf ? Object.getPrototypeOf(e) : e.__proto__).constructor; function n(r) { var e = "function" == typeof r && r.constructor; return !!e && (e === t || "GeneratorFunction" === (e.displayName || e.name)); } var o = { throw: 1, return: 2, break: 3, continue: 3 }; function a(r) { var e, t; return function (n) { e || (e = { stop: function stop() { return t(n.a, 2); }, catch: function _catch() { return n.v; }, abrupt: function abrupt(r, e) { return t(n.a, o[r], e); }, delegateYield: function delegateYield(r, o, a) { return e.resultName = o, t(n.d, api_regeneratorValues(r), a); }, finish: function finish(r) { return t(n.f, r); } }, t = function t(r, _t, o) { n.p = e.prev, n.n = e.next; try { return r(_t, o); } finally { e.next = n.n; } }), e.resultName && (e[e.resultName] = n.v, e.resultName = void 0), e.sent = n.v, e.next = n.n; try { return r.call(this, e); } finally { n.p = e.prev, n.n = e.next; } }; } return (api_regeneratorRuntime = function _regeneratorRuntime() { return { wrap: function wrap(e, t, n, o) { return r.w(a(e), t, n, o && o.reverse()); }, isGeneratorFunction: n, mark: r.m, awrap: function awrap(r, e) { return new api_OverloadYield(r, e); }, AsyncIterator: api_regeneratorAsyncIterator, async: function async(r, e, t, o, u) { return (n(e) ? api_regeneratorAsyncGen : api_regeneratorAsync)(a(r), e, t, o, u); }, keys: api_regeneratorKeys, values: api_regeneratorValues }; })(); }
+function api_regeneratorValues(e) { if (null != e) { var t = e["function" == typeof Symbol && Symbol.iterator || "@@iterator"], r = 0; if (t) return t.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) return { next: function next() { return e && r >= e.length && (e = void 0), { value: e && e[r++], done: !e }; } }; } throw new TypeError(api_typeof(e) + " is not iterable"); }
+function api_regeneratorKeys(e) { var n = Object(e), r = []; for (var t in n) { r.unshift(t); } return function e() { for (; r.length;) { if ((t = r.pop()) in n) return e.value = t, e.done = !1, e; } return e.done = !0, e; }; }
+function api_regeneratorAsync(n, e, r, t, o) { var a = api_regeneratorAsyncGen(n, e, r, t, o); return a.next().then(function (n) { return n.done ? n.value : a.next(); }); }
+function api_regeneratorAsyncGen(r, e, t, o, n) { return new api_regeneratorAsyncIterator(api_regenerator().w(r, e, t, o), n || Promise); }
+function api_regeneratorAsyncIterator(t, e) { function n(r, o, i, f) { try { var c = t[r](o), u = c.value; return u instanceof api_OverloadYield ? e.resolve(u.v).then(function (t) { n("next", t, i, f); }, function (t) { n("throw", t, i, f); }) : e.resolve(u).then(function (t) { c.value = t, i(c); }, function (t) { return n("throw", t, i, f); }); } catch (t) { f(t); } } var r; this.next || (api_regeneratorDefine2(api_regeneratorAsyncIterator.prototype), api_regeneratorDefine2(api_regeneratorAsyncIterator.prototype, "function" == typeof Symbol && Symbol.asyncIterator || "@asyncIterator", function () { return this; })), api_regeneratorDefine2(this, "_invoke", function (t, o, i) { function f() { return new e(function (e, r) { n(t, i, e, r); }); } return r = r ? r.then(f, f) : f(); }, !0); }
+function api_regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return api_regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? (c > 1 && (G.n = c < 3 ? -1 : u), d(c, u)) : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i.return) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (api_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, api_regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, api_regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), api_regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", api_regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), api_regeneratorDefine2(u), api_regeneratorDefine2(u, o, "Generator"), api_regeneratorDefine2(u, n, function () { return this; }), api_regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (api_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function api_regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } api_regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { api_regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, api_regeneratorDefine2(e, r, n, t); }
+function api_OverloadYield(e, d) { this.v = e, this.k = d; }
+function api_asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function api_asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { api_asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { api_asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 ;
 
 
@@ -1681,15 +2625,15 @@ function get_url_base(page, quality, video_format, success, error, request_type)
     type = _ref[5];
 
   // 参数预处理
-  var format = video_format || config_config.format;
+  var format = video_format || config.format;
   if (request_type === 'auto' && user.needReplace()) request_type = 'remote';
   var url_replace_cdn = function url_replace_cdn(url) {
-    if (config_config.host_key === '0') {
+    if (config.host_key === '0') {
       return url;
     }
     // 全部切换CDN
     var url_tmp = url.split('/');
-    var mapping = hostMap[config_config.host_key];
+    var mapping = hostMap[config.host_key];
     if ('string' === typeof mapping && mapping.length) {
       if (mapping.at(0).match(/[a-z]/)) {
         url_tmp[2] = mapping;
@@ -1726,7 +2670,7 @@ function get_url_base(page, quality, video_format, success, error, request_type)
       withCredentials: true
     };
   } else {
-    base_api = config_config.base_api;
+    base_api = config.base_api;
     base_api += "?av=".concat(aid, "&bv=").concat(bvid, "&cid=").concat(cid, "&ep=").concat(epid, "&q=").concat(q, "&type=").concat(type, "&format=").concat(format, "&otype=json");
     !!page && (base_api += '&s');
     var _ref2 = [store.get('auth_id'), store.get('auth_sec')],
@@ -1774,9 +2718,9 @@ function get_url_base(page, quality, video_format, success, error, request_type)
       }, 1500);
       var index = 0;
       promiseList.forEach(/*#__PURE__*/function () {
-        var _ref3 = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee(promise) {
+        var _ref3 = api_asyncToGenerator(/*#__PURE__*/api_regeneratorRuntime().mark(function _callee(promise) {
           var result;
-          return _regeneratorRuntime().wrap(function _callee$(_context) {
+          return api_regeneratorRuntime().wrap(function _callee$(_context) {
             while (1) {
               switch (_context.prev = _context.next) {
                 case 0:
@@ -1956,338 +2900,18 @@ function get_subtitle_url(p, callback) {
 }
 var api = {
   get_url: function get_url(success, error) {
-    var request_type = config_config.request_type;
-    var format = config_config.format;
-    var quality = parseInt(config_config.video_quality);
+    var request_type = config.request_type;
+    var format = config.format;
+    var quality = parseInt(config.video_quality);
     get_url_base(0, quality, format, success, error, request_type);
   },
   get_urls: function get_urls(page, quality, format, success, error) {
-    var request_type = config_config.request_type;
+    var request_type = config.request_type;
     get_url_base(page, quality, format, success, error, request_type);
   },
   get_subtitle_url: get_subtitle_url,
   get_subtitle_data: get_subtitle_data
 };
-;// ./src/js/utils/runtime-lib.js
-function runtime_lib_createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = runtime_lib_unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t.return || t.return(); } finally { if (u) throw o; } } }; }
-function runtime_lib_unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return runtime_lib_arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? runtime_lib_arrayLikeToArray(r, a) : void 0; } }
-function runtime_lib_arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) { n[e] = r[e]; } return n; }
-function runtime_lib_typeof(o) { "@babel/helpers - typeof"; return runtime_lib_typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, runtime_lib_typeof(o); }
-function runtime_lib_regeneratorRuntime() { "use strict"; var r = runtime_lib_regenerator(), e = r.m(runtime_lib_regeneratorRuntime), t = (Object.getPrototypeOf ? Object.getPrototypeOf(e) : e.__proto__).constructor; function n(r) { var e = "function" == typeof r && r.constructor; return !!e && (e === t || "GeneratorFunction" === (e.displayName || e.name)); } var o = { throw: 1, return: 2, break: 3, continue: 3 }; function a(r) { var e, t; return function (n) { e || (e = { stop: function stop() { return t(n.a, 2); }, catch: function _catch() { return n.v; }, abrupt: function abrupt(r, e) { return t(n.a, o[r], e); }, delegateYield: function delegateYield(r, o, a) { return e.resultName = o, t(n.d, runtime_lib_regeneratorValues(r), a); }, finish: function finish(r) { return t(n.f, r); } }, t = function t(r, _t, o) { n.p = e.prev, n.n = e.next; try { return r(_t, o); } finally { e.next = n.n; } }), e.resultName && (e[e.resultName] = n.v, e.resultName = void 0), e.sent = n.v, e.next = n.n; try { return r.call(this, e); } finally { n.p = e.prev, n.n = e.next; } }; } return (runtime_lib_regeneratorRuntime = function _regeneratorRuntime() { return { wrap: function wrap(e, t, n, o) { return r.w(a(e), t, n, o && o.reverse()); }, isGeneratorFunction: n, mark: r.m, awrap: function awrap(r, e) { return new runtime_lib_OverloadYield(r, e); }, AsyncIterator: runtime_lib_regeneratorAsyncIterator, async: function async(r, e, t, o, u) { return (n(e) ? runtime_lib_regeneratorAsyncGen : runtime_lib_regeneratorAsync)(a(r), e, t, o, u); }, keys: runtime_lib_regeneratorKeys, values: runtime_lib_regeneratorValues }; })(); }
-function runtime_lib_regeneratorValues(e) { if (null != e) { var t = e["function" == typeof Symbol && Symbol.iterator || "@@iterator"], r = 0; if (t) return t.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) return { next: function next() { return e && r >= e.length && (e = void 0), { value: e && e[r++], done: !e }; } }; } throw new TypeError(runtime_lib_typeof(e) + " is not iterable"); }
-function runtime_lib_regeneratorKeys(e) { var n = Object(e), r = []; for (var t in n) { r.unshift(t); } return function e() { for (; r.length;) { if ((t = r.pop()) in n) return e.value = t, e.done = !1, e; } return e.done = !0, e; }; }
-function runtime_lib_regeneratorAsync(n, e, r, t, o) { var a = runtime_lib_regeneratorAsyncGen(n, e, r, t, o); return a.next().then(function (n) { return n.done ? n.value : a.next(); }); }
-function runtime_lib_regeneratorAsyncGen(r, e, t, o, n) { return new runtime_lib_regeneratorAsyncIterator(runtime_lib_regenerator().w(r, e, t, o), n || Promise); }
-function runtime_lib_regeneratorAsyncIterator(t, e) { function n(r, o, i, f) { try { var c = t[r](o), u = c.value; return u instanceof runtime_lib_OverloadYield ? e.resolve(u.v).then(function (t) { n("next", t, i, f); }, function (t) { n("throw", t, i, f); }) : e.resolve(u).then(function (t) { c.value = t, i(c); }, function (t) { return n("throw", t, i, f); }); } catch (t) { f(t); } } var r; this.next || (runtime_lib_regeneratorDefine2(runtime_lib_regeneratorAsyncIterator.prototype), runtime_lib_regeneratorDefine2(runtime_lib_regeneratorAsyncIterator.prototype, "function" == typeof Symbol && Symbol.asyncIterator || "@asyncIterator", function () { return this; })), runtime_lib_regeneratorDefine2(this, "_invoke", function (t, o, i) { function f() { return new e(function (e, r) { n(t, i, e, r); }); } return r = r ? r.then(f, f) : f(); }, !0); }
-function runtime_lib_regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return runtime_lib_regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? (c > 1 && (G.n = c < 3 ? -1 : u), d(c, u)) : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i.return) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (runtime_lib_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, runtime_lib_regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, runtime_lib_regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), runtime_lib_regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", runtime_lib_regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), runtime_lib_regeneratorDefine2(u), runtime_lib_regeneratorDefine2(u, o, "Generator"), runtime_lib_regeneratorDefine2(u, n, function () { return this; }), runtime_lib_regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (runtime_lib_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
-function runtime_lib_regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } runtime_lib_regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { runtime_lib_regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, runtime_lib_regeneratorDefine2(e, r, n, t); }
-function runtime_lib_OverloadYield(e, d) { this.v = e, this.k = d; }
-function runtime_lib_asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
-function runtime_lib_asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { runtime_lib_asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { runtime_lib_asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
-function runtime_lib_classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
-function runtime_lib_defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, runtime_lib_toPropertyKey(o.key), o); } }
-function runtime_lib_createClass(e, r, t) { return r && runtime_lib_defineProperties(e.prototype, r), t && runtime_lib_defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
-function runtime_lib_toPropertyKey(t) { var i = runtime_lib_toPrimitive(t, "string"); return "symbol" == runtime_lib_typeof(i) ? i : i + ""; }
-function runtime_lib_toPrimitive(t, e) { if ("object" != runtime_lib_typeof(t) || !t) return t; var r; if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) { var i = r.call(t, e || "default"); if ("object" != runtime_lib_typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === e ? String : Number)(t); }
-;
-var RuntimeLib = /*#__PURE__*/function () {
-  function RuntimeLib(config) {
-    runtime_lib_classCallCheck(this, RuntimeLib);
-    this.config = config;
-    this.moduleAsync;
-    this.anyResolved = false;
-  }
-  runtime_lib_createClass(RuntimeLib, [{
-    key: "getModulePromise",
-    value: function getModulePromise() {
-      var _this = this;
-      var _this$config = this.config,
-        urls = _this$config.urls,
-        getModule = _this$config.getModule;
-      var errs = [];
-      if (!urls || !urls.length) {
-        return Promise.reject(new Error('No urls provided'));
-      }
-      return new Promise(function (resolve, reject) {
-        var i = 0;
-        urls.forEach(function (url) {
-          // 延时并发
-          setTimeout(/*#__PURE__*/runtime_lib_asyncToGenerator(/*#__PURE__*/runtime_lib_regeneratorRuntime().mark(function _callee() {
-            var code;
-            return runtime_lib_regeneratorRuntime().wrap(function _callee$(_context) {
-              while (1) {
-                switch (_context.prev = _context.next) {
-                  case 0:
-                    _context.prev = 0;
-                    if (!_this.anyResolved) {
-                      _context.next = 3;
-                      break;
-                    }
-                    return _context.abrupt("return");
-                  case 3:
-                    console.log("[Runtime Library] Start download from ".concat(url));
-                    _context.next = 6;
-                    return _ajax({
-                      url: url,
-                      type: 'GET',
-                      dataType: 'text',
-                      cache: true
-                    });
-                  case 6:
-                    code = _context.sent;
-                    if (!_this.anyResolved) {
-                      _context.next = 9;
-                      break;
-                    }
-                    return _context.abrupt("return");
-                  case 9:
-                    console.log("[Runtime Library] Downloaded from ".concat(url, " , length = ").concat(code.length));
-                    _this.anyResolved = true;
-                    resolve(code);
-                    _context.next = 20;
-                    break;
-                  case 14:
-                    _context.prev = 14;
-                    _context.t0 = _context["catch"](0);
-                    if (!_this.anyResolved) {
-                      _context.next = 18;
-                      break;
-                    }
-                    return _context.abrupt("return");
-                  case 18:
-                    errs.push({
-                      url: url,
-                      err: _context.t0
-                    });
-                    if (--i === 0) {
-                      console.error(errs);
-                      reject(errs);
-                    }
-                  case 20:
-                  case "end":
-                    return _context.stop();
-                }
-              }
-            }, _callee, null, [[0, 14]]);
-          })), i++ * 1000);
-        });
-      });
-    }
-  }]);
-  return RuntimeLib;
-}(); // for unpkg & jsdelivr
-var filename_npm_mapping = {
-  'jszip.min.js': 'dist/jszip.min.js',
-  'flv.min.js': 'dist/flv.min.js',
-  'DPlayer.min.js': 'dist/DPlayer.min.js'
-};
-var cdn_supports_mapping = {
-  '@ffmpeg/ffmpeg': ['unpkg', 'jsdelivr']
-};
-var cdn_map = {
-  cloudflare: function cloudflare(name, ver, filename) {
-    return "https://cdnjs.cloudflare.com/ajax/libs/".concat(name, "/").concat(ver, "/").concat(filename);
-  },
-  unpkg: function unpkg(name, ver, filename) {
-    filename = filename_npm_mapping[filename] || filename;
-    return "https://unpkg.com/".concat(name, "@").concat(ver, "/").concat(filename);
-  },
-  jsdelivr: function jsdelivr(name, ver, filename) {
-    filename = filename_npm_mapping[filename] || filename;
-    return "https://cdn.jsdelivr.net/npm/".concat(name, "@").concat(ver, "/").concat(filename);
-  },
-  staticfile: function staticfile(name, ver, filename) {
-    return "https://cdn.staticfile.org/".concat(name, "/").concat(ver, "/").concat(filename);
-  },
-  bootcdn: function bootcdn(name, ver, filename) {
-    return "https://cdn.bootcdn.net/ajax/libs/".concat(name, "/").concat(ver, "/").concat(filename);
-  }
-};
-var urls = function urls(_ref2) {
-  var name = _ref2.name,
-    ver = _ref2.ver,
-    filename = _ref2.filename,
-    cdn_keys = _ref2.cdn_keys;
-  var supports = cdn_supports_mapping[name];
-  if (supports) {
-    cdn_keys = cdn_keys ? cdn_keys.filter(function (key) {
-      return key in cdn_map && supports.includes(key);
-    }) : supports.filter(function (key) {
-      return key in cdn_map;
-    });
-  } else {
-    cdn_keys = cdn_keys ? cdn_keys.filter(function (key) {
-      return key in cdn_map;
-    }) : Object.keys(cdn_map);
-  }
-  return cdn_keys.map(function (k) {
-    return cdn_map[k](name, ver, filename);
-  });
-};
-
-// iframe隔离加载（部分不兼容）
-var runtime_div = document.createElement('div');
-runtime_div.id = 'bp_runtime_div';
-runtime_div.style.display = 'none';
-if (!document.getElementById(runtime_div.id)) {
-  document.body.appendChild(runtime_div);
-}
-var iframeInvoke = function iframeInvoke(scripts, getModules) {
-  console.log('[Runtime Library] iframe invoke scripts, size =', scripts.length);
-  // ! html
-  var scriptTags = scripts.map(function (code) {
-    return "<script>".concat(code, "</script>");
-  }).join('');
-  var html = "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><title>Runtime Library</title></head><body>".concat(scriptTags, "</body></html>");
-  var blobUrl = URL.createObjectURL(new Blob([html], {
-    type: 'text/html'
-  }));
-  var iframe = document.createElement('iframe');
-  var clearIframe = function clearIframe() {
-    clearTimeout(timeoutId);
-    URL.revokeObjectURL(blobUrl);
-    // iframe.remove()
-  };
-  var timeoutId = setTimeout(function () {
-    // 超时处理
-    console.error('[Runtime Library] Script loading timed out');
-    clearIframe();
-  }, 10000);
-  iframe.src = blobUrl;
-  iframe.onload = function () {
-    console.log('[Runtime Library] Script loaded in iframe');
-    var _iterator = runtime_lib_createForOfIteratorHelper(getModules),
-      _step;
-    try {
-      for (_iterator.s(); !(_step = _iterator.n()).done;) {
-        var getModule = _step.value;
-        try {
-          getModule(iframe.contentWindow);
-        } catch (err) {
-          console.error('[Runtime Library] Error in getModule:', err);
-        }
-      }
-    } catch (err) {
-      _iterator.e(err);
-    } finally {
-      _iterator.f();
-    }
-    clearIframe();
-  };
-  iframe.onerror = function () {
-    console.error('[Runtime Library] Failed to load script in iframe');
-    clearIframe();
-  };
-  runtime_div.appendChild(iframe);
-};
-var count = 0;
-var scripts = [],
-  getModules = [];
-var initIframe = function initIframe(name, ver, filename, getModule) {
-  count++;
-  new RuntimeLib({
-    urls: urls({
-      name: name,
-      ver: ver,
-      filename: filename
-    }),
-    getModule: getModule
-  }).getModulePromise().then(function (script) {
-    scripts.push(script);
-    getModules.push(getModule);
-  }).catch(function (err) {
-    console.error("[Runtime Library] Failed to load ".concat(name, " from CDN"), err);
-  }).finally(function () {
-    if (--count === 0) {
-      iframeInvoke(scripts, getModules);
-      console.log('[Runtime Library] iframe invoke complete');
-    }
-  });
-};
-var initLocal = function initLocal(name, ver, filename, getModule, handleScript) {
-  handleScript = handleScript || function (script) {
-    return script;
-  };
-  try {
-    runtime_lib_asyncToGenerator(/*#__PURE__*/runtime_lib_regeneratorRuntime().mark(function _callee2() {
-      var script, blob, blob_url, script_tag;
-      return runtime_lib_regeneratorRuntime().wrap(function _callee2$(_context2) {
-        while (1) {
-          switch (_context2.prev = _context2.next) {
-            case 0:
-              _context2.next = 2;
-              return new RuntimeLib({
-                urls: urls({
-                  name: name,
-                  ver: ver,
-                  filename: filename
-                }),
-                getModule: getModule
-              }).getModulePromise();
-            case 2:
-              script = _context2.sent;
-              _context2.t0 = Blob;
-              _context2.next = 6;
-              return handleScript(script);
-            case 6:
-              _context2.t1 = _context2.sent;
-              _context2.t2 = [_context2.t1];
-              _context2.t3 = {
-                type: 'text/javascript'
-              };
-              blob = new _context2.t0(_context2.t2, _context2.t3);
-              blob_url = URL.createObjectURL(blob);
-              script_tag = document.createElement('script');
-              script_tag.src = blob_url;
-              script_tag.onload = function () {
-                console.log("[Runtime Library] Loaded ".concat(name, " from local"));
-                getModule(window);
-                URL.revokeObjectURL(blob_url);
-              };
-              script_tag.onerror = function () {
-                console.error("[Runtime Library] Failed to load ".concat(name, " from local"));
-                URL.revokeObjectURL(blob_url);
-              };
-              runtime_div.appendChild(script_tag);
-            case 16:
-            case "end":
-              return _context2.stop();
-          }
-        }
-      }, _callee2);
-    }))();
-  } catch (err) {
-    console.error("[Runtime Library] Failed to load ".concat(name, " from local"), err);
-  }
-};
-var JSZip;
-initLocal('jszip', '3.10.0', 'jszip.min.js', function (w) {
-  return JSZip = w.JSZip;
-});
-var flvjs;
-initLocal('flv.js', '1.6.2', 'flv.min.js', function (w) {
-  return flvjs = w.flvjs;
-});
-var DPlayer;
-initLocal('dplayer', '1.26.0', 'DPlayer.min.js', function (w) {
-  return DPlayer = w.DPlayer;
-}, function (script) {
-  return script.replace('"About author"', '"About DIYgod"');
-});
-var QRCode;
-initLocal('qrcodejs', '1.0.0', 'qrcode.min.js', function (w) {
-  return QRCode = w.QRCode;
-});
-var md5;
-initLocal('blueimp-md5', '2.19.0', 'js/md5.min.js', function (w) {
-  return md5 = w.md5;
-});
-var FFmpegWASM;
-initLocal('@ffmpeg/ffmpeg', '0.12.15', 'dist/umd/ffmpeg.js', function (w) {
-  return FFmpegWASM = w.FFmpegWASM;
-}, function (script) {
-  return script.replace('new URL(e.p+e.u(814),e.b)', "r.workerLoadURL");
-});
 ;// ./src/js/utils/player.js
 
 
@@ -2498,7 +3122,7 @@ function recover_player() {
 
 // DPlayer 弹幕设置
 function danmaku_config() {
-  var style = '' + "<style id=\"dplayer_danmaku_style\">\n        .dplayer-danmaku .dplayer-danmaku-right.dplayer-danmaku-move {\n            animation-duration: ".concat(parseFloat(config_config.danmaku_speed), "s;\n            font-size: ").concat(parseInt(config_config.danmaku_fontsize), "px;\n        }\n        </style>");
+  var style = '' + "<style id=\"dplayer_danmaku_style\">\n        .dplayer-danmaku .dplayer-danmaku-right.dplayer-danmaku-move {\n            animation-duration: ".concat(parseFloat(config.danmaku_speed), "s;\n            font-size: ").concat(parseInt(config.danmaku_fontsize), "px;\n        }\n        </style>");
   if (!!$('#dplayer_danmaku_style')[0]) {
     $('#dplayer_danmaku_style').remove();
   }
@@ -2627,257 +3251,6 @@ function downloadFilename(vb, template, _p) {
     return width && value ? value.padStart(Number(width), '0') : value;
   });
   return sanitizeFilename(rendered) || sanitizeFilename(fallback) || 'video';
-}
-
-;// ./src/js/utils/common.js
-function common_typeof(o) { "@babel/helpers - typeof"; return common_typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, common_typeof(o); }
-function common_regeneratorRuntime() { "use strict"; var r = common_regenerator(), e = r.m(common_regeneratorRuntime), t = (Object.getPrototypeOf ? Object.getPrototypeOf(e) : e.__proto__).constructor; function n(r) { var e = "function" == typeof r && r.constructor; return !!e && (e === t || "GeneratorFunction" === (e.displayName || e.name)); } var o = { throw: 1, return: 2, break: 3, continue: 3 }; function a(r) { var e, t; return function (n) { e || (e = { stop: function stop() { return t(n.a, 2); }, catch: function _catch() { return n.v; }, abrupt: function abrupt(r, e) { return t(n.a, o[r], e); }, delegateYield: function delegateYield(r, o, a) { return e.resultName = o, t(n.d, common_regeneratorValues(r), a); }, finish: function finish(r) { return t(n.f, r); } }, t = function t(r, _t, o) { n.p = e.prev, n.n = e.next; try { return r(_t, o); } finally { e.next = n.n; } }), e.resultName && (e[e.resultName] = n.v, e.resultName = void 0), e.sent = n.v, e.next = n.n; try { return r.call(this, e); } finally { n.p = e.prev, n.n = e.next; } }; } return (common_regeneratorRuntime = function _regeneratorRuntime() { return { wrap: function wrap(e, t, n, o) { return r.w(a(e), t, n, o && o.reverse()); }, isGeneratorFunction: n, mark: r.m, awrap: function awrap(r, e) { return new common_OverloadYield(r, e); }, AsyncIterator: common_regeneratorAsyncIterator, async: function async(r, e, t, o, u) { return (n(e) ? common_regeneratorAsyncGen : common_regeneratorAsync)(a(r), e, t, o, u); }, keys: common_regeneratorKeys, values: common_regeneratorValues }; })(); }
-function common_regeneratorValues(e) { if (null != e) { var t = e["function" == typeof Symbol && Symbol.iterator || "@@iterator"], r = 0; if (t) return t.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) return { next: function next() { return e && r >= e.length && (e = void 0), { value: e && e[r++], done: !e }; } }; } throw new TypeError(common_typeof(e) + " is not iterable"); }
-function common_regeneratorKeys(e) { var n = Object(e), r = []; for (var t in n) { r.unshift(t); } return function e() { for (; r.length;) { if ((t = r.pop()) in n) return e.value = t, e.done = !1, e; } return e.done = !0, e; }; }
-function common_regeneratorAsync(n, e, r, t, o) { var a = common_regeneratorAsyncGen(n, e, r, t, o); return a.next().then(function (n) { return n.done ? n.value : a.next(); }); }
-function common_regeneratorAsyncGen(r, e, t, o, n) { return new common_regeneratorAsyncIterator(common_regenerator().w(r, e, t, o), n || Promise); }
-function common_regeneratorAsyncIterator(t, e) { function n(r, o, i, f) { try { var c = t[r](o), u = c.value; return u instanceof common_OverloadYield ? e.resolve(u.v).then(function (t) { n("next", t, i, f); }, function (t) { n("throw", t, i, f); }) : e.resolve(u).then(function (t) { c.value = t, i(c); }, function (t) { return n("throw", t, i, f); }); } catch (t) { f(t); } } var r; this.next || (common_regeneratorDefine2(common_regeneratorAsyncIterator.prototype), common_regeneratorDefine2(common_regeneratorAsyncIterator.prototype, "function" == typeof Symbol && Symbol.asyncIterator || "@asyncIterator", function () { return this; })), common_regeneratorDefine2(this, "_invoke", function (t, o, i) { function f() { return new e(function (e, r) { n(t, i, e, r); }); } return r = r ? r.then(f, f) : f(); }, !0); }
-function common_regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return common_regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? (c > 1 && (G.n = c < 3 ? -1 : u), d(c, u)) : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i.return) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (common_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, common_regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, common_regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), common_regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", common_regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), common_regeneratorDefine2(u), common_regeneratorDefine2(u, o, "Generator"), common_regeneratorDefine2(u, n, function () { return this; }), common_regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (common_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
-function common_regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } common_regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { common_regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, common_regeneratorDefine2(e, r, n, t); }
-function common_OverloadYield(e, d) { this.v = e, this.k = d; }
-function common_slicedToArray(r, e) { return common_arrayWithHoles(r) || common_iterableToArrayLimit(r, e) || common_unsupportedIterableToArray(r, e) || common_nonIterableRest(); }
-function common_nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function common_unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return common_arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? common_arrayLikeToArray(r, a) : void 0; } }
-function common_arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) { n[e] = r[e]; } return n; }
-function common_iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0) { ; } } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
-function common_arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-function common_ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function common_objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? common_ownKeys(Object(t), !0).forEach(function (r) { common_defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : common_ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function common_defineProperty(e, r, t) { return (r = common_toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function common_toPropertyKey(t) { var i = common_toPrimitive(t, "string"); return "symbol" == common_typeof(i) ? i : i + ""; }
-function common_toPrimitive(t, e) { if ("object" != common_typeof(t) || !t) return t; var r; if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) { var i = r.call(t, e || "default"); if ("object" != common_typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === e ? String : Number)(t); }
-function common_asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
-function common_asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { common_asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { common_asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
-;
-
-/**
- * 获取文件并返回 Blob URL
- * @param {string} url - 文件 URL
- * @param {string} mimeType - 文件的 MIME 类型
- * @returns {Promise<string>} - BlobURL
- */
-function toBlobURL(_x, _x2) {
-  return _toBlobURL.apply(this, arguments);
-}
-/**
- * 使用浏览器a标签下载 Blob URL
- * @param {string} blobUrl - Blob URL
- * @param {string} downloadname - 含后缀的文件名
- */
-function _toBlobURL() {
-  _toBlobURL = common_asyncToGenerator(/*#__PURE__*/common_regeneratorRuntime().mark(function _callee(url, mimeType) {
-    var response, errorMsg, buffer, blob, blobUrl;
-    return common_regeneratorRuntime().wrap(function _callee$(_context) {
-      while (1) {
-        switch (_context.prev = _context.next) {
-          case 0:
-            console.log("toBlobURL: Fetching ".concat(url));
-            _context.next = 3;
-            return fetch(url);
-          case 3:
-            response = _context.sent;
-            if (response.ok) {
-              _context.next = 8;
-              break;
-            }
-            errorMsg = "toBlobURL: Failed to fetch ".concat(url, ": ").concat(response.status, " ").concat(response.statusText);
-            console.error(errorMsg);
-            throw new Error(errorMsg);
-          case 8:
-            _context.next = 10;
-            return response.arrayBuffer();
-          case 10:
-            buffer = _context.sent;
-            blob = new Blob([buffer], {
-              type: mimeType
-            });
-            blobUrl = URL.createObjectURL(blob);
-            console.log("toBlobURL: Created Blob URL for ".concat(url));
-            return _context.abrupt("return", blobUrl);
-          case 15:
-          case "end":
-            return _context.stop();
-        }
-      }
-    }, _callee);
-  }));
-  return _toBlobURL.apply(this, arguments);
-}
-function downloadBlobURL(blobUrl, downloadname) {
-  var a = document.createElement('a');
-  a.href = blobUrl;
-  a.download = downloadname;
-  a.style.display = 'none';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  setTimeout(function () {
-    return URL.revokeObjectURL(blobUrl);
-  }, 100);
-}
-
-/**
- * 使用浏览器a标签下载 Blob 对象
- * @param {Blob} blob - Blob 对象
- * @param {string} downloadname - 含后缀的文件名
- */
-function downloadBlob(blob, downloadname) {
-  var blobUrl = URL.createObjectURL(blob);
-  downloadBlobURL(blobUrl, downloadname);
-}
-
-/**
- * 下载文件
- * @param {string} url - 文件 URL
- * @returns {Promise<Uint8Array>} - 获取的文件数据
- */
-function fetchFile(_x3) {
-  return _fetchFile.apply(this, arguments);
-}
-/**
- * 带进度下载文件
- * @param {string} url - 文件 URL
- * @param {Object} options - 配置选项
- * @param {Function} [options.onProgress] - 进度回调函数，接收 (loaded: number, total: number) 两个参数
- * @param {AbortSignal} [options.signal] - 可选的 AbortSignal，用于取消请求（来自 AbortController.signal）
- * @returns {Promise<Uint8Array>} 下载的数据
- */
-function _fetchFile() {
-  _fetchFile = common_asyncToGenerator(/*#__PURE__*/common_regeneratorRuntime().mark(function _callee2(url) {
-    var resp, buffer;
-    return common_regeneratorRuntime().wrap(function _callee2$(_context2) {
-      while (1) {
-        switch (_context2.prev = _context2.next) {
-          case 0:
-            _context2.next = 2;
-            return fetch(url);
-          case 2:
-            resp = _context2.sent;
-            _context2.next = 5;
-            return resp.arrayBuffer();
-          case 5:
-            buffer = _context2.sent;
-            return _context2.abrupt("return", new Uint8Array(buffer));
-          case 7:
-          case "end":
-            return _context2.stop();
-        }
-      }
-    }, _callee2);
-  }));
-  return _fetchFile.apply(this, arguments);
-}
-function fetchFileWithProgress(_x4, _x5) {
-  return _fetchFileWithProgress.apply(this, arguments);
-}
-/**
- * 将字节大小格式化为可读的字符串（自动选择单位）
- * @param {number} bytes - 字节数
- * @param {number} [decimalPlaces=2] - 小数位数
- * @returns {string} 格式化后的大小，如 "1.23 GB"
- */
-function _fetchFileWithProgress() {
-  _fetchFileWithProgress = common_asyncToGenerator(/*#__PURE__*/common_regeneratorRuntime().mark(function _callee3(url, _ref) {
-    var onProgress, signal, res, contentLength, total, reader, loaded, chunks, _yield$reader$read, done, value, dataArray, pos, _i, _chunks, chunk;
-    return common_regeneratorRuntime().wrap(function _callee3$(_context3) {
-      while (1) {
-        switch (_context3.prev = _context3.next) {
-          case 0:
-            onProgress = _ref.onProgress, signal = _ref.signal;
-            _context3.next = 3;
-            return fetch(url, {
-              signal: signal
-            });
-          case 3:
-            res = _context3.sent;
-            if (res.body) {
-              _context3.next = 6;
-              break;
-            }
-            throw new Error('URL下载失败: ' + url);
-          case 6:
-            contentLength = res.headers.get('content-length');
-            total = contentLength ? parseInt(contentLength, 10) : 0;
-            reader = res.body.getReader();
-            loaded = 0;
-            chunks = [];
-          case 11:
-            if (false) // removed by dead control flow
-{}
-            _context3.next = 14;
-            return reader.read();
-          case 14:
-            _yield$reader$read = _context3.sent;
-            done = _yield$reader$read.done;
-            value = _yield$reader$read.value;
-            if (value) {
-              chunks.push(value);
-              loaded += value.length;
-              // 调用进度回调
-              if (onProgress) {
-                onProgress(loaded, total);
-              }
-            }
-            if (!done) {
-              _context3.next = 20;
-              break;
-            }
-            return _context3.abrupt("break", 22);
-          case 20:
-            _context3.next = 11;
-            break;
-          case 22:
-            // 合并 chunk
-            dataArray = new Uint8Array(loaded);
-            pos = 0;
-            for (_i = 0, _chunks = chunks; _i < _chunks.length; _i++) {
-              chunk = _chunks[_i];
-              dataArray.set(chunk, pos);
-              pos += chunk.length;
-            }
-            return _context3.abrupt("return", dataArray);
-          case 26:
-          case "end":
-            return _context3.stop();
-        }
-      }
-    }, _callee3);
-  }));
-  return _fetchFileWithProgress.apply(this, arguments);
-}
-function prettyBytes(bytes) {
-  var decimalPlaces = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 2;
-  if (bytes === 0) return '0 B';
-  var units = ['B', 'KB', 'MB', 'GB', 'TB'];
-  var size = bytes;
-  var unitIndex = 0;
-  while (size >= 1024 && unitIndex < units.length - 1) {
-    size /= 1024;
-    unitIndex++;
-  }
-  // 保留指定小数位
-  var formatted = size.toFixed(decimalPlaces);
-  return "".concat(formatted, " ").concat(units[unitIndex]);
-}
-
-/**
- * 创建 API 签名数据
- */
-function getSignData(param, sec) {
-  return common_objectSpread(common_objectSpread({}, param), {}, {
-    sign: md5("".concat(Object.entries(param).filter(function (_ref2) {
-      var _ref3 = common_slicedToArray(_ref2, 1),
-        k = _ref3[0];
-      return k !== 'sign';
-    }).map(function (e) {
-      return "".concat(e[0], "=").concat(e[1]);
-    }).join('&')).concat(sec))
-  });
 }
 
 ;// ./src/js/utils/ffmpeg.js
@@ -3127,7 +3500,7 @@ function download_arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r
 
 
 function download_all() {
-  var defaultMethod = config_config.batch_download_type === 'ariang' ? 'ariang' : 'rpc';
+  var defaultMethod = config.batch_download_type === 'ariang' ? 'ariang' : 'rpc';
   var vb = video.base();
   var _ref = [video.get_quality().q, vb.total()],
     q = _ref[0],
@@ -3179,7 +3552,7 @@ function download_all() {
   } finally {
     _iterator.f();
   }
-  var msg = '' + "<div style=\"margin:2% 0;\">\n            <label>\u89C6\u9891\u683C\u5F0F:</label>\n            <select id=\"dl_format\">\n                <option value=\"mp4\" selected>MP4</option>\n                <option value=\"flv\">FLV</option>\n                <option value=\"dash\">DASH</option>\n            </select>\n            &nbsp;&nbsp;\u65E0\u6CD5\u8BBE\u7F6EMP4\u6E05\u6670\u5EA6\n        </div>\n        <div style=\"margin:2% 0;\">\n            <label>\u89C6\u9891\u8D28\u91CF:</label>\n            <select id=\"dl_quality\">\n                ".concat(option_support_html, "\n            </select>\n        </div>\n        <div style=\"margin:2% 0;\">\n            <label>\u4E0B\u8F7D\u5185\u5BB9:</label>\n            <span style=\"color:rgba(0,0,0,1);\">\n                <input type=\"checkbox\" id=\"dl_video\" name=\"dl_option\" checked=\"checked\">\n                <label for=\"dl_video\">\u89C6\u9891</label>\n            </span>\n            <span style=\"color:rgba(0,0,0,1);\">\n                <input type=\"checkbox\" id=\"dl_audio\" name=\"dl_option\" checked=\"checked\">\n                <label for=\"dl_audio\">\u97F3\u9891</label>\n            </span>\n            <span style=\"color:rgba(0,0,0,0.5);\">\n                <input type=\"checkbox\" id=\"dl_subtitle\" name=\"dl_option\">\n                <label for=\"dl_subtitle\">\u5B57\u5E55</label>\n            </span>\n            <span style=\"color:rgba(0,0,0,0.5);\">\n                <input type=\"checkbox\" id=\"dl_danmaku\" name=\"dl_option\">\n                <label for=\"dl_danmaku\">\u5F39\u5E55</label>\n            </span><br/>\n            <small>\u63D0\u793A\uFF1A\u4E0B\u8F7D\u97F3\u9891\u9700\u8981\u4FEE\u6539\u89C6\u9891\u683C\u5F0F\u4E3ADASH</small>\n        </div>\n        <div style=\"margin:2% 0;\">\n            <label>\u4E0B\u8F7D\u65B9\u5F0F:</label>\n            <select id=\"dl_method\">\n                <option value=\"rpc\"").concat(defaultMethod === 'rpc' ? ' selected' : '', ">RPC\u63A5\u53E3</option>\n                <option value=\"ariang\"").concat(defaultMethod === 'ariang' ? ' selected' : '', ">AriaNg</option>\n            </select>\n        </div>\n        <div style=\"margin:2% 0;\">\n            <label>\u4FDD\u5B58\u76EE\u5F55:</label>\n            <input id=\"dl_rpc_dir\" placeholder=\"").concat((defaultMethod === 'ariang' ? config_config.ariang_dir : config_config.rpc_dir) || '为空使用默认目录', "\" style=\"width:80%;\"/>\n        </div>\n        <b>\n            <span style=\"color:red;\">\u8BF7\u52FF\u9891\u7E41\u4E0B\u8F7D\uFF0C\u53EF\u80FD\u89E6\u53D1\u98CE\u63A7\u5BFC\u81F4\u4E0D\u53EF\u518D\u4E0B\u8F7D\uFF01</span>\n        </b><br />\n        <div id=\"dl_list\" style=\"height:240px;width:100%;overflow:auto;background:rgba(0,0,0,0.1);\">\n            ").concat(video_html, "\n        </div>\n        <div style=\"margin:2% 0;display:flex;align-items:center;gap:8px;\">\n            <input id=\"dl_filter\" placeholder=\"\u7B5B\u9009\u5206P\u6807\u9898...\" style=\"flex:1;\" />\n            <button id=\"checkbox_btn\">\u5168\u9009</button>\n        </div>");
+  var msg = '' + "<div style=\"margin:2% 0;\">\n            <label>\u89C6\u9891\u683C\u5F0F:</label>\n            <select id=\"dl_format\">\n                <option value=\"mp4\" selected>MP4</option>\n                <option value=\"flv\">FLV</option>\n                <option value=\"dash\">DASH</option>\n            </select>\n            &nbsp;&nbsp;\u65E0\u6CD5\u8BBE\u7F6EMP4\u6E05\u6670\u5EA6\n        </div>\n        <div style=\"margin:2% 0;\">\n            <label>\u89C6\u9891\u8D28\u91CF:</label>\n            <select id=\"dl_quality\">\n                ".concat(option_support_html, "\n            </select>\n        </div>\n        <div style=\"margin:2% 0;\">\n            <label>\u4E0B\u8F7D\u5185\u5BB9:</label>\n            <span style=\"color:rgba(0,0,0,1);\">\n                <input type=\"checkbox\" id=\"dl_video\" name=\"dl_option\" checked=\"checked\">\n                <label for=\"dl_video\">\u89C6\u9891</label>\n            </span>\n            <span style=\"color:rgba(0,0,0,1);\">\n                <input type=\"checkbox\" id=\"dl_audio\" name=\"dl_option\" checked=\"checked\">\n                <label for=\"dl_audio\">\u97F3\u9891</label>\n            </span>\n            <span style=\"color:rgba(0,0,0,0.5);\">\n                <input type=\"checkbox\" id=\"dl_subtitle\" name=\"dl_option\">\n                <label for=\"dl_subtitle\">\u5B57\u5E55</label>\n            </span>\n            <span style=\"color:rgba(0,0,0,0.5);\">\n                <input type=\"checkbox\" id=\"dl_danmaku\" name=\"dl_option\">\n                <label for=\"dl_danmaku\">\u5F39\u5E55</label>\n            </span><br/>\n            <small>\u63D0\u793A\uFF1A\u4E0B\u8F7D\u97F3\u9891\u9700\u8981\u4FEE\u6539\u89C6\u9891\u683C\u5F0F\u4E3ADASH</small>\n        </div>\n        <div style=\"margin:2% 0;\">\n            <label>\u4E0B\u8F7D\u65B9\u5F0F:</label>\n            <select id=\"dl_method\">\n                <option value=\"rpc\"").concat(defaultMethod === 'rpc' ? ' selected' : '', ">RPC\u63A5\u53E3</option>\n                <option value=\"ariang\"").concat(defaultMethod === 'ariang' ? ' selected' : '', ">AriaNg</option>\n            </select>\n        </div>\n        <div style=\"margin:2% 0;\">\n            <label>\u4FDD\u5B58\u76EE\u5F55:</label>\n            <input id=\"dl_rpc_dir\" placeholder=\"").concat((defaultMethod === 'ariang' ? config.ariang_dir : config.rpc_dir) || '为空使用默认目录', "\" style=\"width:80%;\"/>\n        </div>\n        <b>\n            <span style=\"color:red;\">\u8BF7\u52FF\u9891\u7E41\u4E0B\u8F7D\uFF0C\u53EF\u80FD\u89E6\u53D1\u98CE\u63A7\u5BFC\u81F4\u4E0D\u53EF\u518D\u4E0B\u8F7D\uFF01</span>\n        </b><br />\n        <div id=\"dl_list\" style=\"height:240px;width:100%;overflow:auto;background:rgba(0,0,0,0.1);\">\n            ").concat(video_html, "\n        </div>\n        <div style=\"margin:2% 0;display:flex;align-items:center;gap:8px;\">\n            <input id=\"dl_filter\" placeholder=\"\u7B5B\u9009\u5206P\u6807\u9898...\" style=\"flex:1;\" />\n            <button id=\"checkbox_btn\">\u5168\u9009</button>\n        </div>");
   MessageBox.confirm(msg, function () {
     // 获取参数
     var _ref2 = [$('#dl_video').is(':checked'), $('#dl_audio').is(':checked'), $('#dl_subtitle').is(':checked'), $('#dl_danmaku').is(':checked'), $('#dl_format').val(), $('#dl_quality').val() || q, $('#dl_method').val() === 'ariang' ? 'ariang' : 'rpc', $('#dl_rpc_dir').val()],
@@ -3203,7 +3576,7 @@ function download_all() {
         p: p,
         q: dl_quality,
         format: dl_format,
-        filename: downloadFilename(vb, config_config.filename_template, p),
+        filename: downloadFilename(vb, config.filename_template, p),
         dl_video: dl_video,
         dl_audio: dl_audio,
         rpc_dir: dl_rpc_dir
@@ -3211,7 +3584,7 @@ function download_all() {
     }
     if (dl_video || dl_audio) {
       // 1.下载视频或音频
-      if (dl_method === 'rpc' && config_config.show_motrix_confirm !== '0') {
+      if (dl_method === 'rpc' && config.show_motrix_confirm !== '0') {
         // 检查 Motrix 状态
         checkMotrixRunningBeforeExecute(function () {
           download_videos([].concat(video_tasks), 0, [], dl_method);
@@ -3241,12 +3614,12 @@ function download_all() {
   // 切换批量下载方式时立即持久化，并同步保存目录提示
   var update_dl_dir_placeholder = function update_dl_dir_placeholder() {
     var method = $('#dl_method').val();
-    var dir = method === 'ariang' ? config_config.ariang_dir : config_config.rpc_dir;
+    var dir = method === 'ariang' ? config.ariang_dir : config.rpc_dir;
     $('#dl_rpc_dir').attr('placeholder', dir || '为空使用默认目录');
   };
   $('#dl_method').on('change', function () {
     var method = $(this).val() === 'ariang' ? 'ariang' : 'rpc';
-    config_config.batch_download_type = method;
+    config.batch_download_type = method;
     saveConfig();
     update_dl_dir_placeholder();
   });
@@ -3272,7 +3645,7 @@ function download_all() {
   });
 
   // 处理默认值
-  $('#dl_format').val(config_config.format);
+  $('#dl_format').val(config.format);
   $('#dl_quality').val(q);
   var dl_format_change_evt = function dl_format_change_evt(format) {
     if (format === 'dash') {
@@ -3283,7 +3656,7 @@ function download_all() {
       $('#dl_audio').prop('disabled', true);
     }
   };
-  dl_format_change_evt(config_config.format);
+  dl_format_change_evt(config.format);
 
   // 绑定操作事件
   $('body').on('change', '#dl_format', function () {
@@ -3299,7 +3672,7 @@ function download_all() {
       $(this).parent().css('color', 'rgba(0,0,0,0.5)');
     }
   });
-  if (config_config.video_list_auto_scroll_load !== '0') {
+  if (config.video_list_auto_scroll_load !== '0') {
     var _$$;
     // 滚动加载，避免视频列表显示不全
     var h = (_$$ = $('#playlist-video-action-list')[0]) === null || _$$ === void 0 ? void 0 : _$$.scrollHeight;
@@ -3447,11 +3820,11 @@ function get_rpc_post(data) {
     data = data && download_typeof(data) === 'object' ? [data] : [];
   }
   var rpc = {
-    domain: config_config.rpc_domain,
-    port: config_config.rpc_port,
-    path: config_config.rpc_path || '/jsonrpc',
-    token: config_config.rpc_token,
-    dir: config_config.rpc_dir
+    domain: config.rpc_domain,
+    port: config.rpc_port,
+    path: config.rpc_path || '/jsonrpc',
+    token: config.rpc_token,
+    dir: config.rpc_dir
   };
   return {
     url: "".concat(rpc.domain, ":").concat(rpc.port).concat(rpc.path),
@@ -3472,17 +3845,17 @@ function get_rpc_post(data) {
         id: window.btoa("BParse_".concat(Date.now(), "_").concat(Math.random())),
         jsonrpc: '2.0',
         method: 'aria2.addUri',
-        params: ["token:".concat(rpc.token), [url], param]
+        params: [].concat(download_toConsumableArray(rpc.token ? ["token:".concat(rpc.token)] : []), [[url], param])
       };
     }))
   };
 }
 function checkMotrixRunning(callback) {
   var rpc = {
-    domain: config_config.rpc_domain,
-    port: config_config.rpc_port,
-    path: config_config.rpc_path,
-    token: config_config.rpc_token
+    domain: config.rpc_domain,
+    port: config.rpc_port,
+    path: config.rpc_path,
+    token: config.rpc_token
   };
   // 设置 1s 超时
   var controller = new AbortController();
@@ -3552,7 +3925,7 @@ function handleMotrixNotRunning(execDownload) {
     }, CHECK_INTERVAL);
   }
   // 自动启动
-  if (config_config.show_motrix_confirm_open_auto === '1') {
+  if (config.show_motrix_confirm_open_auto === '1') {
     window.open('motrix://');
     hasConfirmed = true;
     startPolling();
@@ -3581,7 +3954,7 @@ function checkMotrixRunningBeforeExecute(execFunc) {
 function download_rpc(url, filename, rpc_dir) {
   var type = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : 'rpc';
   if (type === 'rpc') {
-    if (config_config.show_motrix_confirm === '0') {
+    if (config.show_motrix_confirm === '0') {
       download_rpc_post({
         url: url,
         filename: filename,
@@ -3634,7 +4007,17 @@ function download_rpc_post_all(videos) {
       var messages = download_toConsumableArray(new Set(errors.map(function (item) {
         return get_rpc_error_message(item.error);
       })));
-      Message.error("RPC \u4E0B\u8F7D\u8BF7\u6C42\u5931\u8D25\uFF1A".concat(messages.join('；')));
+      var success_count = results.filter(function (item) {
+        return item && !item.error && item.result !== undefined;
+      }).length;
+      var failed_count = Math.max(data.length - success_count, errors.length);
+      var summary = "RPC \u4E0B\u8F7D\u8BF7\u6C42\uFF1A\u6210\u529F ".concat(success_count, "/").concat(data.length, "\uFF0C\u5931\u8D25 ").concat(failed_count, "/").concat(data.length);
+      if (success_count > 0) {
+        Message.warning(summary);
+      } else {
+        Message.error(summary);
+      }
+      console.error(messages.join('；'));
       return;
     }
     if (results.length !== data.length || results.some(function (item) {
@@ -3663,11 +4046,11 @@ function open_ariang(rpc) {
   var a = document.createElement('a');
   a.style.display = 'none';
   a.onclick = function () {
-    window.bp_aria2_window = window.open(config_config.ariang_host);
+    window.bp_aria2_window = window.open(config.ariang_host);
     if (hash_tag) {
       setTimeout(function () {
         // for safari
-        window.bp_aria2_window.location.href = config_config.ariang_host + hash_tag;
+        window.bp_aria2_window.location.href = config.ariang_host + hash_tag;
       }, 500);
     }
   };
@@ -3687,12 +4070,12 @@ function download_rpc_ariang_send(video) {
     var bp_aria2_window = window.bp_aria2_window;
     var cmd = ["url=".concat(encodeURIComponent(window.btoa(video.url))), "out=".concat(encodeURIComponent(video.filename)), "header=User-Agent:".concat(window.navigator.userAgent), "header=Referer:".concat(window.location.origin)];
     // issues#94
-    if (video.rpc_dir || config_config.ariang_dir) {
-      cmd.push("dir=".concat(encodeURIComponent(video.rpc_dir || config_config.ariang_dir)));
+    if (video.rpc_dir || config.ariang_dir) {
+      cmd.push("dir=".concat(encodeURIComponent(video.rpc_dir || config.ariang_dir)));
     }
     var task_hash = '#!/new/task?' + cmd.join('&');
     if (bp_aria2_window && !bp_aria2_window.closed) {
-      bp_aria2_window.location.href = config_config.ariang_host + task_hash;
+      bp_aria2_window.location.href = config.ariang_host + task_hash;
       Message.success('发送RPC请求');
     } else {
       Message.warning('AriaNg页面未打开');
@@ -3844,8 +4227,8 @@ function download_blob_merge(video_url, audio_url, filename) {
  * api
  */
 function download_api(url, filename) {
-  var api = config_config.download_api;
-  var api_sec = config_config.download_api_secret;
+  var api = config.download_api;
+  var api_sec = config.download_api_secret;
   if (!api) {
     Message.warning('请配置下载接口');
     return;
@@ -4134,12 +4517,11 @@ var Download = {
 };
 ;// ./src/html/config.html
 // Module
-var config_code = "<div id=\"bp_config\"> <div class=\"config-mark\"></div> <div class=\"config-bg\"> <span class=\"config-header\" style=\"font-size:20px;display:block;margin-bottom:15px\"> <b>bilibili视频下载 参数设置</b> <b> <a href=\"javascript:;\" id=\"reset_config\"> [重置] </a> <a style=\"text-decoration:underline\" href=\"javascript:;\" id=\"show_help\">&lt;通知/帮助&gt;</a> </b> </span> <div class=\"config-body\" style=\"display:flex;gap:10px;height:auto;min-height:340px\"> <div class=\"config-nav\" style=\"flex-shrink:0;border-right:1px solid #ddd;padding-right:10px;overflow-y:auto\"> <ul style=\"list-style:none;padding:0;margin:0;font-size:14px\"> <li><a href=\"javascript:;\" data-tab=\"basic\" class=\"tab-link active\">基本设置</a></li> <li><a href=\"javascript:;\" data-tab=\"download\" class=\"tab-link\">下载设置</a></li> <li><a href=\"javascript:;\" data-tab=\"other\" class=\"tab-link\">其他设置</a></li> </ul> </div> <div id=\"tab-content\" style=\"flex:1;overflow-y:auto;padding-left:10px;font-size:14px\"> <div class=\"tab-panel\" data-id=\"basic\"> <div style=\"margin:2% 0\"> <label for=\"base_api\" class=\"bp-label-help\" title=\"普通使用请勿修改\">请求地址：</label> <input id=\"base_api\" style=\"width:40%\"/>&nbsp;&nbsp;&nbsp;&nbsp; <label for=\"request_type\" class=\"bp-label-help\" title=\"自动模式优先使用本地请求\">请求方式：</label> <select id=\"request_type\"> <option value=\"auto\">自动判断</option> <option value=\"local\">本地请求</option> <option value=\"remote\">远程请求</option> </select> </div> <div style=\"margin:2% 0\"> <label for=\"format\" class=\"bp-label-help\" title=\"MP4 清晰度有限；DASH 为音视频分离格式，可获取更高清晰度；FLV 源已较少使用\">视频格式：</label> <select id=\"format\"> <option value=\"mp4\">MP4</option> <option value=\"flv\">FLV</option> <option value=\"dash\">DASH</option> </select>&nbsp;&nbsp;&nbsp;&nbsp; <label for=\"host_key\" class=\"bp-label-help\" title=\"特殊地区或播放异常时切换，可优先选择第一个本地探测CDN\">切换CDN：</label> <select id=\"host_key\"> {{host_key_options}} </select> </div> <div style=\"margin:2% 0\"> <label for=\"auto_download\" class=\"bp-label-help\" title=\"请求地址成功后自动点击下载视频按钮\">自动下载：</label> <select id=\"auto_download\"> <option value=\"0\">关闭</option> <option value=\"1\">开启</option> </select>&nbsp;&nbsp;&nbsp;&nbsp; <label for=\"video_quality\" class=\"bp-label-help\" title=\"跟随播放器或手动指定；脚本识别错误时可手动设置质量参数\">视频质量：</label> <select id=\"video_quality\"> {{video_quality_options}} </select> </div> <div style=\"margin:2% 0\"> <label for=\"download_type\" class=\"bp-label-help\" title=\"建议使用RPC接口下载，非HTTPS或非本地RPC域名使用AriaNg下载\">下载方式：</label> <select id=\"download_type\"> <option value=\"a\">URL链接</option> <option value=\"web\">Web请求</option> <option value=\"aria\">Aria2命令</option> <option value=\"blob\">Blob请求</option> <option value=\"blob_merge\">Blob合并</option> <option value=\"rpc\">RPC接口</option> <option value=\"ariang\">AriaNg</option> <option value=\"api\">API请求</option> </select>&nbsp;&nbsp;&nbsp;&nbsp; <label for=\"ariang_host\" class=\"bp-label-help\" title=\"AriaNg 网页控制台地址，用于 AriaNg 下载方式\">AriaNg地址：</label> <input id=\"ariang_host\" style=\"width:40%\"/> </div> <div style=\"margin:2% 0\"> <label for=\"rpc_domain\" class=\"bp-label-help\" title=\"RPC 默认使用 Motrix；其他 aria2 软件请修改域名、端口、路径和密钥\">RPC配置：[ 域名 : 端口 | 路径 | 密钥 ]</label> <a class=\"setting-context\" href=\"javascript:;\" id=\"ariang_sync_config\">同步至AriaNg</a><br/> <input id=\"rpc_domain\" placeholder=\"ws://192.168.1.1\" style=\"width:25%\"/> : <input id=\"rpc_port\" placeholder=\"6800\" style=\"width:10%\"/> | <input id=\"rpc_path\" placeholder=\"/jsonrpc\" style=\"width:20%\"/> | <input id=\"rpc_token\" placeholder=\"未设置不填\" style=\"width:15%;color:transparent\" onFocus=\"this.style.color='black';\" onBlur=\"this.style.color='transparent';\"/> </div> <div style=\"margin:2% 0\"> <label for=\"auth\" id=\"auth_help\" class=\"bp-label-help\" title=\"授权说明\">授权状态：</label> <select id=\"auth\" disabled=\"disabled\"> <option value=\"0\">未授权</option> <option value=\"1\">已授权</option> </select> <a class=\"setting-context\" href=\"javascript:;\" id=\"show_login\">扫码授权</a> <a class=\"setting-context\" href=\"javascript:;\" id=\"show_login_2\">网页授权</a> <a class=\"setting-context\" href=\"javascript:;\" id=\"show_logout\">取消授权</a> </div> </div> <div class=\"tab-panel\" data-id=\"download\"> <div style=\"margin:2% 0\"> <label for=\"filename_template\" class=\"bp-label-help\" title=\"支持 {default} 原文件名、{title} 视频/合集总标题、{part} 分P/单集标题、{p} 序号、{total} 总数、{bvid}、{aid}、{cid}、{epid}。示例：{p:03} 补零为 001。无需填写扩展名；非法字符替换为下划线，缺失字段留空，未知占位符原样保留。批量下载建议包含 {p} 或 {cid}，避免重名。\">文件名模板：</label> <input id=\"filename_template\" placeholder=\"留空沿用原命名，例如 {title} P{p:03} {part} [{cid}]\" style=\"width:70%\"/> </div> <div style=\"margin:2% 0\"> <label for=\"rpc_dir\" class=\"bp-label-help\" title=\"留空使用 RPC 软件的默认下载目录\">RPC下载目录：</label> <input id=\"rpc_dir\" placeholder=\"留空使用默认目录\" style=\"width:70%\"/> </div> <div style=\"margin:2% 0\"> <label for=\"ariang_dir\" class=\"bp-label-help\" title=\"留空使用 AriaNg 的默认下载目录\">AriaNg下载目录：</label> <input id=\"ariang_dir\" placeholder=\"留空使用默认目录\" style=\"width:70%\"/> </div> <div style=\"margin:2% 0\"> <span style=\"color:#555;font-size:13px;font-weight:500;padding-bottom:4px\">[Aria2参数]</span><br/> <label for=\"aria2c_connection_level\" class=\"bp-label-help\" title=\"档位 1：最大并发下载任务数 1，单任务对单个服务器的最大连接数 5；档位 8：最大并发下载任务数 16，单任务对单个服务器的最大连接数 8；档位 16：最大并发下载任务数 32，单任务对单个服务器的最大连接数 16。分别对应 --max-concurrent-downloads 和 --max-connection-per-server\">最大连接：</label> <select id=\"aria2c_connection_level\"> <option value=\"min\">1</option> <option value=\"mid\">8</option> <option value=\"max\">16</option> </select>&nbsp;&nbsp;&nbsp;&nbsp; <label for=\"aria2c_addition_parameters\" class=\"bp-label-help\" title=\"追加到 aria2c 命令末尾的额外参数，例如限速、代理等\">附加参数：</label> <input id=\"aria2c_addition_parameters\" placeholder=\"见Aria2c文档\" style=\"width:40%\"/> </div> <div style=\"margin:2% 0\"> <span class=\"bp-label-help\" title=\"接口是自定义下载服务的 API 地址；密钥可选，用于服务端校验请求签名\" style=\"color:#555;font-size:13px;font-weight:500;padding-bottom:4px\">[API下载参数]</span> <a class=\"setting-context\" target=\"_blank\" href=\"https://github.com/injahow/idm-agent\">参考IDM-Agent</a><br/> <label for=\"download_api\" class=\"bp-label-help\" title=\"接收下载任务的 API 地址\" style=\"min-width:0\">接口：</label> <input id=\"download_api\" placeholder=\"自定义API下载接口\" style=\"width:40%\"/>&nbsp;&nbsp;&nbsp;&nbsp; <label for=\"download_api_secret\" class=\"bp-label-help\" title=\"可选，用于服务端校验请求签名；留空则不签名\" style=\"min-width:0\">密钥：</label> <input id=\"download_api_secret\" style=\"width:22%;color:transparent\" onFocus=\"this.style.color='black';\" onBlur=\"this.style.color='transparent';\"/> </div> <div style=\"margin:2% 0\"> <label for=\"video_list_auto_scroll_load\" class=\"bp-label-help\" title=\"批量下载时自动滚动播放列表，触发懒加载以获取完整视频列表\">自动滚动加载：</label> <select id=\"video_list_auto_scroll_load\"> <option value=\"0\">关闭</option> <option value=\"1\">开启</option> </select> </div> </div> <div class=\"tab-panel\" data-id=\"other\" style=\"display:none\"> <div style=\"margin:2% 0\"> <label for=\"replace_force\" class=\"bp-label-help\" title=\"使用请求到的视频地址在 DPlayer 播放\">强制换源：</label> <select id=\"replace_force\"> <option value=\"0\">关闭</option> <option value=\"1\">开启</option> </select>&nbsp;&nbsp;&nbsp;&nbsp; <label for=\"danmaku_speed\" class=\"bp-label-help\" title=\"弹幕滑过 DPlayer 的时间（秒）\">弹幕速度：</label> <input id=\"danmaku_speed\" style=\"width:10%\"/> s&nbsp;&nbsp;&nbsp;&nbsp; <label for=\"danmaku_fontsize\" class=\"bp-label-help\" title=\"DPlayer 弹幕字号（px）\">弹幕字号：</label> <input id=\"danmaku_fontsize\" style=\"width:10%\"/> px </div> <div style=\"margin:2% 0;white-space:nowrap\"> <label for=\"show_ui_timeout\" class=\"bp-label-help\" title=\"脚本等待工具栏出现的超时时间（秒，正整数），超时后按“加载提示”处理\">UI超时时间：</label> <input id=\"show_ui_timeout\" style=\"width:52px\"> s&nbsp;&nbsp;&nbsp;&nbsp; <label for=\"show_ui_confirm\" class=\"bp-label-help\" title=\"UI 异常时弹窗提示是否手动加载\">UI加载提示：</label> <select id=\"show_ui_confirm\"> <option value=\"0\">关闭</option> <option value=\"1\">开启</option> </select>&nbsp;&nbsp;&nbsp;&nbsp; <label for=\"show_ui_confirm_load_force\" class=\"bp-label-help\" title=\"超时后直接加载工具栏，可能导致页面异常\">UI强制加载：</label> <select id=\"show_ui_confirm_load_force\"> <option value=\"0\">关闭</option> <option value=\"1\">开启</option> </select> </div> <div style=\"margin:2% 0\"> <label for=\"show_motrix_confirm\" class=\"bp-label-help\" title=\"使用 RPC 下载时弹窗提示是否启动 Motrix\">提示启动Motrix：</label> <select id=\"show_motrix_confirm\"> <option value=\"0\">关闭</option> <option value=\"1\">开启</option> </select>&nbsp;&nbsp;&nbsp;&nbsp; <label for=\"show_motrix_confirm_open_auto\" class=\"bp-label-help\" title=\"前提：使用 RPC 下载并开启“提示启动Motrix”；检测到 Motrix 未运行时不弹窗，直接尝试启动\">自动启动Motrix：</label> <select id=\"show_motrix_confirm_open_auto\"> <option value=\"0\">关闭</option> <option value=\"1\">开启</option> </select> </div> </div> </div> </div> <div class=\"config-footer\" style=\"text-align:right;margin-top:20px\"> <button class=\"setting-button\" id=\"save_config\">确定</button> </div> </div> <style>#bp_config{opacity:0;display:none;position:fixed;inset:0px;top:0;left:0;width:100%;height:100%;z-index:10000}#bp_config .config-bg{position:absolute;display:flex;flex-direction:column;background:#fff;border-radius:10px;padding:20px;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;max-width:90vw;max-height:90vh;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.2);z-index:10001}#bp_config .config-header{flex:0 0 auto}#bp_config .config-body{flex:1 1 auto;min-height:340px;max-height:calc(90vh - 160px);overflow:hidden}#bp_config #tab-content{min-height:0}#bp_config .config-footer{flex:0 0 auto}#bp_config .config-mark{width:100%;height:100%;position:fixed;top:0;left:0;background:rgba(0,0,0,.5);z-index:10000}#bp_config .setting-button{width:120px;height:40px;border-width:0;border-radius:3px;background:#1e90ff;cursor:pointer;outline:0;color:#fff;font-size:17px}#bp_config .setting-button:hover{background:#59f}#bp_config .setting-context{margin:0 1%;color:#00f}#bp_config .setting-context:hover{color:red}#bp_config .tab-link{display:block;padding:8px 10px;margin:4px 0;border-radius:4px;color:#333;text-decoration:none;font-weight:500}#bp_config .tab-link:hover{background:#eef5ff}#bp_config .tab-link.active{background:#1e90ff;color:#fff}#bp_config .bp-label-help{cursor:help}#bp_config .bp-label-help:hover{color:#1e90ff}#bp_config label{font-weight:500;min-width:60px;display:inline-block}#bp_config input,#bp_config select{padding:4px 6px;border:1px solid #ccc;border-radius:3px}#bp_config input:focus,#bp_config select:focus{border-color:#1e90ff;outline:0}</style> </div> ";
+var config_code = "<div id=\"bp_config\"> <div class=\"config-mark\"></div> <div class=\"config-bg\"> <span class=\"config-header\" style=\"font-size:20px;display:block;margin-bottom:15px\"> <b>bilibili视频下载 参数设置</b> <b> <a href=\"javascript:;\" id=\"reset_config\"> [重置] </a> <a style=\"text-decoration:underline\" href=\"javascript:;\" id=\"show_help\">&lt;通知/帮助&gt;</a> </b> </span> <div class=\"config-body\" style=\"display:flex;gap:10px;height:auto\"> <div class=\"config-nav\" style=\"flex-shrink:0;border-right:1px solid #ddd;padding-right:10px;overflow-y:auto\"> <ul style=\"list-style:none;padding:0;margin:0;font-size:14px\"> <li><a href=\"javascript:;\" data-tab=\"basic\" class=\"tab-link active\">基本设置</a></li> <li><a href=\"javascript:;\" data-tab=\"download\" class=\"tab-link\">下载设置</a></li> <li><a href=\"javascript:;\" data-tab=\"other\" class=\"tab-link\">其他设置</a></li> </ul> </div> <div id=\"tab-content\" style=\"flex:1;overflow-y:auto;padding-left:10px;font-size:14px\"> <div class=\"tab-panel\" data-id=\"basic\"> <div style=\"margin:2% 0\"> <label for=\"base_api\" class=\"bp-label-help\" title=\"普通使用请勿修改\">请求地址：</label> <input id=\"base_api\" style=\"width:40%\"/>&nbsp;&nbsp;&nbsp;&nbsp; <label for=\"request_type\" class=\"bp-label-help\" title=\"自动模式优先使用本地请求\">请求方式：</label> <select id=\"request_type\"> <option value=\"auto\">自动判断</option> <option value=\"local\">本地请求</option> <option value=\"remote\">远程请求</option> </select> </div> <div style=\"margin:2% 0\"> <label for=\"format\" class=\"bp-label-help\" title=\"MP4 清晰度有限；DASH 为音视频分离格式，可获取更高清晰度；FLV 源已较少使用\">视频格式：</label> <select id=\"format\"> <option value=\"mp4\">MP4</option> <option value=\"flv\">FLV</option> <option value=\"dash\">DASH</option> </select>&nbsp;&nbsp;&nbsp;&nbsp; <label for=\"host_key\" class=\"bp-label-help\" title=\"特殊地区或播放异常时切换，可优先选择第一个本地探测CDN\">切换CDN：</label> <select id=\"host_key\"> {{host_key_options}} </select> </div> <div style=\"margin:2% 0\"> <label for=\"auto_download\" class=\"bp-label-help\" title=\"请求地址成功后自动点击下载视频按钮\">自动下载：</label> <select id=\"auto_download\"> <option value=\"0\">关闭</option> <option value=\"1\">开启</option> </select>&nbsp;&nbsp;&nbsp;&nbsp; <label for=\"video_quality\" class=\"bp-label-help\" title=\"跟随播放器或手动指定；脚本识别错误时可手动设置质量参数\">视频质量：</label> <select id=\"video_quality\"> {{video_quality_options}} </select> </div> <div style=\"margin:2% 0\"> <label for=\"download_type\" class=\"bp-label-help\" title=\"建议使用RPC接口下载，非HTTPS或非本地RPC域名使用AriaNg下载\">下载方式：</label> <select id=\"download_type\"> <option value=\"a\">URL链接</option> <option value=\"web\">Web请求</option> <option value=\"aria\">Aria2命令</option> <option value=\"blob\">Blob请求</option> <option value=\"blob_merge\">Blob合并</option> <option value=\"rpc\">RPC接口</option> <option value=\"ariang\">AriaNg</option> <option value=\"api\">API请求</option> </select>&nbsp;&nbsp;&nbsp;&nbsp; <label for=\"ariang_host\" class=\"bp-label-help\" title=\"AriaNg 网页控制台地址，用于 AriaNg 下载方式\">AriaNg地址：</label> <input id=\"ariang_host\" style=\"width:40%\"/> </div> <div style=\"margin:2% 0\"> <label for=\"rpc_domain\" class=\"bp-label-help\" title=\"RPC 默认使用 Motrix；其他 aria2 软件请修改域名、端口、路径和密钥\">RPC配置：[ 域名 : 端口 | 路径 | 密钥 ]</label> <a class=\"setting-context\" href=\"javascript:;\" id=\"ariang_sync_config\">同步至AriaNg</a><br/> <input id=\"rpc_domain\" placeholder=\"ws://192.168.1.1\" style=\"width:25%\"/> : <input id=\"rpc_port\" placeholder=\"6800\" style=\"width:10%\"/> | <input id=\"rpc_path\" placeholder=\"/jsonrpc\" style=\"width:20%\"/> | <input id=\"rpc_token\" placeholder=\"未设置不填\" style=\"width:15%;color:transparent\" onFocus=\"this.style.color='black';\" onBlur=\"this.style.color='transparent';\"/> </div> <div style=\"margin:2% 0\"> <label for=\"auth\" id=\"auth_help\" class=\"bp-label-help\" title=\"授权说明\">授权状态：</label> <select id=\"auth\" disabled=\"disabled\"> <option value=\"0\">未授权</option> <option value=\"1\">已授权</option> </select> <a class=\"setting-context\" href=\"javascript:;\" id=\"show_login\">扫码授权</a> <a class=\"setting-context\" href=\"javascript:;\" id=\"show_login_2\">网页授权</a> <a class=\"setting-context\" href=\"javascript:;\" id=\"show_logout\">取消授权</a> </div> </div> <div class=\"tab-panel\" data-id=\"download\"> <div style=\"margin:2% 0\"> <label for=\"filename_template\" class=\"bp-label-help\" title=\"支持 {default} 原文件名、{title} 视频/合集总标题、{part} 分P/单集标题、{p} 序号、{total} 总数、{bvid}、{aid}、{cid}、{epid}。示例：{p:03} 补零为 001。无需填写扩展名；非法字符替换为下划线，缺失字段留空，未知占位符原样保留。批量下载建议包含 {p} 或 {cid}，避免重名。\">文件名模板：</label> <input id=\"filename_template\" placeholder=\"留空沿用原命名，例如 {title} P{p:03} {part} [{cid}]\" style=\"width:70%\"/> </div> <div style=\"margin:2% 0\"> <label for=\"rpc_dir\" class=\"bp-label-help\" title=\"留空使用 RPC 软件的默认下载目录\">RPC下载目录：</label> <input id=\"rpc_dir\" placeholder=\"留空使用默认目录\" style=\"width:70%\"/> </div> <div style=\"margin:2% 0\"> <label for=\"ariang_dir\" class=\"bp-label-help\" title=\"留空使用 AriaNg 的默认下载目录\">AriaNg下载目录：</label> <input id=\"ariang_dir\" placeholder=\"留空使用默认目录\" style=\"width:70%\"/> </div> <div style=\"margin:2% 0\"> <span style=\"color:#555;font-size:13px;font-weight:500;padding-bottom:4px\">[Aria2参数]</span><br/> <label for=\"aria2c_connection_level\" class=\"bp-label-help\" title=\"档位 1：最大并发下载任务数 1，单任务对单个服务器的最大连接数 5；档位 8：最大并发下载任务数 16，单任务对单个服务器的最大连接数 8；档位 16：最大并发下载任务数 32，单任务对单个服务器的最大连接数 16。分别对应 --max-concurrent-downloads 和 --max-connection-per-server\">最大连接：</label> <select id=\"aria2c_connection_level\"> <option value=\"min\">1</option> <option value=\"mid\">8</option> <option value=\"max\">16</option> </select>&nbsp;&nbsp;&nbsp;&nbsp; <label for=\"aria2c_addition_parameters\" class=\"bp-label-help\" title=\"追加到 aria2c 命令末尾的额外参数，例如限速、代理等\">附加参数：</label> <input id=\"aria2c_addition_parameters\" placeholder=\"见Aria2c文档\" style=\"width:40%\"/> </div> <div style=\"margin:2% 0\"> <span class=\"bp-label-help\" title=\"接口是自定义下载服务的 API 地址；密钥可选，用于服务端校验请求签名\" style=\"color:#555;font-size:13px;font-weight:500;padding-bottom:4px\">[API下载参数]</span> <a class=\"setting-context\" target=\"_blank\" href=\"https://github.com/injahow/idm-agent\">参考IDM-Agent</a><br/> <label for=\"download_api\" class=\"bp-label-help\" title=\"接收下载任务的 API 地址\" style=\"min-width:0\">接口：</label> <input id=\"download_api\" placeholder=\"自定义API下载接口\" style=\"width:40%\"/>&nbsp;&nbsp;&nbsp;&nbsp; <label for=\"download_api_secret\" class=\"bp-label-help\" title=\"可选，用于服务端校验请求签名；留空则不签名\" style=\"min-width:0\">密钥：</label> <input id=\"download_api_secret\" style=\"width:22%;color:transparent\" onFocus=\"this.style.color='black';\" onBlur=\"this.style.color='transparent';\"/> </div> <div style=\"margin:2% 0\"> <label for=\"video_list_auto_scroll_load\" class=\"bp-label-help\" title=\"批量下载时自动滚动播放列表，触发懒加载以获取完整视频列表\">自动滚动加载：</label> <select id=\"video_list_auto_scroll_load\"> <option value=\"0\">关闭</option> <option value=\"1\">开启</option> </select> </div> </div> <div class=\"tab-panel\" data-id=\"other\" style=\"display:none\"> <div style=\"margin:2% 0\"> <label for=\"replace_force\" class=\"bp-label-help\" title=\"使用请求到的视频地址在 DPlayer 播放\">强制换源：</label> <select id=\"replace_force\"> <option value=\"0\">关闭</option> <option value=\"1\">开启</option> </select>&nbsp;&nbsp;&nbsp;&nbsp; <label for=\"danmaku_speed\" class=\"bp-label-help\" title=\"弹幕滑过 DPlayer 的时间（秒）\">弹幕速度：</label> <input id=\"danmaku_speed\" style=\"width:10%\"/> s&nbsp;&nbsp;&nbsp;&nbsp; <label for=\"danmaku_fontsize\" class=\"bp-label-help\" title=\"DPlayer 弹幕字号（px）\">弹幕字号：</label> <input id=\"danmaku_fontsize\" style=\"width:10%\"/> px </div> <div style=\"margin:2% 0;white-space:nowrap\"> <label for=\"show_ui_timeout\" class=\"bp-label-help\" title=\"脚本等待工具栏出现的超时时间（秒，正整数），超时后按“加载提示”处理\">UI超时时间：</label> <input id=\"show_ui_timeout\" style=\"width:52px\"> s&nbsp;&nbsp;&nbsp;&nbsp; <label for=\"show_ui_confirm\" class=\"bp-label-help\" title=\"UI 异常时弹窗提示是否手动加载\">UI加载提示：</label> <select id=\"show_ui_confirm\"> <option value=\"0\">关闭</option> <option value=\"1\">开启</option> </select>&nbsp;&nbsp;&nbsp;&nbsp; <label for=\"show_ui_confirm_load_force\" class=\"bp-label-help\" title=\"超时后直接加载工具栏，可能导致页面异常\">UI强制加载：</label> <select id=\"show_ui_confirm_load_force\"> <option value=\"0\">关闭</option> <option value=\"1\">开启</option> </select> </div> <div style=\"margin:2% 0\"> <label for=\"show_motrix_confirm\" class=\"bp-label-help\" title=\"使用 RPC 下载时弹窗提示是否启动 Motrix\">提示启动Motrix：</label> <select id=\"show_motrix_confirm\"> <option value=\"0\">关闭</option> <option value=\"1\">开启</option> </select>&nbsp;&nbsp;&nbsp;&nbsp; <label for=\"show_motrix_confirm_open_auto\" class=\"bp-label-help\" title=\"前提：使用 RPC 下载并开启“提示启动Motrix”；检测到 Motrix 未运行时不弹窗，直接尝试启动\">自动启动Motrix：</label> <select id=\"show_motrix_confirm_open_auto\"> <option value=\"0\">关闭</option> <option value=\"1\">开启</option> </select> </div> </div> </div> </div> <div class=\"config-footer\" style=\"text-align:right;margin-top:20px\"> <button class=\"setting-button\" id=\"save_config\">确定</button> </div> </div> <style>#bp_config{opacity:0;display:none;position:fixed;inset:0px;top:0;left:0;width:100%;height:100%;z-index:10000}#bp_config .config-bg{position:absolute;display:flex;flex-direction:column;background:#fff;border-radius:10px;padding:20px;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;max-width:90vw;max-height:90vh;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.2);z-index:10001}#bp_config .config-header{flex:0 0 auto}#bp_config .config-body{flex:1 1 auto;min-height:min(340px,calc(90vh - 160px));max-height:calc(90vh - 160px);overflow:hidden}#bp_config #tab-content{min-height:0}#bp_config .config-footer{flex:0 0 auto}#bp_config .config-mark{width:100%;height:100%;position:fixed;top:0;left:0;background:rgba(0,0,0,.5);z-index:10000}#bp_config .setting-button{width:120px;height:40px;border-width:0;border-radius:3px;background:#1e90ff;cursor:pointer;outline:0;color:#fff;font-size:17px}#bp_config .setting-button:hover{background:#59f}#bp_config .setting-context{margin:0 1%;color:#00f}#bp_config .setting-context:hover{color:red}#bp_config .tab-link{display:block;padding:8px 10px;margin:4px 0;border-radius:4px;color:#333;text-decoration:none;font-weight:500}#bp_config .tab-link:hover{background:#eef5ff}#bp_config .tab-link.active{background:#1e90ff;color:#fff}#bp_config .bp-label-help{cursor:help}#bp_config .bp-label-help:hover{color:#1e90ff}#bp_config label{font-weight:500;min-width:60px;display:inline-block}#bp_config input,#bp_config select{padding:4px 6px;border:1px solid #ccc;border-radius:3px}#bp_config input:focus,#bp_config select:focus{border-color:#1e90ff;outline:0}</style> </div> ";
 // Exports
-/* harmony default export */ var config = (config_code);
+/* harmony default export */ var html_config = (config_code);
 ;// ./src/js/ui/config.js
 function config_typeof(o) { "@babel/helpers - typeof"; return config_typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, config_typeof(o); }
-var _document$head$innerH;
 function config_ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function config_objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? config_ownKeys(Object(t), !0).forEach(function (r) { config_defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : config_ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function config_defineProperty(e, r, t) { return (r = config_toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
@@ -4154,87 +4536,7 @@ function config_toPrimitive(t, e) { if ("object" != config_typeof(t) || !t) retu
 
 
 
-var config_config = {
-  base_api: 'https://api.injahow.cn/bparse/',
-  request_type: 'auto',
-  format: 'mp4',
-  host_key: '0',
-  replace_force: '0',
-  download_type: 'web',
-  batch_download_type: 'rpc',
-  filename_template: '',
-  // rpc
-  rpc_domain: 'http://localhost',
-  rpc_port: '16800',
-  rpc_token: '',
-  rpc_path: '/jsonrpc',
-  rpc_dir: '',
-  // aria2
-  aria2c_connection_level: 'min',
-  aria2c_addition_parameters: '',
-  ariang_host: 'http://ariang.injahow.cn/',
-  ariang_dir: '',
-  download_api: 'http://localhost:16880/download',
-  download_api_secret: '',
-  auto_download: '0',
-  video_quality: '0',
-  danmaku_speed: '15',
-  danmaku_fontsize: '22',
-  show_ui_timeout: '8',
-  show_ui_confirm: '0',
-  show_ui_confirm_load_force: '0',
-  show_motrix_confirm: '0',
-  show_motrix_confirm_open_auto: '0',
-  video_list_auto_scroll_load: '0'
-};
-var default_config = Object.assign({}, config_config); // 浅拷贝
-// 差量保存配置，供设置面板和批量下载弹窗共用
-function saveConfig() {
-  var config_str = {};
-  for (var key in default_config) {
-    if (config_config[key] !== default_config[key]) {
-      config_str[key] = config_config[key];
-    }
-  }
-  store.set('config_str', JSON.stringify(config_str));
-}
-var hostMap = {
-  local: ((_document$head$innerH = document.head.innerHTML.match(/up[\w-]+\.bilivideo\.com/)) === null || _document$head$innerH === void 0 ? void 0 : _document$head$innerH[0]) || '未发现本地CDN',
-  bd: 'upos-sz-mirrorbd.bilivideo.com',
-  ks3: 'upos-sz-mirrorks3.bilivideo.com',
-  ks3b: 'upos-sz-mirrorks3b.bilivideo.com',
-  ks3c: 'upos-sz-mirrorks3c.bilivideo.com',
-  ks32: 'upos-sz-mirrorks32.bilivideo.com',
-  kodo: 'upos-sz-mirrorkodo.bilivideo.com',
-  kodob: 'upos-sz-mirrorkodob.bilivideo.com',
-  cos: 'upos-sz-mirrorcos.bilivideo.com',
-  cosb: 'upos-sz-mirrorcosb.bilivideo.com',
-  bos: 'upos-sz-mirrorbos.bilivideo.com',
-  wcs: 'upos-sz-mirrorwcs.bilivideo.com',
-  wcsb: 'upos-sz-mirrorwcsb.bilivideo.com',
-  /* 不限CROS, 限制UA */
-  hw: 'upos-sz-mirrorhw.bilivideo.com',
-  hwb: 'upos-sz-mirrorhwb.bilivideo.com',
-  upbda2: 'upos-sz-upcdnbda2.bilivideo.com',
-  upws: 'upos-sz-upcdnws.bilivideo.com',
-  uptx: 'upos-sz-upcdntx.bilivideo.com',
-  uphw: 'upos-sz-upcdnhw.bilivideo.com',
-  js: 'upos-tf-all-js.bilivideo.com',
-  hk: 'cn-hk-eq-bcache-01.bilivideo.com',
-  akamai: 'upos-hz-mirrorakam.akamaized.net'
-};
-var videoQualityMap = {
-  127: '8K 超高清',
-  120: '4K 超高清',
-  116: '1080P 60帧',
-  112: '1080P 高码率',
-  80: '1080P 高清',
-  74: '720P 60帧',
-  64: '720P 准高清',
-  48: '720P 高清(MP4)',
-  32: '480P 清晰',
-  16: '360P 流畅'
-};
+
 var help_clicked = false;
 var config_functions = {
   save_config: function save_config() {
@@ -4244,7 +4546,7 @@ var config_functions = {
     } catch (err) {
       old_config = {};
     } finally {
-      old_config = config_objectSpread(config_objectSpread({}, default_config), old_config);
+      old_config = config_objectSpread(config_objectSpread({}, defaultConfig), old_config);
     }
     // 差量保存
     saveConfig();
@@ -4252,35 +4554,35 @@ var config_functions = {
     // 判断重新请求 todo: auth
     for (var _i = 0, _arr = ['base_api', 'format', 'video_quality']; _i < _arr.length; _i++) {
       var key = _arr[_i];
-      if (config_config[key] !== old_config[key]) {
+      if (config[key] !== old_config[key]) {
         $('#video_download').hide();
         $('#video_download_2').hide();
         break;
       }
     }
-    if (config_config.host_key !== old_config.host_key) {
+    if (config.host_key !== old_config.host_key) {
       check.refresh();
       $('#video_url').attr('href', '#');
       $('#video_url_2').attr('href', '#');
     }
     // 选择 AriaNg 或修改 RPC 配置时，提示打开控制台并同步配置
-    var useAriang = config_config.download_type === 'ariang';
-    var rpcChanged = config_config.rpc_domain !== old_config.rpc_domain;
-    var downloadTypeChanged = config_config.download_type !== old_config.download_type;
+    var useAriang = config.download_type === 'ariang';
+    var rpcChanged = config.rpc_domain !== old_config.rpc_domain;
+    var downloadTypeChanged = config.download_type !== old_config.download_type;
     if (useAriang && (rpcChanged || downloadTypeChanged)) {
       MessageBox.confirm('已选择 AriaNg 下载方式，是否打开 AriaNg 控制台并同步 RPC 配置？', function () {
         Download.open_ariang({
-          domain: config_config.rpc_domain,
-          port: config_config.rpc_port,
-          path: config_config.rpc_path,
-          token: config_config.rpc_token
+          domain: config.rpc_domain,
+          port: config.rpc_port,
+          path: config.rpc_path,
+          token: config.rpc_token
         });
       });
     }
     // 更新弹幕设置
     for (var _i2 = 0, _arr2 = ['danmaku_speed', 'danmaku_fontsize']; _i2 < _arr2.length; _i2++) {
       var _key = _arr2[_i2];
-      if (config_config[_key] !== old_config[_key]) {
+      if (config[_key] !== old_config[_key]) {
         player.danmaku.config();
         break;
       }
@@ -4293,9 +4595,9 @@ var config_functions = {
     scroll_scroll.show();
   },
   reset_config: function reset_config() {
-    for (var key in default_config) {
-      config_config[key] = default_config[key];
-      $("#".concat(key)).val(default_config[key]);
+    for (var key in defaultConfig) {
+      config[key] = defaultConfig[key];
+      $("#".concat(key)).val(defaultConfig[key]);
     }
   },
   show_help: function show_help() {
@@ -4305,7 +4607,7 @@ var config_functions = {
     }
     help_clicked = true;
     ajax({
-      url: "".concat(config_config.base_api).concat(config_config.base_api.endsWith('/') ? '' : '/', "auth/?act=help"),
+      url: "".concat(config.base_api).concat(config.base_api.endsWith('/') ? '' : '/', "auth/?act=help"),
       dataType: 'text'
     }).then(function (res) {
       if (res) {
@@ -4328,14 +4630,14 @@ var config_functions = {
   },
   ariang_sync_config: function ariang_sync_config() {
     var rpc = {
-      domain: config_config.rpc_domain,
-      port: config_config.rpc_port,
-      path: config_config.rpc_path,
-      token: config_config.rpc_token
+      domain: config.rpc_domain,
+      port: config.rpc_port,
+      path: config.rpc_path,
+      token: config.rpc_token
     };
     var ariang_window = window.bp_aria2_window;
     if (ariang_window && !ariang_window.closed) {
-      ariang_window.location.href = config_config.ariang_host + Download.get_ariang_set_hash(rpc);
+      ariang_window.location.href = config.ariang_host + Download.get_ariang_set_hash(rpc);
       Message.info('已同步配置');
       return;
     }
@@ -4349,7 +4651,7 @@ function initConfig(el) {
     options += "<option value=\"".concat(k, "\">").concat(hostMap[k], "</option>");
   }
   // config_html 是 ESM 导入绑定，不能赋值；用局部变量拼接模板
-  var config_html_str = config.replace('{{host_key_options}}', options);
+  var config_html_str = html_config.replace('{{host_key_options}}', options);
   // 注入 video_quality_options
   options = '<option value="0">与播放器相同</option>';
   for (var _k in videoQualityMap) {
@@ -4405,8 +4707,8 @@ function initConfig(el) {
   try {
     var old_config = JSON.parse(config_str);
     for (var key in old_config) {
-      if (Object.hasOwnProperty.call(config_config, key)) {
-        config_config[key] = old_config[key];
+      if (Object.hasOwnProperty.call(config, key)) {
+        config[key] = old_config[key];
       }
     }
   } catch (_unused) {
@@ -4416,10 +4718,10 @@ function initConfig(el) {
   // 函数绑定
   var _loop = function _loop(_key2) {
     $("#".concat(_key2)).on('input', function (e) {
-      config_config[_key2] = e.delegateTarget.value;
+      config[_key2] = e.delegateTarget.value;
     });
   };
-  for (var _key2 in config_config) {
+  for (var _key2 in config) {
     _loop(_key2);
   }
   for (var _k2 in config_functions) {
@@ -4427,8 +4729,8 @@ function initConfig(el) {
     !!e && (e.onclick = config_functions[_k2]);
   }
   // 渲染数据
-  for (var _key3 in config_config) {
-    $("#".concat(_key3)).val(config_config[_key3]);
+  for (var _key3 in config) {
+    $("#".concat(_key3)).val(config[_key3]);
   }
   window.onbeforeunload = function () {
     // todo
@@ -4439,294 +4741,6 @@ function initConfig(el) {
   };
 }
 
-;// ./src/js/utils/cookie.js
-function getCookie(cookieName) {
-  var cookieList = document.cookie.split(';');
-  for (var i = 0; i < cookieList.length; ++i) {
-    var arr = cookieList[i].split('=');
-    if (cookieName === arr[0].trim()) {
-      return arr[1];
-    }
-  }
-  return null;
-}
-
-;// ./src/js/auth.js
-function auth_typeof(o) { "@babel/helpers - typeof"; return auth_typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, auth_typeof(o); }
-function auth_ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function auth_objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? auth_ownKeys(Object(t), !0).forEach(function (r) { auth_defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : auth_ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function auth_defineProperty(e, r, t) { return (r = auth_toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function auth_classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
-function auth_defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, auth_toPropertyKey(o.key), o); } }
-function auth_createClass(e, r, t) { return r && auth_defineProperties(e.prototype, r), t && auth_defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
-function auth_toPropertyKey(t) { var i = auth_toPrimitive(t, "string"); return "symbol" == auth_typeof(i) ? i : i + ""; }
-function auth_toPrimitive(t, e) { if ("object" != auth_typeof(t) || !t) return t; var r; if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) { var i = r.call(t, e || "default"); if ("object" != auth_typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === e ? String : Number)(t); }
-;
-
-
-
-
-
-
-var Auth = /*#__PURE__*/function () {
-  function Auth() {
-    auth_classCallCheck(this, Auth);
-    this.auth_clicked = false;
-    this.auth_window = null;
-    this.TV_KEY = '4409e2ce8ffd12b8';
-    this.TV_SEC = '59b43e04ad6965f34319062b478f83dd';
-  }
-  auth_createClass(Auth, [{
-    key: "hasAuth",
-    value: function hasAuth() {
-      return store.get('auth_id') && store.get('auth_sec');
-    }
-  }, {
-    key: "checkLoginStatus",
-    value: function checkLoginStatus() {
-      var _this = this;
-      var _ref = [store.get('auth_id'), store.get('auth_sec'), store.get('access_key'), store.get('auth_time') || 0],
-        auth_id = _ref[0],
-        auth_sec = _ref[1],
-        access_key = _ref[2],
-        auth_time = _ref[3];
-      if (!auth_id && !auth_sec) return;
-      if (config_config.base_api !== store.get('pre_base_api') || Date.now() - parseInt(auth_time) > 24 * 3600 * 1e3) {
-        if (!access_key) {
-          Message.info('授权已失效');
-          this.reLogin();
-          return;
-        }
-        ajax({
-          url: "https://passport.bilibili.com/api/oauth?access_key=".concat(access_key),
-          type: 'GET',
-          dataType: 'json'
-        }).then(function (res) {
-          if (res.code) {
-            Message.info('授权已过期，准备重新授权');
-            _this.reLogin();
-            return;
-          }
-          store.set('auth_time', Date.now());
-          ajax({
-            url: "".concat(config_config.base_api).concat(config_config.base_api.endsWith('/') ? '' : '/', "auth/?act=check&auth_id=").concat(auth_id, "&auth_sec=").concat(auth_sec),
-            type: 'GET',
-            dataType: 'json'
-          }).then(function (res) {
-            if (res.code) {
-              Message.info('检查失败，准备重新授权');
-              _this.reLogin();
-            }
-          });
-        });
-      }
-      store.set('pre_base_api', config_config.base_api);
-    }
-  }, {
-    key: "_login",
-    value: function _login(resolve) {
-      var _this2 = this;
-      if (this.auth_clicked) {
-        Message.miaow();
-        return;
-      }
-      this.auth_clicked = true;
-      ajax({
-        url: 'https://passport.bilibili.com/x/passport-tv-login/qrcode/auth_code',
-        type: 'POST',
-        data: getSignData({
-          appkey: this.TV_KEY,
-          csrf: getCookie('bili_jct') || '',
-          local_id: '0',
-          ts: Date.now()
-        }, this.TV_SEC)
-      }).then(resolve).catch(function () {
-        return _this2.auth_clicked = false;
-      });
-    }
-  }, {
-    key: "login",
-    value: function login() {
-      var useApp = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '1';
-      var do_login = useApp === '1' // 绑定 this
-      ? this.loginApp.bind(this) : this.loginWeb.bind(this);
-      if (store.get('auth_id')) {
-        MessageBox.confirm('发现授权记录，是否重新授权？', do_login);
-        return;
-      }
-      do_login();
-    }
-  }, {
-    key: "reLogin",
-    value: function reLogin() {
-      this.logout();
-      store.set('auth_time', '0');
-      this.loginApp();
-    }
-  }, {
-    key: "loginApp",
-    value: function loginApp() {
-      var _this3 = this;
-      this._login(function (res) {
-        if (!res || res.code) {
-          return;
-        }
-        var _res$data = res.data,
-          url = _res$data.url,
-          auth_code = _res$data.auth_code;
-        var is_login = 0;
-        var box = MessageBox.alert('<p>请使用<a href="https://app.bilibili.com/" target="_blank">哔哩哔哩客户端</a>扫码登录</p><div id="login_qrcode"></div>', function () {
-          if (!is_login) {
-            Message.info('登陆失败！');
-          }
-          clearInterval(timer);
-          _this3.auth_clicked = false;
-        });
-        new QRCode(document.getElementById('login_qrcode'), url);
-        var timer = setInterval(function () {
-          _ajax({
-            url: "https://passport.bilibili.com/x/passport-tv-login/qrcode/poll",
-            type: 'POST',
-            data: getSignData({
-              appkey: _this3.TV_KEY,
-              auth_code: auth_code,
-              csrf: getCookie('bili_jct') || '',
-              local_id: '0',
-              ts: Date.now().toString()
-            }, _this3.TV_SEC)
-          }).then(function (res) {
-            if (!res.code && res.data) {
-              console.log('login success');
-              is_login = 1;
-              _this3.doAuth(res.data);
-              box.affirm();
-            } else if (res.code === 86038) {
-              box.affirm();
-            }
-          });
-        }, 3000);
-      });
-    }
-  }, {
-    key: "loginWeb",
-    value: function loginWeb() {
-      var _this4 = this;
-      this._login(function (res) {
-        if (!res || res.code) {
-          return;
-        }
-        var _res$data2 = res.data,
-          url = _res$data2.url,
-          auth_code = _res$data2.auth_code;
-        _this4.auth_window = window.open(url);
-        var is_login = 0;
-        var timer = setInterval(function () {
-          if (!_this4.auth_window || _this4.auth_window.closed) {
-            clearInterval(timer);
-            _this4.auth_clicked = false;
-            if (!is_login) {
-              Message.info('登陆失败！');
-            }
-            return;
-          }
-          _ajax({
-            url: "https://passport.bilibili.com/x/passport-tv-login/qrcode/poll",
-            type: 'POST',
-            data: getSignData({
-              appkey: _this4.TV_KEY,
-              auth_code: auth_code,
-              csrf: getCookie('bili_jct') || '',
-              local_id: '0',
-              ts: Date.now().toString()
-            }, _this4.TV_SEC)
-          }).then(function (res) {
-            if (!res.code && res.data) {
-              console.log('login success');
-              _this4.doAuth(res.data);
-              is_login = 1;
-              _this4.auth_window.close();
-            } else if (res.code === 86038) {
-              _this4.auth_window.close();
-            }
-          }).catch(function () {
-            return _this4.auth_window.close();
-          });
-        }, 3000);
-      });
-    }
-  }, {
-    key: "logout",
-    value: function logout() {
-      var _this5 = this;
-      if (!store.get('auth_id')) {
-        MessageBox.alert('没有发现授权记录');
-        return;
-      }
-      if (this.auth_clicked) {
-        Message.miaow();
-        return;
-      }
-      var _ref2 = [store.get('auth_id'), store.get('auth_sec')],
-        auth_id = _ref2[0],
-        auth_sec = _ref2[1];
-      ajax({
-        url: "".concat(config_config.base_api).concat(config_config.base_api.endsWith('/') ? '' : '/', "auth/?act=logout&auth_id=").concat(auth_id, "&auth_sec=").concat(auth_sec),
-        type: 'GET',
-        dataType: 'json'
-      }).then(function (res) {
-        if (!res.code) {
-          Message.success('注销成功');
-          store.set('auth_id', '');
-          store.set('auth_sec', '');
-          store.set('auth_time', '0');
-          store.set('access_key', '');
-          $('#auth').val('0');
-        } else {
-          Message.warning('注销失败');
-        }
-      }).finally(function () {
-        return _this5.auth_clicked = false;
-      });
-    }
-  }, {
-    key: "doAuth",
-    value: function doAuth(param) {
-      var _this6 = this;
-      if (this.auth_window && !this.auth_window.closed) {
-        this.auth_window.close();
-        this.auth_window = null;
-      }
-      ajax({
-        url: "".concat(config_config.base_api).concat(config_config.base_api.endsWith('/') ? '' : '/', "auth/?act=login&").concat(Object.entries({
-          auth_id: store.get('auth_id'),
-          auth_sec: store.get('auth_sec')
-        }).map(function (e) {
-          return "".concat(e[0], "=").concat(e[1]);
-        }).join('&')),
-        type: 'POST',
-        contentType: 'application/json',
-        data: JSON.stringify(auth_objectSpread({}, param))
-      }).then(function (res) {
-        if (!res.code) {
-          Message.success('授权成功');
-          if (res.auth_id && res.auth_sec) {
-            store.set('auth_id', res.auth_id);
-            store.set('auth_sec', res.auth_sec);
-          }
-          store.set('access_key', param.access_token);
-          store.set('auth_time', Date.now());
-          $('#auth').val('1');
-        } else {
-          Message.warning('授权失败');
-        }
-      }).finally(function () {
-        return _this6.auth_clicked = false;
-      });
-    }
-  }]);
-  return Auth;
-}();
-var auth = new Auth();
 ;// ./src/js/ui/event.js
 function event_slicedToArray(r, e) { return event_arrayWithHoles(r) || event_iterableToArrayLimit(r, e) || event_unsupportedIterableToArray(r, e) || event_nonIterableRest(); }
 function event_nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -4749,8 +4763,8 @@ var api_url, api_url_temp;
 function setting_btn() {
   user.lazyInit(true); // init
   // set form by config
-  for (var key in config_config) {
-    $("#".concat(key)).val(config_config[key]);
+  for (var key in config) {
+    $("#".concat(key)).val(config[key]);
   }
   $('#auth').val(auth.hasAuth() ? '1' : '0');
   //show setting
@@ -4771,24 +4785,24 @@ function bilibili_parse() {
     epid = _ref[4];
   var _video$get_quality = video.get_quality(),
     q = _video$get_quality.q;
-  api_url = "".concat(config_config.base_api, "?av=").concat(aid, "&p=").concat(p, "&cid=").concat(cid, "&ep=").concat(epid, "&q=").concat(q, "&type=").concat(type, "&format=").concat(config_config.format, "&otype=json&_host=").concat(config_config.host_key, "&_req=").concat(config_config.request_type, "&_q=").concat(config_config.video_quality);
+  api_url = "".concat(config.base_api, "?av=").concat(aid, "&p=").concat(p, "&cid=").concat(cid, "&ep=").concat(epid, "&q=").concat(q, "&type=").concat(type, "&format=").concat(config.format, "&otype=json&_host=").concat(config.host_key, "&_req=").concat(config.request_type, "&_q=").concat(config.video_quality);
   var _ref2 = [store.get('auth_id'), store.get('auth_sec')],
     auth_id = _ref2[0],
     auth_sec = _ref2[1];
   if (auth_id && auth_sec) {
     api_url += "&auth_id=".concat(auth_id, "&auth_sec=").concat(auth_sec);
   }
-  if (api_url === api_url_temp && config_config.request_type !== 'local') {
+  if (api_url === api_url_temp && config.request_type !== 'local') {
     Message.miaow();
     var url = $('#video_url').attr('href');
     var url_2 = $('#video_url_2').attr('href');
     if (url && url !== '#') {
       $('#video_download').show();
-      config_config.format === 'dash' && $('#video_download_2').show();
-      if (user.needReplace() || vb.isLimited() || config_config.replace_force === '1') {
+      config.format === 'dash' && $('#video_download_2').show();
+      if (user.needReplace() || vb.isLimited() || config.replace_force === '1') {
         !$('#bp_dplayer')[0] && player.replace_player(url, url_2);
       }
-      if (config_config.auto_download === '1') {
+      if (config.auto_download === '1') {
         $('#video_download').click();
       }
     }
@@ -4814,25 +4828,25 @@ function bilibili_parse() {
         return;
       }
       $('#video_url').attr('href', _url);
-      $('#video_url').attr('download', downloadFilename(vb, config_config.filename_template) + Download.url_format(_url));
+      $('#video_url').attr('download', downloadFilename(vb, config.filename_template) + Download.url_format(_url));
       $('#video_download').show();
       if (_url_ !== '#') {
         $('#video_url_2').attr('href', _url_);
-        $('#video_url_2').attr('download', downloadFilename(vb, config_config.filename_template) + '_audio.mp4');
+        $('#video_url_2').attr('download', downloadFilename(vb, config.filename_template) + '_audio.mp4');
         $('#video_download_2').show();
       }
-      if (user.needReplace() || vb.isLimited() || config_config.replace_force === '1') {
+      if (user.needReplace() || vb.isLimited() || config.replace_force === '1') {
         player.replace_player(_url, _url_);
       }
-      if (config_config.auto_download === '1') {
+      if (config.auto_download === '1') {
         $('#video_download').click();
       }
     }
   });
 }
 function video_download() {
-  var type = config_config.download_type;
-  var basename = downloadFilename(video.base(), config_config.filename_template);
+  var type = config.download_type;
+  var basename = downloadFilename(video.base(), config.filename_template);
   $('#video_url').attr('download', basename + Download.url_format($('#video_url').attr('href') || ''));
   $('#video_url_2').attr('download', basename + '_audio.mp4');
   if (type === 'a') {
@@ -4841,7 +4855,7 @@ function video_download() {
       video_url_2 = _ref3[1],
       file_name = _ref3[2],
       file_name_2 = _ref3[3];
-    var msg = '建议使用IDM、FDM等软件安装其浏览器插件后，鼠标右键点击链接下载~<br/><br/>' + "<a href=\"".concat(video_url, "\" download=\"").concat(file_name, "\" target=\"_blank\" style=\"text-decoration:underline;\">&gt\u89C6\u9891\u5730\u5740&lt</a><br/><br/>") + (config_config.format === 'dash' ? "<a href=\"".concat(video_url_2, "\" download=\"").concat(file_name_2, "\" target=\"_blank\" style=\"text-decoration:underline;\">&gt\u97F3\u9891\u5730\u5740&lt</a>") : '');
+    var msg = '建议使用IDM、FDM等软件安装其浏览器插件后，鼠标右键点击链接下载~<br/><br/>' + "<a href=\"".concat(video_url, "\" download=\"").concat(file_name, "\" target=\"_blank\" style=\"text-decoration:underline;\">&gt\u89C6\u9891\u5730\u5740&lt</a><br/><br/>") + (config.format === 'dash' ? "<a href=\"".concat(video_url_2, "\" download=\"").concat(file_name_2, "\" target=\"_blank\" style=\"text-decoration:underline;\">&gt\u97F3\u9891\u5730\u5740&lt</a>") : '');
     MessageBox.alert(msg);
   } else if (type === 'web') {
     $('#video_url')[0].click();
@@ -4849,7 +4863,7 @@ function video_download() {
     var _ref4 = [$('#video_url').attr('href'), $('#video_url_2').attr('href')],
       _video_url = _ref4[0],
       _video_url_ = _ref4[1];
-    var video_title = downloadFilename(video.base(), config_config.filename_template);
+    var video_title = downloadFilename(video.base(), config.filename_template);
     var _file_name = video_title + Download.url_format(_video_url),
       _file_name_ = video_title + '.m4a';
     var aria2c_header = "--header \"User-Agent: ".concat(window.navigator.userAgent, "\" --header \"Referer: ").concat(window.location.href, "\"");
@@ -4857,18 +4871,18 @@ function video_download() {
         min: [1, 5],
         mid: [16, 8],
         max: [32, 16]
-      }[config_config.aria2c_connection_level] || [1, 5],
+      }[config.aria2c_connection_level] || [1, 5],
       _ref6 = event_slicedToArray(_ref5, 2),
       url_max_connection = _ref6[0],
       server_max_connection = _ref6[1];
     var aria2c_max_connection_parameters = "--max-concurrent-downloads ".concat(url_max_connection, " --max-connection-per-server ").concat(server_max_connection);
     var _map = ["aria2c \"".concat(_video_url, "\" --out \"").concat(_file_name, "\""), "aria2c \"".concat(_video_url_, "\" --out \"").concat(_file_name_, "\"")].map(function (code) {
-        return "".concat(code, " ").concat(aria2c_header, " ").concat(aria2c_max_connection_parameters, " ").concat(config_config.aria2c_addition_parameters);
+        return "".concat(code, " ").concat(aria2c_header, " ").concat(aria2c_max_connection_parameters, " ").concat(config.aria2c_addition_parameters);
       }),
       _map2 = event_slicedToArray(_map, 2),
       code = _map2[0],
       code_2 = _map2[1];
-    var _msg = '点击文本框即可复制下载命令！<br/><br/>' + '视频：<br/><input id="aria2_code" style="width:100%;"><br/><br/>' + (config_config.format === 'dash' ? '音频：<br/><input id="aria2_code_2" style="width:100%;"><br/><br/>' + '全部：<br/><textarea id="aria2_code_all" style="min-width:100%;max-width:100%;min-height:100px;max-height:100px;"></textarea>' : '');
+    var _msg = '点击文本框即可复制下载命令！<br/><br/>' + '视频：<br/><input id="aria2_code" style="width:100%;"><br/><br/>' + (config.format === 'dash' ? '音频：<br/><input id="aria2_code_2" style="width:100%;"><br/><br/>' + '全部：<br/><textarea id="aria2_code_all" style="min-width:100%;max-width:100%;min-height:100px;max-height:100px;"></textarea>' : '');
     MessageBox.alert(_msg);
     $('#aria2_code').val(code);
     $('#aria2_code_2').val(code_2);
@@ -4885,9 +4899,9 @@ function video_download() {
     var _ref7 = [$('#video_url').attr('href'), $('#video_url_2').attr('href')],
       _video_url2 = _ref7[0],
       _video_url_2 = _ref7[1];
-    var filename = downloadFilename(video.base(), config_config.filename_template) + Download.url_format(_video_url2);
+    var filename = downloadFilename(video.base(), config.filename_template) + Download.url_format(_video_url2);
     console.log('blob_merge', _video_url2, _video_url_2, filename);
-    if (config_config.format === 'dash') {
+    if (config.format === 'dash') {
       Download.download_blob_merge(_video_url2, _video_url_2, filename);
       return;
     }
@@ -4895,13 +4909,13 @@ function video_download() {
   } else {
     // blob, rpc
     var url = $('#video_url').attr('href');
-    var _filename = downloadFilename(video.base(), config_config.filename_template) + Download.url_format(url);
+    var _filename = downloadFilename(video.base(), config.filename_template) + Download.url_format(url);
     Download.download(url, _filename, type);
   }
 }
 function video_download_2() {
-  var type = config_config.download_type;
-  $('#video_url_2').attr('download', downloadFilename(video.base(), config_config.filename_template) + '_audio.mp4');
+  var type = config.download_type;
+  $('#video_url_2').attr('download', downloadFilename(video.base(), config.filename_template) + '_audio.mp4');
   if (type === 'a') {
     $('#video_download').click();
   } else if (type === 'web') {
@@ -4910,19 +4924,19 @@ function video_download_2() {
     $('#video_download').click();
   } else if (type === 'blob_merge') {
     var url = $('#video_url_2').attr('href');
-    var filename = downloadFilename(video.base(), config_config.filename_template) + '.m4a';
+    var filename = downloadFilename(video.base(), config.filename_template) + '.m4a';
     Download.download(url, filename, 'blob');
   } else {
     // blob, rpc
     var _url2 = $('#video_url_2').attr('href');
-    var _filename2 = downloadFilename(video.base(), config_config.filename_template) + '.m4a';
+    var _filename2 = downloadFilename(video.base(), config.filename_template) + '.m4a';
     Download.download(_url2, _filename2, type);
   }
 }
 function video_download_all() {
   user.lazyInit(true); // init
 
-  if (config_config.request_type !== 'local' && !auth.hasAuth()) {
+  if (config.request_type !== 'local' && !auth.hasAuth()) {
     MessageBox.confirm('批量下载仅支持本地请求或授权用户使用 RPC/AriaNg 下载，是否进行授权？', function () {
       auth.login();
     });
@@ -4932,10 +4946,10 @@ function video_download_all() {
 }
 function download_danmaku() {
   var vb = video.base();
-  Download.download_danmaku_ass(vb.cid(), downloadFilename(vb, config_config.filename_template));
+  Download.download_danmaku_ass(vb.cid(), downloadFilename(vb, config.filename_template));
 }
 function download_subtitle() {
-  Download.download_subtitle_vtt(0, downloadFilename(video.base(), config_config.filename_template));
+  Download.download_subtitle_vtt(0, downloadFilename(video.base(), config.filename_template));
 }
 function test() {
   MessageBox.alert();
@@ -5166,7 +5180,7 @@ var Main = /*#__PURE__*/function () {
   function Main() {
     main_classCallCheck(this, Main);
     /* global JS_VERSION GIT_HASH */
-    console.log('\n'.concat(" %c bilibili-parse-download.user.js v", "2.9.3", " ").concat("311a4b5", " %c https://github.com/injahow/user.js ", '\n', '\n'), 'color: #fadfa3; background: #030307; padding:5px 0;', 'background: #fadfa3; padding:5px 0;');
+    console.log('\n'.concat(" %c bilibili-parse-download.user.js v", "2.9.3", " ").concat("c23ed09", " %c https://github.com/injahow/user.js ", '\n', '\n'), 'color: #fadfa3; background: #030307; padding:5px 0;', 'background: #fadfa3; padding:5px 0;');
   }
   main_createClass(Main, [{
     key: "loadToolbar",
@@ -5186,7 +5200,7 @@ var Main = /*#__PURE__*/function () {
       }, 500);
       var timeout;
       try {
-        timeout = config_config.show_ui_timeout ? parseInt(config_config.show_ui_timeout) : 8;
+        timeout = config.show_ui_timeout ? parseInt(config.show_ui_timeout) : 8;
         timeout = timeout > 0 ? timeout : 8;
       } catch (err) {
         console.error('show_ui_timeout err:', err);
@@ -5197,8 +5211,8 @@ var Main = /*#__PURE__*/function () {
           return;
         }
         console.warn('waiting timeout...');
-        if (config_config.show_ui_confirm === '1') {
-          if (config_config.show_ui_confirm_load_force === '1') {
+        if (config.show_ui_confirm === '1') {
+          if (config.show_ui_confirm_load_force === '1') {
             loading = true;
             initToolbar();
             return;

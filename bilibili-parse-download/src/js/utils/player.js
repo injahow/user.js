@@ -1,4 +1,4 @@
-import { config } from '../ui/config'
+import { config } from '../ui/config-data'
 import { ajax } from './ajax'
 import { api } from './api'
 import { video } from './video'

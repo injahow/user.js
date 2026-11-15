@@ -10,7 +10,7 @@
       </b>
     </span>
     <!-- 2.内容，左右布局 -->
-    <div class="config-body" style="display: flex; gap: 10px; height: auto; min-height: 340px;">
+    <div class="config-body" style="display: flex; gap: 10px; height: auto;">
       <!-- 左 -->
       <div class="config-nav" style="flex-shrink: 0; border-right: 1px solid #ddd; padding-right: 10px; overflow-y: auto;">
         <ul style="list-style: none; padding: 0; margin: 0; font-size: 14px;">
@@ -232,7 +232,7 @@
 
     #bp_config .config-body {
       flex: 1 1 auto;
-      min-height: 340px;
+      min-height: min(340px, calc(90vh - 160px));
       max-height: calc(90vh - 160px);
       overflow: hidden;
     }

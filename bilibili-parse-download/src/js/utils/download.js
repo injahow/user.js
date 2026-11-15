@@ -1,5 +1,5 @@
 import { downloadFilename } from './filename'
-import { config, saveConfig, videoQualityMap } from '../ui/config'
+import { config, saveConfig, videoQualityMap } from '../ui/config-data'
 import { Message, MessageBox } from '../ui/message'
 import { ajax } from './ajax'
 import { api } from './api'
@@ -429,7 +429,11 @@ function get_rpc_post(data) { // [...{ url, filename, rpc_dir }]
                 id: window.btoa(`BParse_${Date.now()}_${Math.random()}`),
                 jsonrpc: '2.0',
                 method: 'aria2.addUri',
-                params: [`token:${rpc.token}`, [url], param]
+                params: [
+                    ...(rpc.token ? [`token:${rpc.token}`] : []),
+                    [url],
+                    param
+                ]
             }
         }))
     }
@@ -586,7 +590,15 @@ function download_rpc_post_all(videos) {
         const errors = results.filter(item => item && item.error)
         if (errors.length) {
             const messages = [...new Set(errors.map(item => get_rpc_error_message(item.error)))]
-            Message.error(`RPC 下载请求失败：${messages.join('；')}`)
+            const success_count = results.filter(item => item && !item.error && item.result !== undefined).length
+            const failed_count = Math.max(data.length - success_count, errors.length)
+            const summary = `RPC 下载请求：成功 ${success_count}/${data.length}，失败 ${failed_count}/${data.length}`
+            if (success_count > 0) {
+                Message.warning(summary)
+            } else {
+                Message.error(summary)
+            }
+            console.error(messages.join('；'))
             return
         }
         if (results.length !== data.length || results.some(item => !item || item.result === undefined)) {

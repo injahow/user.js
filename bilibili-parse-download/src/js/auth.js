@@ -1,4 +1,4 @@
-import { config } from './ui/config'
+import { config } from './ui/config-data'
 import { store } from './store'
 import { Message, MessageBox } from './ui/message'
 import { _ajax, ajax } from './utils/ajax'
