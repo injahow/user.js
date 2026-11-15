@@ -1,5 +1,5 @@
 import { downloadFilename } from './filename'
-import { config, videoQualityMap } from '../ui/config'
+import { config, saveConfig, videoQualityMap } from '../ui/config'
 import { Message, MessageBox } from '../ui/message'
 import { ajax } from './ajax'
 import { api } from './api'
@@ -8,15 +8,9 @@ import { JSZip } from './runtime-lib'
 import { ffmpeg } from './ffmpeg'
 import { downloadBlob, downloadBlobURL, getSignData, prettyBytes } from './common'
 
-function rpc_type() {
-    if (config.rpc_domain.startsWith('https://') || config.rpc_domain.match(/localhost|127\.0\.0\.1/)) {
-        return 'post'
-    } else {
-        return 'ariang'
-    }
-}
-
 function download_all() {
+
+    const defaultMethod = config.batch_download_type === 'ariang' ? 'ariang' : 'rpc'
 
     const vb = video.base()
     const [q, total] = [
@@ -24,32 +18,35 @@ function download_all() {
         vb.total()
     ]
 
+    const get_visible_option_inputs = () => $('input[name="option_video"]').filter(function () {
+        const option = $(this).closest('.dl-option')
+        return !option.hasClass('dl-hidden') && option.css('display') !== 'none'
+    })
+
     $('body').on('click', 'input[name="option_video"]', function (event) {
         if ($(this).is(':checked')) {
             $(this).parent().css('color', 'rgba(0,0,0,1)')
         } else {
             $(this).parent().css('color', 'rgba(0,0,0,0.5)')
         }
-        function get_option_index(element) {
-            return element && parseInt(element.id.split('_')[1]) || 0
-        }
         if (event.ctrlKey || event.altKey) {
-            // 记录当前点击option的index
-            const current_select_option_index = get_option_index(event.target)
-            // 获取所有复选框
-            const option_videos = [...document.getElementsByName('option_video')]
-            if (event.target.checked) { // checked = true: 选中`上一个被选中`到`这次被选中`的所有option
-                const previous_selected_option_index = get_option_index(option_videos.filter(e => e.checked && get_option_index(e) < current_select_option_index).slice(-1)[0])
-                for (let i = previous_selected_option_index; i < current_select_option_index; i++) {
-                    option_videos[i].checked = true
-                    option_videos[i].parentNode.style.color = 'rgba(0,0,0,1)'
-                }
-            } else { //checked = false，取消选中`上一个未被选中`到`这次被取消选中`的所有option
-                const previous_not_selected_option_index = get_option_index(option_videos.filter(e => !e.checked && get_option_index(e) < current_select_option_index).slice(-1)[0])
-                for (let i = previous_not_selected_option_index; i < current_select_option_index; i++) {
-                    option_videos[i].checked = false
-                    option_videos[i].parentNode.style.color = 'rgba(0,0,0,0.5)'
-                }
+            const visible_options = get_visible_option_inputs()
+            const current_index = visible_options.index(event.target)
+            if (current_index === -1) {
+                return
+            }
+            if (event.target.checked) {
+                const previous_checked = visible_options.slice(0, current_index).filter(':checked').last()
+                const start_index = previous_checked.length ? visible_options.index(previous_checked[0]) : 0
+                visible_options.slice(start_index, current_index)
+                    .prop('checked', true)
+                    .parent().css('color', 'rgba(0,0,0,1)')
+            } else {
+                const previous_unchecked = visible_options.slice(0, current_index).filter(':not(:checked)').last()
+                const start_index = previous_unchecked.length ? visible_options.index(previous_unchecked[0]) : 0
+                visible_options.slice(start_index, current_index)
+                    .prop('checked', false)
+                    .parent().css('color', 'rgba(0,0,0,0.5)')
             }
         }
     })
@@ -57,24 +54,11 @@ function download_all() {
     let video_html = ''
     for (let i = 0; i < total; i++) {
         video_html += '' +
-            `<label for="option_${i}"><div style="color:rgba(0,0,0,0.5);">
+            `<div class="dl-option"><label for="option_${i}"><div style="color:rgba(0,0,0,0.5);">
                 <input type="checkbox" id="option_${i}" name="option_video" value="${i}">
                 P${i + 1} ${vb.title(i + 1)}
-            </div></label><hr>`
+            </div></label><hr></div>`
     }
-
-    let all_checked = false
-    $('body').on('click', 'button#checkbox_btn', () => {
-        if (all_checked) {
-            all_checked = false
-            $('input[name="option_video"]').prop('checked', all_checked)
-            $('input[name="option_video"]').parent().css('color', 'rgba(0,0,0,0.5)')
-        } else {
-            all_checked = true
-            $('input[name="option_video"]').prop('checked', all_checked)
-            $('input[name="option_video"]').parent().css('color', 'rgb(0,0,0)')
-        }
-    })
 
     const quality_support = video.get_quality_support()
     let option_support_html = ''
@@ -98,7 +82,7 @@ function download_all() {
             </select>
         </div>
         <div style="margin:2% 0;">
-            <label>下载选择:</label>
+            <label>下载内容:</label>
             <span style="color:rgba(0,0,0,1);">
                 <input type="checkbox" id="dl_video" name="dl_option" checked="checked">
                 <label for="dl_video">视频</label>
@@ -118,28 +102,37 @@ function download_all() {
             <small>提示：下载音频需要修改视频格式为DASH</small>
         </div>
         <div style="margin:2% 0;">
-            <label>保存目录:</label>
-            <input id="dl_rpc_dir" placeholder="${(rpc_type() === 'post' ? config.rpc_dir : config.ariang_dir) || '为空使用默认目录'}" style="width:80%;"/>
-        </div>
-        <b>
-            <span style="color:red;">为避免请求被拦截，设置了延时且不支持下载无法播放的视频；请勿频繁下载过多视频，可能触发风控导致不可再下载！</span>
-        </b><br />
-        <div style="height:240px;width:100%;overflow:auto;background:rgba(0,0,0,0.1);">
-            ${video_html}
+            <label>下载方式:</label>
+            <select id="dl_method">
+                <option value="rpc"${defaultMethod === 'rpc' ? ' selected' : ''}>RPC接口</option>
+                <option value="ariang"${defaultMethod === 'ariang' ? ' selected' : ''}>AriaNg</option>
+            </select>
         </div>
         <div style="margin:2% 0;">
+            <label>保存目录:</label>
+            <input id="dl_rpc_dir" placeholder="${(defaultMethod === 'ariang' ? config.ariang_dir : config.rpc_dir) || '为空使用默认目录'}" style="width:80%;"/>
+        </div>
+        <b>
+            <span style="color:red;">请勿频繁下载，可能触发风控导致不可再下载！</span>
+        </b><br />
+        <div id="dl_list" style="height:240px;width:100%;overflow:auto;background:rgba(0,0,0,0.1);">
+            ${video_html}
+        </div>
+        <div style="margin:2% 0;display:flex;align-items:center;gap:8px;">
+            <input id="dl_filter" placeholder="筛选分P标题..." style="flex:1;" />
             <button id="checkbox_btn">全选</button>
         </div>`
 
     MessageBox.confirm(msg, () => {
         // 获取参数
-        const [dl_video, dl_audio, dl_subtitle, dl_danmaku, dl_format, dl_quality, dl_rpc_dir] = [
+        const [dl_video, dl_audio, dl_subtitle, dl_danmaku, dl_format, dl_quality, dl_method, dl_rpc_dir] = [
             $('#dl_video').is(':checked'),
             $('#dl_audio').is(':checked'),
             $('#dl_subtitle').is(':checked'),
             $('#dl_danmaku').is(':checked'),
             $('#dl_format').val(),
             $('#dl_quality').val() || q,
+            $('#dl_method').val() === 'ariang' ? 'ariang' : 'rpc',
             $('#dl_rpc_dir').val()
         ]
         // video_tasks
@@ -163,13 +156,13 @@ function download_all() {
 
         if (dl_video || dl_audio) {
             // 1.下载视频或音频
-            if (rpc_type() === 'post' && config.show_motrix_confirm !== '0') {
+            if (dl_method === 'rpc' && config.show_motrix_confirm !== '0') {
                 // 检查 Motrix 状态
                 checkMotrixRunningBeforeExecute(() => {
-                    download_videos([...video_tasks])
+                    download_videos([...video_tasks], 0, [], dl_method)
                 })
             } else {
-                download_videos([...video_tasks])
+                download_videos([...video_tasks], 0, [], dl_method)
             }
         }
 
@@ -190,6 +183,39 @@ function download_all() {
                 download_danmaku_ass_zip([...video_tasks], new JSZip())
             }
         }
+    })
+
+    // 切换批量下载方式时立即持久化，并同步保存目录提示
+    const update_dl_dir_placeholder = () => {
+        const method = $('#dl_method').val()
+        const dir = method === 'ariang' ? config.ariang_dir : config.rpc_dir
+        $('#dl_rpc_dir').attr('placeholder', dir || '为空使用默认目录')
+    }
+    $('#dl_method').on('change', function () {
+        const method = $(this).val() === 'ariang' ? 'ariang' : 'rpc'
+        config.batch_download_type = method
+        saveConfig()
+        update_dl_dir_placeholder()
+    })
+
+    // 筛选下载列表
+    $('#dl_filter').on('input', function () {
+        const keyword = $(this).val().trim().toLowerCase()
+        $('#dl_list .dl-option').each(function () {
+            const matched = !keyword || $(this).text().toLowerCase().includes(keyword)
+            $(this).toggleClass('dl-hidden', !matched).toggle(matched)
+        })
+    })
+
+    // 全选当前筛选后的列表
+    $('#checkbox_btn').on('click', () => {
+        const visible_options = get_visible_option_inputs()
+        if (!visible_options.length) {
+            return
+        }
+        const checked = visible_options.filter(':checked').length !== visible_options.length
+        visible_options.prop('checked', checked)
+        visible_options.parent().css('color', checked ? 'rgb(0,0,0)' : 'rgba(0,0,0,0.5)')
     })
 
     // 处理默认值
@@ -270,26 +296,25 @@ function download_all() {
 /**
  * rpc
  */
-function download_videos_rpc(videos, rpc_type) {
-    // const videos_copy = [...videos]
-    if (rpc_type === 'post') {
+function download_videos_rpc(videos, method) {
+    if (method === 'rpc') {
         download_rpc_post_all(videos)
-    } else if (rpc_type === 'ariang') {
+    } else if (method === 'ariang') {
         download_rpc_ariang(...videos)
     } else {
-        Message.error('未知RPC类型: ' + rpc_type)
+        Message.error('未知下载方式: ' + method)
     }
 }
 
 /**
  * 批量下载视频或音频，递归请求
- * 注意：rpc_type() 在下载过程中可能变化
  * @param {Array<Object>} video_tasks - 视频任务列表，每个任务包含视频参数（如 p, q, format, filename, rpc_dir, dl_video, dl_audio）
  * @param {number} [i=0] - 当前处理的视频任务索引，递归时递增
  * @param {Array<Object>} [videos=[]] - 已收集待下载的视频/音频信息
+ * @param {'rpc'|'ariang'} [downloadType='rpc'] - 下载方式
  * @returns
  */
-function download_videos(video_tasks, i = 0, videos = []) {
+function download_videos(video_tasks, i = 0, videos = [], downloadType = 'rpc') {
 
     if (!video_tasks.length) {
         return
@@ -297,9 +322,8 @@ function download_videos(video_tasks, i = 0, videos = []) {
 
     if (i >= video_tasks.length) {
         // 兜底处理，确认videos已清空
-        const type = rpc_type()
         if (videos.length > 0) {
-            download_videos_rpc(videos, type)
+            download_videos_rpc(videos, downloadType)
             videos.length = 0
         }
         MessageBox.alert('批量下载执行结束！')
@@ -313,7 +337,7 @@ function download_videos(video_tasks, i = 0, videos = []) {
     const success = res => {
 
         setTimeout(() => {
-            download_videos(video_tasks, i + 1, videos)
+            download_videos(video_tasks, i + 1, videos, downloadType)
         }, 4000)
 
         if (res.code) {
@@ -323,9 +347,9 @@ function download_videos(video_tasks, i = 0, videos = []) {
         Message.success('请求成功' + (res.times ? `<br/>今日剩余请求次数${res.times}` : ''))
         MessageBox.alert(`${msg}：获取成功！`)
 
-        const [url, type, video_url, audio_url] = [
+        const [url, rpcMethod, video_url, audio_url] = [
             res.url,
-            rpc_type(),
+            downloadType,
             res.video,
             res.audio
         ]
@@ -353,19 +377,19 @@ function download_videos(video_tasks, i = 0, videos = []) {
             })
         }
 
-        if (type === 'post') {
+        if (rpcMethod === 'rpc') {
             if (videos.length > 3) {
-                download_videos_rpc(videos, type)
+                download_videos_rpc(videos, rpcMethod)
                 videos.length = 0
             }
-        } else if (type === 'ariang') {
-            download_videos_rpc(videos, type)
+        } else if (rpcMethod === 'ariang') {
+            download_videos_rpc(videos, rpcMethod)
             videos.length = 0
         }
     }
 
     const error = () => {
-        download_videos(video_tasks, i + 1, videos)
+        download_videos(video_tasks, i + 1, videos, downloadType)
     }
 
     api.get_urls(task.p, task.q, task.format, success, error)
@@ -449,7 +473,6 @@ function handleMotrixNotRunning(execDownload) {
     let pollTimer = null
     let hasConfirmed = false     // 是否已弹窗或自动启动
     let hasDownloaded = false    // 防止重复发送任务
-
     function stopPolling() {
         if (pollTimer) {
             clearInterval(pollTimer)
@@ -520,8 +543,8 @@ function checkMotrixRunningBeforeExecute(execFunc) {
     })
 }
 
-function download_rpc(url, filename, rpc_dir, type = 'post') {
-    if (type === 'post') {
+function download_rpc(url, filename, rpc_dir, type = 'rpc') {
+    if (type === 'rpc') {
         if (config.show_motrix_confirm === '0') {
             download_rpc_post({ url, filename, rpc_dir })
             return
@@ -532,6 +555,8 @@ function download_rpc(url, filename, rpc_dir, type = 'post') {
         })
     } else if (type === 'ariang') {
         download_rpc_ariang({ url, filename, rpc_dir })
+    } else {
+        Message.error('未知下载方式: ' + type)
     }
 }
 
@@ -539,6 +564,14 @@ let download_rpc_clicked = false
 
 function download_rpc_post(video) {
     download_rpc_post_all([video])
+}
+
+function get_rpc_error_message(error) {
+    const message = error && error.message ? String(error.message) : ''
+    if (/unauthorized/i.test(message)) {
+        return 'RPC 未授权，请检查 RPC 密钥'
+    }
+    return message || `错误码 ${error && error.code !== undefined ? error.code : '未知'}`
 }
 
 function download_rpc_post_all(videos) {
@@ -549,11 +582,18 @@ function download_rpc_post_all(videos) {
     download_rpc_clicked = true
     const data = [...videos]
     ajax(get_rpc_post(data)).then(res => {
-        if (res.length === data.length) {
-            Message.success('RPC请求成功')
-        } else {
-            Message.warning('请检查RPC参数')
+        const results = Array.isArray(res) ? res : [res]
+        const errors = results.filter(item => item && item.error)
+        if (errors.length) {
+            const messages = [...new Set(errors.map(item => get_rpc_error_message(item.error)))]
+            Message.error(`RPC 下载请求失败：${messages.join('；')}`)
+            return
         }
+        if (results.length !== data.length || results.some(item => !item || item.result === undefined)) {
+            Message.warning('请检查RPC参数')
+            return
+        }
+        Message.success('RPC请求成功')
     }).catch(() => {
         Message.error('请检查RPC服务配置')
     }).finally(() => download_rpc_clicked = false)
@@ -1012,8 +1052,8 @@ function download(url, filename, type) {
         .replace(/>/g, '》')
     if (type === 'blob') {
         download_blob(url, filename)
-    } else if (type === 'rpc') {
-        download_rpc(url, filename, null, rpc_type())
+    } else if (type === 'rpc' || type === 'ariang') {
+        download_rpc(url, filename, null, type)
     } else if (type === 'api') {
         download_api(url, filename)
     }
@@ -1029,3 +1069,4 @@ export const Download = {
     open_ariang,
     get_ariang_set_hash
 }
+

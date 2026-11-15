@@ -16,6 +16,7 @@ const config = {
     host_key: '0',
     replace_force: '0',
     download_type: 'web',
+    batch_download_type: 'rpc',
     filename_template: '',
     // rpc
     rpc_domain: 'http://localhost',
@@ -43,6 +44,16 @@ const config = {
 }
 
 const default_config = Object.assign({}, config) // 浅拷贝
+// 差量保存配置，供设置面板和批量下载弹窗共用
+function saveConfig() {
+    const config_str = {}
+    for (const key in default_config) {
+        if (config[key] !== default_config[key]) {
+            config_str[key] = config[key]
+        }
+    }
+    store.set('config_str', JSON.stringify(config_str))
+}
 
 const hostMap = {
     local: document.head.innerHTML.match(/up[\w-]+\.bilivideo\.com/)?.[0] || '未发现本地CDN',
@@ -85,15 +96,6 @@ const videoQualityMap = {
 
 let help_clicked = false
 
-// 文件名模板，提示信息
-const filename_template_help =
-    '<b>文件名模板支持以下变量</b><br/>' +
-    '{default}：原文件名；{title}：视频/合集总标题；{part}：分P/单集标题；' +
-    '{p}：序号；{total}：总数；{bvid}、{aid}、{cid}、{epid}：对应 ID。<br/><br/>' +
-    '示例：{p:03} 会补零为 001。无需填写扩展名；非法字符会替换为下划线，' +
-    '缺失字段留空，未知占位符原样保留。<br/>' +
-    '批量下载建议包含 {p} 或 {cid}，避免重名。'
-
 const config_functions = {
     save_config() {
         let old_config
@@ -108,13 +110,7 @@ const config_functions = {
             }
         }
         // 差量保存
-        const config_str = {}
-        for (const key in default_config) {
-            if (config[key] !== default_config[key]) {
-                config_str[key] = config[key]
-            }
-        }
-        store.set('config_str', JSON.stringify(config_str))
+        saveConfig()
 
         // 判断重新请求 todo: auth
         for (const key of ['base_api', 'format', 'video_quality']) {
@@ -129,28 +125,22 @@ const config_functions = {
             $('#video_url').attr('href', '#')
             $('#video_url_2').attr('href', '#')
         }
-        // 判断RPC配置情况
-        if (config.rpc_domain !== old_config.rpc_domain) {
-            if (
-                !(
-                    config.rpc_domain.match('https://') ||
-                    config.rpc_domain.match(/(localhost|127\.0\.0\.1)/)
-                )
-            ) {
-                MessageBox.alert(
-                    '检测到当前RPC不是localhost本地接口，即将跳转到AriaNg网页控制台页面；' +
-                    '请查看控制台RPC接口参数是否正确，第一次加载可能较慢请耐心等待；' +
-                    '配置好后即可使用脚本进行远程下载，使用期间不用关闭AriaNg页面！',
-                    () => {
-                        Download.open_ariang({
-                            domain: config.rpc_domain,
-                            port: config.rpc_port,
-                            path: config.rpc_path,
-                            token: config.rpc_token
-                        })
-                    }
-                )
-            }
+        // 选择 AriaNg 或修改 RPC 配置时，提示打开控制台并同步配置
+        const useAriang = config.download_type === 'ariang'
+        const rpcChanged = config.rpc_domain !== old_config.rpc_domain
+        const downloadTypeChanged = config.download_type !== old_config.download_type
+        if (useAriang && (rpcChanged || downloadTypeChanged)) {
+            MessageBox.confirm(
+                '已选择 AriaNg 下载方式，是否打开 AriaNg 控制台并同步 RPC 配置？',
+                () => {
+                    Download.open_ariang({
+                        domain: config.rpc_domain,
+                        port: config.rpc_port,
+                        path: config.rpc_path,
+                        token: config.rpc_token
+                    })
+                }
+            )
         }
         // 更新弹幕设置
         for (const key of ['danmaku_speed', 'danmaku_fontsize']) {
@@ -165,9 +155,6 @@ const config_functions = {
         $('#bp_config').hide()
         $('#bp_config').css('opacity', 0)
         scroll.show()
-    },
-    show_filename_help() {
-        MessageBox.alert(filename_template_help)
     },
     reset_config() {
         for (const key in default_config) {
@@ -203,11 +190,6 @@ const config_functions = {
     show_logout() {
         auth.logout()
     },
-    show_login_help() {
-        MessageBox.confirm('进行授权之后在远程请求时拥有用户账号原有的权限，例如能够获取用户已经付费或承包的番剧，是否需要授权？', () => {
-            auth.login()
-        })
-    },
     ariang_sync_config() {
         const rpc = {
             domain: config.rpc_domain,
@@ -242,14 +224,26 @@ function initConfig(el) {
         options += `<option value="${k}">${videoQualityMap[k]}</option>`
     }
     config_html_str = config_html_str.replace('{{video_quality_options}}', options)
-    // 注入 filename_template_help
-    config_html_str = config_html_str.replace('{{filename_template_help}}', () => filename_template_help)
 
     if (el && !!$(el)[0]) {
         $(el).append(config_html_str)
     } else {
         $('body').append(config_html_str)
     }
+    // 设置项帮助：悬停显示 title，点击显示 MessageBox
+    $('#bp_config').on('click', '.bp-label-help', function (event) {
+        event.preventDefault()
+        if (this.id === 'auth_help') {
+            MessageBox.confirm('进行授权之后在远程请求时拥有用户账号原有的权限，例如能够获取用户已经付费或承包的番剧，是否需要授权？', () => {
+                auth.login()
+            })
+            return
+        }
+        const help = $(this).attr('title')
+        if (help) {
+            MessageBox.alert(help)
+        }
+    })
 
     // ui事件
     const tabLinks = document.querySelectorAll('#bp_config .tab-link')
@@ -312,5 +306,6 @@ export {
     config,
     hostMap,
     videoQualityMap,
-    initConfig
+    initConfig,
+    saveConfig
 }

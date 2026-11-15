@@ -2,7 +2,7 @@
   <div class="config-mark"></div>
   <div class="config-bg">
     <!-- 1.标题 -->
-    <span style="font-size: 20px; display: block; margin-bottom: 15px;">
+    <span class="config-header" style="font-size: 20px; display: block; margin-bottom: 15px;">
       <b>bilibili视频下载 参数设置</b>
       <b>
         <a href="javascript:;" id="reset_config"> [重置] </a>
@@ -10,9 +10,9 @@
       </b>
     </span>
     <!-- 2.内容，左右布局 -->
-    <div style="display: flex; gap: 10px; height: 420px;">
+    <div class="config-body" style="display: flex; gap: 10px; height: auto; min-height: 340px;">
       <!-- 左 -->
-      <div style="flex-shrink: 0; border-right: 1px solid #ddd; padding-right: 10px; overflow-y: auto;">
+      <div class="config-nav" style="flex-shrink: 0; border-right: 1px solid #ddd; padding-right: 10px; overflow-y: auto;">
         <ul style="list-style: none; padding: 0; margin: 0; font-size: 14px;">
           <li><a href="javascript:;" data-tab="basic" class="tab-link active">基本设置</a></li>
           <li><a href="javascript:;" data-tab="download" class="tab-link">下载设置</a></li>
@@ -25,44 +25,41 @@
         <!-- 1. 基本设置 -->
         <div class="tab-panel" data-id="basic">
           <div style="margin: 2% 0">
-            <label>请求地址：</label>
+            <label for="base_api" class="bp-label-help" title="普通使用请勿修改">请求地址：</label>
             <input id="base_api" style="width: 40%" />&nbsp;&nbsp;&nbsp;&nbsp;
-            <label>请求方式：</label>
+            <label for="request_type" class="bp-label-help" title="自动模式优先使用本地请求">请求方式：</label>
             <select id="request_type">
               <option value="auto">自动判断</option>
               <option value="local">本地请求</option>
               <option value="remote">远程请求</option>
-            </select><br />
-            <small>注意：普通使用请勿修改；默认使用混合请求</small>
+            </select>
           </div>
           <div style="margin: 2% 0">
-            <label>视频格式：</label>
+            <label for="format" class="bp-label-help" title="MP4 清晰度有限；DASH 为音视频分离格式，可获取更高清晰度；FLV 源已较少使用">视频格式：</label>
             <select id="format">
               <option value="mp4">MP4</option>
               <option value="flv">FLV</option>
               <option value="dash">DASH</option>
             </select>&nbsp;&nbsp;&nbsp;&nbsp;
-            <label>切换CDN：</label>
+            <label for="host_key" class="bp-label-help" title="特殊地区或播放异常时切换，可优先选择第一个本地探测CDN">切换CDN：</label>
             <select id="host_key">
               {{host_key_options}}
-            </select><br />
-            <small>注意：无法选择MP4清晰度；建议特殊地区或播放异常时切换（自行选择合适线路）</small>
+            </select>
           </div>
           <div style="margin: 2% 0">
-            <label>自动下载：</label>
+            <label for="auto_download" class="bp-label-help" title="请求地址成功后自动点击下载视频按钮">自动下载：</label>
             <select id="auto_download">
               <option value="0">关闭</option>
               <option value="1">开启</option>
             </select>&nbsp;&nbsp;&nbsp;&nbsp;
-            <label>视频质量：</label>
+            <label for="video_quality" class="bp-label-help" title="跟随播放器或手动指定；脚本识别错误时可手动设置质量参数">视频质量：</label>
             <select id="video_quality">
               {{video_quality_options}}
-            </select><br />
-            <small>说明：请求地址成功后将自动点击下载视频按钮；脚本识别错误时可手动设置质量参数</small>
+            </select>
           </div>
           <!-- 下载方式 -->
           <div style="margin: 2% 0">
-            <label>下载方式：</label>
+            <label for="download_type" class="bp-label-help" title="建议使用RPC接口下载，非HTTPS或非本地RPC域名使用AriaNg下载">下载方式：</label>
             <select id="download_type">
               <option value="a">URL链接</option>
               <option value="web">Web请求</option>
@@ -70,24 +67,23 @@
               <option value="blob">Blob请求</option>
               <option value="blob_merge">Blob合并</option>
               <option value="rpc">RPC接口</option>
+              <option value="ariang">AriaNg</option>
               <option value="api">API请求</option>
             </select>&nbsp;&nbsp;&nbsp;&nbsp;
-            <label>AriaNg地址：</label>
-            <input id="ariang_host" style="width: 40%" /><br />
-            <small>提示：建议使用RPC请求下载；非HTTPS或非本地RPC域名使用AriaNg下载</small>
+            <label for="ariang_host" class="bp-label-help" title="AriaNg 网页控制台地址，用于 AriaNg 下载方式">AriaNg地址：</label>
+            <input id="ariang_host" style="width: 40%" />
           </div>
           <div style="margin: 2% 0">
-            <label>RPC配置：[ 域名 : 端口 | 路径 | 密钥 ]</label> <a class="setting-context" href="javascript:;"
+            <label for="rpc_domain" class="bp-label-help" title="RPC 默认使用 Motrix；其他 aria2 软件请修改域名、端口、路径和密钥">RPC配置：[ 域名 : 端口 | 路径 | 密钥 ]</label> <a class="setting-context" href="javascript:;"
               id="ariang_sync_config">同步至AriaNg</a><br />
             <input id="rpc_domain" placeholder="ws://192.168.1.1" style="width: 25%" /> :
             <input id="rpc_port" placeholder="6800" style="width: 10%" /> |
             <input id="rpc_path" placeholder="/jsonrpc" style="width: 20%" /> |
             <input id="rpc_token" placeholder="未设置不填" style="width: 15%; color: transparent;"
-              onFocus="this.style.color='black';" onBlur="this.style.color='transparent';" /><br />
-            <small>注意：RPC默认使用Motrix（需要安装并运行）下载，其他软件请修改参数</small>
+              onFocus="this.style.color='black';" onBlur="this.style.color='transparent';" />
           </div>
           <div style="margin: 2% 0">
-            <label>授权状态：</label>
+            <label for="auth" id="auth_help" class="bp-label-help" title="授权说明">授权状态：</label>
             <select id="auth" disabled>
               <option value="0">未授权</option>
               <option value="1">已授权</option>
@@ -95,110 +91,95 @@
             <a class="setting-context" href="javascript:;" id="show_login">扫码授权</a>
             <a class="setting-context" href="javascript:;" id="show_login_2">网页授权</a>
             <a class="setting-context" href="javascript:;" id="show_logout">取消授权</a>
-            <a class="setting-context" href="javascript:;" id="show_login_help">授权说明</a>
           </div>
         </div>
         <!-- 2. 下载设置 -->
         <div class="tab-panel" data-id="download">
           <div style="margin: 2% 0">
-            <label for="filename_template">文件名模板：</label>
+            <label for="filename_template" class="bp-label-help" title="支持 {default} 原文件名、{title} 视频/合集总标题、{part} 分P/单集标题、{p} 序号、{total} 总数、{bvid}、{aid}、{cid}、{epid}。示例：{p:03} 补零为 001。无需填写扩展名；非法字符替换为下划线，缺失字段留空，未知占位符原样保留。批量下载建议包含 {p} 或 {cid}，避免重名。">文件名模板：</label>
             <input id="filename_template" placeholder="留空沿用原命名，例如 {title} P{p:03} {part} [{cid}]" style="width: 70%" />
-            <span class="bp-help">
-              <a href="javascript:;" id="show_filename_help" class="bp-help-icon" aria-label="点击查看文件名模板完整说明">?</a>
-              <span class="bp-help-pop">{{filename_template_help}}</span>
-            </span>
           </div>
           <!-- RPC参数 -->
           <div style="margin: 2% 0">
-            <label>RPC下载目录：</label>
+            <label for="rpc_dir" class="bp-label-help" title="留空使用 RPC 软件的默认下载目录">RPC下载目录：</label>
             <input id="rpc_dir" placeholder="留空使用默认目录" style="width: 70%" />
           </div>
           <div style="margin: 2% 0">
-            <label>AriaNg下载目录：</label>
+            <label for="ariang_dir" class="bp-label-help" title="留空使用 AriaNg 的默认下载目录">AriaNg下载目录：</label>
             <input id="ariang_dir" placeholder="留空使用默认目录" style="width: 70%" />
           </div>
           <!-- Aria2参数 -->
           <div style="margin: 2% 0">
-            <span>[Aria2参数]</span><br />
-            <label>最大连接：</label>
+            <span style="color: #555; font-size: 13px; font-weight: 500; padding-bottom: 4px;">[Aria2参数]</span><br />
+            <label for="aria2c_connection_level" class="bp-label-help" title="档位 1：最大并发下载任务数 1，单任务对单个服务器的最大连接数 5；档位 8：最大并发下载任务数 16，单任务对单个服务器的最大连接数 8；档位 16：最大并发下载任务数 32，单任务对单个服务器的最大连接数 16。分别对应 --max-concurrent-downloads 和 --max-connection-per-server">最大连接：</label>
             <select id="aria2c_connection_level">
               <option value="min">1</option>
               <option value="mid">8</option>
               <option value="max">16</option>
             </select>&nbsp;&nbsp;&nbsp;&nbsp;
-            <label>附加参数：</label>
-            <input id="aria2c_addition_parameters" placeholder="见Aria2c文档" style="width: 40%" /><br />
-            <small>说明：用于配置Aria2命令下载方式的参数</small>
+            <label for="aria2c_addition_parameters" class="bp-label-help" title="追加到 aria2c 命令末尾的额外参数，例如限速、代理等">附加参数：</label>
+            <input id="aria2c_addition_parameters" placeholder="见Aria2c文档" style="width: 40%" />
           </div>
           <!-- API下载参数 -->
           <div style="margin: 2% 0">
-            <span>API下载参数 [ 接口 | 密钥 ]</span> <a class="setting-context" target="_blank"
-              href="https://github.com/injahow/idm-agent">参考IDM-Agent</a><br />
-            <input id="download_api" placeholder="自定义API下载接口" style="width: 40%" /> |
-            <input id="download_api_secret" style="width: 30%; color: transparent;" onFocus="this.style.color='black';"
-              onBlur="this.style.color='transparent';" /><br />
-            <small>说明：接口为API下载方式请求地址，密钥用于服务端校验参数签名</small>
+            <span class="bp-label-help" title="接口是自定义下载服务的 API 地址；密钥可选，用于服务端校验请求签名" style="color: #555; font-size: 13px; font-weight: 500; padding-bottom: 4px;">[API下载参数]</span>
+            <a class="setting-context" target="_blank" href="https://github.com/injahow/idm-agent">参考IDM-Agent</a><br />
+            <label for="download_api" class="bp-label-help" title="接收下载任务的 API 地址" style="min-width: 0;">接口：</label>
+            <input id="download_api" placeholder="自定义API下载接口" style="width: 40%" />&nbsp;&nbsp;&nbsp;&nbsp;
+            <label for="download_api_secret" class="bp-label-help" title="可选，用于服务端校验请求签名；留空则不签名" style="min-width: 0;">密钥：</label>
+            <input id="download_api_secret" style="width: 22%; color: transparent;" onFocus="this.style.color='black';"
+              onBlur="this.style.color='transparent';" />
           </div>
 
           <div style="margin: 2% 0">
-            <label>提示启动Motrix：</label>
-            <select id="show_motrix_confirm">
-              <option value="0">关闭</option>
-              <option value="1">开启</option>
-            </select>&nbsp;&nbsp;&nbsp;&nbsp;
-            <label>自动启动Motrix：</label>
-              <select id="show_motrix_confirm_open_auto">
-                <option value="0">关闭</option>
-                <option value="1">开启</option>
-              </select>
-            <small>说明：使用RPC（POST）请求下载时，支持弹窗提示是否启动Motrix；不再弹窗提示，自动启动Motrix</small>
-          </div>
-
-          <div style="margin: 2% 0">
-            <label>自动滚动加载：</label>
+            <label for="video_list_auto_scroll_load" class="bp-label-help" title="批量下载时自动滚动播放列表，触发懒加载以获取完整视频列表">自动滚动加载：</label>
             <select id="video_list_auto_scroll_load">
               <option value="0">关闭</option>
               <option value="1">开启</option>
             </select>
-            <small>说明：批量下载时，自动滚动播放列表触发更新，获取完整视频列表信息</small>
           </div>
 
         </div>
         <!-- 3. 其他设置 -->
         <div class="tab-panel" data-id="other" style="display:none;">
           <div style="margin: 2% 0">
-            <label>强制换源：</label>
+            <label for="replace_force" class="bp-label-help" title="使用请求到的视频地址在 DPlayer 播放">强制换源：</label>
             <select id="replace_force">
               <option value="0">关闭</option>
               <option value="1">开启</option>
             </select>&nbsp;&nbsp;&nbsp;&nbsp;
-            <label>弹幕速度：</label>
+            <label for="danmaku_speed" class="bp-label-help" title="弹幕滑过 DPlayer 的时间（秒）">弹幕速度：</label>
             <input id="danmaku_speed" style="width: 10%" /> s&nbsp;&nbsp;&nbsp;&nbsp;
-            <label>弹幕字号：</label>
-            <input id="danmaku_fontsize" style="width: 10%" /> px&nbsp;&nbsp;&nbsp;&nbsp;
-            <small>说明：使用请求到的视频地址在DPlayer进行播放；弹幕速度为弹幕滑过DPlayer的时间</small>
+            <label for="danmaku_fontsize" class="bp-label-help" title="DPlayer 弹幕字号（px）">弹幕字号：</label>
+            <input id="danmaku_fontsize" style="width: 10%" /> px
           </div>
 
-          <div style="margin: 2% 0">
-            <label>UI超时时间：</label>
-            <input id="show_ui_timeout" style="width: 10%"> s
-            <small>说明：脚本初始化时，超时没有正常显示UI的检查时间，数值填写正整数</small>
-          </div>
-          <div style="margin: 2% 0">
-            <label>UI加载提示：</label>
+          <div style="margin: 2% 0; white-space: nowrap;">
+            <label for="show_ui_timeout" class="bp-label-help" title="脚本等待工具栏出现的超时时间（秒，正整数），超时后按“加载提示”处理">UI超时时间：</label>
+            <input id="show_ui_timeout" style="width: 52px"> s&nbsp;&nbsp;&nbsp;&nbsp;
+            <label for="show_ui_confirm" class="bp-label-help" title="UI 异常时弹窗提示是否手动加载">UI加载提示：</label>
             <select id="show_ui_confirm">
               <option value="0">关闭</option>
               <option value="1">开启</option>
-            </select>
-            <small>说明：脚本初始化UI时，如果检测到页面异常会进行弹窗提示是否手动加载</small>
-          </div>
-          <div style="margin: 2% 0">
-            <label>UI强制加载：</label>
+            </select>&nbsp;&nbsp;&nbsp;&nbsp;
+            <label for="show_ui_confirm_load_force" class="bp-label-help" title="超时后直接加载工具栏，可能导致页面异常">UI强制加载：</label>
             <select id="show_ui_confirm_load_force">
               <option value="0">关闭</option>
               <option value="1">开启</option>
             </select>
-            <small>说明：启用UI加载超时弹窗时，自动确认强制加载UI，可能导致页面异常</small>
+          </div>
+
+          <div style="margin: 2% 0">
+            <label for="show_motrix_confirm" class="bp-label-help" title="使用 RPC 下载时弹窗提示是否启动 Motrix">提示启动Motrix：</label>
+            <select id="show_motrix_confirm">
+              <option value="0">关闭</option>
+              <option value="1">开启</option>
+            </select>&nbsp;&nbsp;&nbsp;&nbsp;
+            <label for="show_motrix_confirm_open_auto" class="bp-label-help" title="前提：使用 RPC 下载并开启“提示启动Motrix”；检测到 Motrix 未运行时不弹窗，直接尝试启动">自动启动Motrix：</label>
+            <select id="show_motrix_confirm_open_auto">
+              <option value="0">关闭</option>
+              <option value="1">开启</option>
+            </select>
           </div>
 
         </div>
@@ -209,7 +190,7 @@
       </div>
     </div>
     <!-- 3.保存按钮 -->
-    <div style="text-align: right; margin-top: 20px;">
+    <div class="config-footer" style="text-align: right; margin-top: 20px;">
       <button class="setting-button" id="save_config">确定</button>
     </div>
   </div>
@@ -229,6 +210,8 @@
 
     #bp_config .config-bg {
       position: absolute;
+      display: flex;
+      flex-direction: column;
       background: rgb(255, 255, 255);
       border-radius: 10px;
       padding: 20px;
@@ -238,9 +221,28 @@
       width: 700px;
       max-width: 90vw;
       max-height: 90vh;
-      overflow: auto;
+      overflow: hidden;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
       z-index: 10001;
+    }
+
+    #bp_config .config-header {
+      flex: 0 0 auto;
+    }
+
+    #bp_config .config-body {
+      flex: 1 1 auto;
+      min-height: 340px;
+      max-height: calc(90vh - 160px);
+      overflow: hidden;
+    }
+
+    #bp_config #tab-content {
+      min-height: 0;
+    }
+
+    #bp_config .config-footer {
+      flex: 0 0 auto;
     }
 
     #bp_config .config-mark {
@@ -287,7 +289,6 @@
       color: #333;
       text-decoration: none;
       font-weight: 500;
-      transition: all 0.2s;
     }
 
     #bp_config .tab-link:hover {
@@ -299,72 +300,13 @@
       color: white;
     }
 
-    /* 帮助信息 */
-    #bp_config .bp-help {
-      position: relative;
-      display: inline-block;
-      margin-left: 6px;
-      vertical-align: middle;
+    /* 设置项帮助 */
+    #bp_config .bp-label-help {
+      cursor: help;
     }
 
-    #bp_config .bp-help-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #1e90ff;
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    #bp_config .bp-help-icon:hover {
-      background: #5599ff;
-    }
-
-    #bp_config .bp-help-pop {
-      display: none;
-      position: absolute;
-      top: calc(100% + 6px);
-      right: 0;
-      width: 340px;
-      max-width: 70vw;
-      padding: 10px 12px;
-      background: #fff;
-      border: 1px solid #e5e9ef;
-      border-radius: 6px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-      color: #333;
-      font-size: 12px;
-      font-weight: normal;
-      line-height: 1.7;
-      white-space: normal;
-      z-index: 10002;
-    }
-
-    #bp_config .bp-help-pop::before {
-      content: '';
-      position: absolute;
-      top: -7px;
-      right: 0;
-      left: 0;
-      height: 7px;
-    }
-
-    #bp_config .bp-help:hover .bp-help-pop {
-      display: block;
-    }
-
-    /* 小提示文字 */
-    #bp_config small {
-      color: #666;
-      font-size: 12px;
-      margin-top: 4px;
-      display: block;
+    #bp_config .bp-label-help:hover {
+      color: #1e90ff;
     }
 
     /* 表单对齐 */

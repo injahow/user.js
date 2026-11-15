@@ -143,18 +143,21 @@ function video_download() {
             `aria2c "${video_url_2}" --out "${file_name_2}"`
         ].map(code => `${code} ${aria2c_header} ${aria2c_max_connection_parameters} ${config.aria2c_addition_parameters}`)
         const msg = '点击文本框即可复制下载命令！<br/><br/>' +
-            `视频：<br/><input id="aria2_code" value='${code}' onclick="bp_clip_btn('aria2_code')" style="width:100%;"></br></br>` +
-            (config.format === 'dash' ? `音频：<br/><input id="aria2_code_2" value='${code_2}' onclick="bp_clip_btn('aria2_code_2')" style="width:100%;"><br/><br/>` +
-                `全部：<br/><textarea id="aria2_code_all" onclick="bp_clip_btn('aria2_code_all')" style="min-width:100%;max-width:100%;min-height:100px;max-height:100px;">${code}\n${code_2}</textarea>` : '')
-        !window.bp_clip_btn && (window.bp_clip_btn = id => {
-            $(`#${id}`).select()
+            '视频：<br/><input id="aria2_code" style="width:100%;"><br/><br/>' +
+            (config.format === 'dash' ? '音频：<br/><input id="aria2_code_2" style="width:100%;"><br/><br/>' +
+                '全部：<br/><textarea id="aria2_code_all" style="min-width:100%;max-width:100%;min-height:100px;max-height:100px;"></textarea>' : '')
+        MessageBox.alert(msg)
+        $('#aria2_code').val(code)
+        $('#aria2_code_2').val(code_2)
+        $('#aria2_code_all').val(`${code}\n${code_2}`)
+        $('#aria2_code, #aria2_code_2, #aria2_code_all').on('click', function () {
+            this.select()
             if (document.execCommand('copy')) {
                 Message.success('复制成功')
             } else {
                 Message.warning('复制失败')
             }
         })
-        MessageBox.alert(msg)
     } else if (type === 'blob_merge') {
         const [video_url, video_url_2] = [
             $('#video_url').attr('href'),
@@ -194,26 +197,17 @@ function video_download_2() {
     }
 }
 
-let video_download_all_rpc_confirm = true
-
 function video_download_all() {
     user.lazyInit(true) // init
 
     if (config.request_type !== 'local' && !auth.hasAuth()) {
-        MessageBox.confirm('批量下载仅支持本地请求或授权用户使用RPC接口下载，是否进行授权？', () => {
+        MessageBox.confirm('批量下载仅支持本地请求或授权用户使用 RPC/AriaNg 下载，是否进行授权？', () => {
             auth.login()
         })
         return
     }
 
-    if (config.download_type === 'rpc' || !video_download_all_rpc_confirm) {
-        Download.download_all()
-    } else {
-        MessageBox.confirm('仅支持使用RPC接口批量下载，请确保RPC环境正常，是否继续？', () => {
-            Download.download_all()
-            video_download_all_rpc_confirm = false
-        })
-    }
+    Download.download_all()
 }
 
 function download_danmaku() {

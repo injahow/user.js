@@ -91,7 +91,7 @@ function get_quality() {
         _q_max = parseInt($('li.bpx-player-ctrl-quality-menu-item').attr('data-value') || _q_max)
     }
 
-    !_q_max && (_q_max = 80) && (console.error('video get quality max error'))
+    !_q_max && (_q_max = 80) && (console.warn('video get quality max error'))
     !_q && (_q = _q_max < 80 ? _q_max : 80)
 
     if (!user.isVIP()) {
