@@ -103,8 +103,10 @@
           <div style="margin: 2% 0">
             <label for="filename_template">文件名模板：</label>
             <input id="filename_template" placeholder="留空沿用原命名，例如 {title} P{p:03} {part} [{cid}]" style="width: 70%" />
-            <small>支持 {default} 原文件名、{title} 视频/合集总标题、{part} 分P/单集标题、{p} 序号、{total} 总数、{bvid}、{aid}、{cid}、{epid}。</small>
-            <small>例：{p:03} 补零为 001。无需填写扩展名；非法字符替换为下划线，缺失字段留空，未知占位符原样保留。批量下载建议包含 {p} 或 {cid}，避免重名。</small>
+            <span class="bp-help">
+              <a href="javascript:;" id="show_filename_help" class="bp-help-icon" aria-label="点击查看文件名模板完整说明">?</a>
+              <span class="bp-help-pop">{{filename_template_help}}</span>
+            </span>
           </div>
           <!-- RPC参数 -->
           <div style="margin: 2% 0">
@@ -295,6 +297,66 @@
     #bp_config .tab-link.active {
       background: #1e90ff;
       color: white;
+    }
+
+    /* 帮助信息 */
+    #bp_config .bp-help {
+      position: relative;
+      display: inline-block;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    #bp_config .bp-help-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #1e90ff;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    #bp_config .bp-help-icon:hover {
+      background: #5599ff;
+    }
+
+    #bp_config .bp-help-pop {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      width: 340px;
+      max-width: 70vw;
+      padding: 10px 12px;
+      background: #fff;
+      border: 1px solid #e5e9ef;
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      color: #333;
+      font-size: 12px;
+      font-weight: normal;
+      line-height: 1.7;
+      white-space: normal;
+      z-index: 10002;
+    }
+
+    #bp_config .bp-help-pop::before {
+      content: '';
+      position: absolute;
+      top: -7px;
+      right: 0;
+      left: 0;
+      height: 7px;
+    }
+
+    #bp_config .bp-help:hover .bp-help-pop {
+      display: block;
     }
 
     /* 小提示文字 */

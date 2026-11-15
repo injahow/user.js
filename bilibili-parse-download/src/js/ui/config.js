@@ -85,6 +85,15 @@ const videoQualityMap = {
 
 let help_clicked = false
 
+// 文件名模板，提示信息
+const filename_template_help =
+    '<b>文件名模板支持以下变量</b><br/>' +
+    '{default}：原文件名；{title}：视频/合集总标题；{part}：分P/单集标题；' +
+    '{p}：序号；{total}：总数；{bvid}、{aid}、{cid}、{epid}：对应 ID。<br/><br/>' +
+    '示例：{p:03} 会补零为 001。无需填写扩展名；非法字符会替换为下划线，' +
+    '缺失字段留空，未知占位符原样保留。<br/>' +
+    '批量下载建议包含 {p} 或 {cid}，避免重名。'
+
 const config_functions = {
     save_config() {
         let old_config
@@ -157,6 +166,9 @@ const config_functions = {
         $('#bp_config').css('opacity', 0)
         scroll.show()
     },
+    show_filename_help() {
+        MessageBox.alert(filename_template_help)
+    },
     reset_config() {
         for (const key in default_config) {
             config[key] = default_config[key]
@@ -222,19 +234,23 @@ function initConfig(el) {
     for (const k in hostMap) {
         options += `<option value="${k}">${hostMap[k]}</option>`
     }
-    config_html = config_html.replace('{{host_key_options}}', options)
+    // config_html 是 ESM 导入绑定，不能赋值；用局部变量拼接模板
+    let config_html_str = config_html.replace('{{host_key_options}}', options)
     // 注入 video_quality_options
     options = '<option value="0">与播放器相同</option>'
     for (const k in videoQualityMap) {
         options += `<option value="${k}">${videoQualityMap[k]}</option>`
     }
-    config_html = config_html.replace('{{video_quality_options}}', options)
+    config_html_str = config_html_str.replace('{{video_quality_options}}', options)
+    // 注入 filename_template_help
+    config_html_str = config_html_str.replace('{{filename_template_help}}', () => filename_template_help)
 
     if (el && !!$(el)[0]) {
-        $(el).append(config_html)
+        $(el).append(config_html_str)
     } else {
-        $('body').append(config_html)
+        $('body').append(config_html_str)
     }
+
     // ui事件
     const tabLinks = document.querySelectorAll('#bp_config .tab-link')
     const panels = document.querySelectorAll('#bp_config .tab-panel')

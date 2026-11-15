@@ -1,5 +1,6 @@
 import CacheFactory from "./cache"
 import { _ajax } from "./ajax"
+import { Message } from "../ui/message"
 
 const clazzMap = {}
 

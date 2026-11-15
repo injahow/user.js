@@ -10,7 +10,9 @@ const ready = (async () => {
     await videoModule.link(specifier => new vm.SourceTextModule(
         specifier === './cache'
             ? 'export default {}'
-            : 'export function _ajax() { throw new Error("Unexpected network request") }'
+            : specifier === '../ui/message'
+                ? 'export const Message = { warning() {} }'
+                : 'export function _ajax() { throw new Error("Unexpected network request") }'
     ))
     await videoModule.evaluate()
     return videoModule.namespace.Video

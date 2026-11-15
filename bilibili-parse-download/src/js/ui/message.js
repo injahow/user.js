@@ -1,5 +1,6 @@
 
 import { scroll } from './scroll'
+import { sanitizeHtml } from '../utils/html'
 import message_html from '../../html/message.html'
 
 function initMessage(el) {
@@ -16,11 +17,10 @@ function messageBox(ctx, type) {
     } else if (type === 'alert') {
         $('.message-box-btn button[name="cancel"]').hide()
     }
-    if (ctx.html) {
-        $('#message_box_context').html(`<div style="font-size:18px">${ctx.html}</div>`)
-    } else {
-        $('#message_box_context').html('<div style="font-size:18px">╰(￣▽￣)╮</div>')
-    }
+    const content = ctx.html ? sanitizeHtml(ctx.html) : '╰(￣▽￣)╮'
+    $('#message_box_context').empty().append(
+        $('<div>').css('font-size', '18px').html(content)
+    )
     scroll.hide()
     $('#message_box').show()
     $('#message_box').animate({
@@ -57,7 +57,7 @@ let id = 0
 function message(html, type) {
     console.info(`[Message] ${type} : ${html}`)
     id += 1
-    messageEnQueue(`<div id="message_${id}" class="message message-${type}"><div class="message-context"><p><strong>${type}：</strong></p><p>${html}</p></div></div>`, id)
+    messageEnQueue(`<div id="message_${id}" class="message message-${type}"><div class="message-context"><p><strong>${type}：</strong></p><p>${sanitizeHtml(html)}</p></div></div>`, id)
     messageDeQueue(id, 3)
 }
 
