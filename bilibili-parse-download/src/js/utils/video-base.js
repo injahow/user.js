@@ -1,6 +1,7 @@
 import CacheFactory from "./cache"
 import { _ajax } from "./ajax"
 import { Message } from "../ui/message"
+import { biliPath } from "./common"
 
 const clazzMap = {}
 
@@ -333,7 +334,7 @@ class Bangumi extends VideoBase {
         bangumiCache.set('build', null)
 
         let main_title, sid, epid, epMap = {}
-        const pathname = location.pathname.toLowerCase()
+        const pathname = biliPath().toLowerCase()
         if (pathname.startsWith('/bangumi/play/ss')) {
             sid = pathname.match(/ss(\d+)/)
             sid = parseInt(sid[1])

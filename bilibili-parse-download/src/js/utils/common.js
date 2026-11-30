@@ -138,8 +138,25 @@ function getSignData(param, sec) {
     }
 }
 
+/**
+ * bilibili 多语言路径的语言前缀，如 /zh-Hans、/zh-Hant、/en-US
+ * 仅在后接已知业务路由时才剥离，避免误伤形如 /de/xxx 的普通路径
+ */
+const BILI_LANG_PREFIX_RE = /^\/(?:zh-Hans|zh-Hant|zh-CN|zh-TW|en-US|en-GB|ja|ko|es|fr|de|ru|pt|id|vi|th|ar)(?=\/(?:video|list|festival|bangumi|cheese)\/)/i
+
+/**
+ * 获取剥离语言前缀后的 bilibili 站点路径
+ * 例如 /zh-Hans/video/BV1xx411c7mD/ -> /video/BV1xx411c7mD/
+ * @returns {string} 以 / 开头的路径
+ */
+function biliPath() {
+    const pathname = location.pathname || '/'
+    return pathname.replace(BILI_LANG_PREFIX_RE, '') || '/'
+}
+
 export {
     toBlobURL,
+    biliPath,
     downloadBlob,
     downloadBlobURL,
     fetchFile,

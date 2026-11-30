@@ -1,5 +1,6 @@
 import { videoQualityMap } from '../ui/config-data'
 import { user } from '../user'
+import { biliPath } from './common'
 import { Bangumi, Cheese, Video, VideoBase, VideoFestival, VideoList } from './video-base'
 
 
@@ -11,8 +12,9 @@ function type() {
         bangumi: '/bangumi/play/', // ss / ep
         cheese: '/cheese/play/'
     }
+    const pathname = biliPath().toLowerCase()
     for (const key in routerMap) {
-        if (location.pathname.startsWith(routerMap[key])) {
+        if (pathname.startsWith(routerMap[key])) {
             return key
         }
     }
