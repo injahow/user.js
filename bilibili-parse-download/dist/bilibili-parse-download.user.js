@@ -18,6 +18,14 @@
 // @match         *://www.bilibili.com/bangumi/play/ss*
 // @match         *://www.bilibili.com/cheese/play/ep*
 // @match         *://www.bilibili.com/cheese/play/ss*
+// @match         *://www.bilibili.com/*/video/av*
+// @match         *://www.bilibili.com/*/video/BV*
+// @match         *://www.bilibili.com/*/list/*
+// @match         *://www.bilibili.com/*/festival/*
+// @match         *://www.bilibili.com/*/bangumi/play/ep*
+// @match         *://www.bilibili.com/*/bangumi/play/ss*
+// @match         *://www.bilibili.com/*/cheese/play/ep*
+// @match         *://www.bilibili.com/*/cheese/play/ss*
 // @require       https://static.hdslb.com/js/jquery.min.js
 // @icon          https://static.hdslb.com/images/favicon.ico
 // @compatible    chrome
@@ -1399,6 +1407,27 @@
             }).join("&")).concat(sec))
         });
     }
+    initLocal("jszip", "3.10.0", "jszip.min.js", function(w) {
+        return JSZip = w.JSZip;
+    }), initLocal("flv.js", "1.6.2", "flv.min.js", function(w) {
+        return w.flvjs;
+    }), initLocal("dplayer", "1.26.0", "DPlayer.min.js", function(w) {
+        return DPlayer = w.DPlayer;
+    }, function(script) {
+        return script.replace('"About author"', '"About DIYgod"');
+    }), initLocal("qrcodejs", "1.0.0", "qrcode.min.js", function(w) {
+        return QRCode = w.QRCode;
+    }), initLocal("blueimp-md5", "2.19.0", "js/md5.min.js", function(w) {
+        return md5 = w.md5;
+    }), initLocal("@ffmpeg/ffmpeg", "0.12.15", "dist/umd/ffmpeg.js", function(w) {
+        return FFmpegWASM = w.FFmpegWASM;
+    }, function(script) {
+        return script.replace("new URL(e.p+e.u(814),e.b)", "r.workerLoadURL");
+    });
+    var BILI_LANG_PREFIX_RE = /^\/(?:zh-Hans|zh-Hant|zh-CN|zh-TW|en-US|en-GB|ja|ko|es|fr|de|ru|pt|id|vi|th|ar)(?=\/(?:video|list|festival|bangumi|cheese)\/)/i;
+    function biliPath() {
+        return (location.pathname || "/").replace(BILI_LANG_PREFIX_RE, "") || "/";
+    }
     function auth_typeof(o) {
         return auth_typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o) {
             return typeof o;
@@ -1455,23 +1484,6 @@
         }(t, "string");
         return "symbol" == auth_typeof(i) ? i : i + "";
     }
-    initLocal("jszip", "3.10.0", "jszip.min.js", function(w) {
-        return JSZip = w.JSZip;
-    }), initLocal("flv.js", "1.6.2", "flv.min.js", function(w) {
-        return w.flvjs;
-    }), initLocal("dplayer", "1.26.0", "DPlayer.min.js", function(w) {
-        return DPlayer = w.DPlayer;
-    }, function(script) {
-        return script.replace('"About author"', '"About DIYgod"');
-    }), initLocal("qrcodejs", "1.0.0", "qrcode.min.js", function(w) {
-        return QRCode = w.QRCode;
-    }), initLocal("blueimp-md5", "2.19.0", "js/md5.min.js", function(w) {
-        return md5 = w.md5;
-    }), initLocal("@ffmpeg/ffmpeg", "0.12.15", "dist/umd/ffmpeg.js", function(w) {
-        return FFmpegWASM = w.FFmpegWASM;
-    }, function(script) {
-        return script.replace("new URL(e.p+e.u(814),e.b)", "r.workerLoadURL");
-    });
     var Auth = function() {
         function Auth() {
             !function auth_classCallCheck(a, n) {
@@ -2406,7 +2418,7 @@
                 var bangumiCache = cache.get("Bangumi");
                 if (location.href == bangumiCache.get("href") && bangumiCache.get("build")) return bangumiCache.get("build");
                 bangumiCache.set("build", null);
-                var main_title, sid, epid, epMap = {}, pathname = location.pathname.toLowerCase();
+                var main_title, sid, epid, epMap = {}, pathname = biliPath().toLowerCase();
                 pathname.startsWith("/bangumi/play/ss") ? (sid = pathname.match(/ss(\d+)/), sid = parseInt(sid[1])) : pathname.startsWith("/bangumi/play/ep") && (epid = pathname.match(/ep(\d+)/), 
                 epid = parseInt(epid[1]));
                 try {
@@ -2579,8 +2591,8 @@
             festival: "/festival/",
             bangumi: "/bangumi/play/",
             cheese: "/cheese/play/"
-        };
-        for (var key in routerMap) if (location.pathname.startsWith(routerMap[key])) return key;
+        }, pathname = biliPath().toLowerCase();
+        for (var key in routerMap) if (pathname.startsWith(routerMap[key])) return key;
         return "?";
     }
     var q_map = {
@@ -4843,7 +4855,7 @@
         function Main() {
             !function main_classCallCheck(a, n) {
                 if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function");
-            }(this, Main), console.log("\n".concat(" %c bilibili-parse-download.user.js v", "2.9.3", " ").concat("c23ed09", " %c https://github.com/injahow/user.js ", "\n", "\n"), "color: #fadfa3; background: #030307; padding:5px 0;", "background: #fadfa3; padding:5px 0;");
+            }(this, Main), console.log("\n".concat(" %c bilibili-parse-download.user.js v", "2.9.3", " ").concat("94ffca7", " %c https://github.com/injahow/user.js ", "\n", "\n"), "color: #fadfa3; background: #030307; padding:5px 0;", "background: #fadfa3; padding:5px 0;");
         }
         return function main_createClass(e, r, t) {
             return r && main_defineProperties(e.prototype, r), t && main_defineProperties(e, t), 

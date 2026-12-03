@@ -18,6 +18,14 @@
 // @match         *://www.bilibili.com/bangumi/play/ss*
 // @match         *://www.bilibili.com/cheese/play/ep*
 // @match         *://www.bilibili.com/cheese/play/ss*
+// @match         *://www.bilibili.com/*/video/av*
+// @match         *://www.bilibili.com/*/video/BV*
+// @match         *://www.bilibili.com/*/list/*
+// @match         *://www.bilibili.com/*/festival/*
+// @match         *://www.bilibili.com/*/bangumi/play/ep*
+// @match         *://www.bilibili.com/*/bangumi/play/ss*
+// @match         *://www.bilibili.com/*/cheese/play/ep*
+// @match         *://www.bilibili.com/*/cheese/play/ss*
 // @require       https://static.hdslb.com/js/jquery.min.js
 // @icon          https://static.hdslb.com/images/favicon.ico
 // @grant         none
@@ -1232,6 +1240,22 @@ function getSignData(param, sec) {
   });
 }
 
+/**
+ * bilibili 多语言路径的语言前缀，如 /zh-Hans、/zh-Hant、/en-US
+ * 仅在后接已知业务路由时才剥离，避免误伤形如 /de/xxx 的普通路径
+ */
+var BILI_LANG_PREFIX_RE = /^\/(?:zh-Hans|zh-Hant|zh-CN|zh-TW|en-US|en-GB|ja|ko|es|fr|de|ru|pt|id|vi|th|ar)(?=\/(?:video|list|festival|bangumi|cheese)\/)/i;
+
+/**
+ * 获取剥离语言前缀后的 bilibili 站点路径
+ * 例如 /zh-Hans/video/BV1xx411c7mD/ -> /video/BV1xx411c7mD/
+ * @returns {string} 以 / 开头的路径
+ */
+function biliPath() {
+  var pathname = location.pathname || '/';
+  return pathname.replace(BILI_LANG_PREFIX_RE, '') || '/';
+}
+
 ;// ./src/js/auth.js
 function auth_typeof(o) { "@babel/helpers - typeof"; return auth_typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, auth_typeof(o); }
 function auth_ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
@@ -1697,6 +1721,7 @@ function video_base_createClass(e, r, t) { return r && video_base_defineProperti
 function video_base_toPropertyKey(t) { var i = video_base_toPrimitive(t, "string"); return "symbol" == video_base_typeof(i) ? i : i + ""; }
 function video_base_toPrimitive(t, e) { if ("object" != video_base_typeof(t) || !t) return t; var r; if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) { var i = r.call(t, e || "default"); if ("object" != video_base_typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === e ? String : Number)(t); }
 ;
+
 
 
 var clazzMap = {};
@@ -2191,7 +2216,7 @@ var Bangumi = /*#__PURE__*/function (_VideoBase4) {
         sid,
         epid,
         epMap = {};
-      var pathname = location.pathname.toLowerCase();
+      var pathname = biliPath().toLowerCase();
       if (pathname.startsWith('/bangumi/play/ss')) {
         sid = pathname.match(/ss(\d+)/);
         sid = parseInt(sid[1]);
@@ -2445,6 +2470,7 @@ var Cheese = /*#__PURE__*/function (_VideoBase5) {
 
 
 
+
 function type() {
   var routerMap = {
     video: '/video/',
@@ -2454,8 +2480,9 @@ function type() {
     // ss / ep
     cheese: '/cheese/play/'
   };
+  var pathname = biliPath().toLowerCase();
   for (var key in routerMap) {
-    if (location.pathname.startsWith(routerMap[key])) {
+    if (pathname.startsWith(routerMap[key])) {
       return key;
     }
   }
@@ -5180,7 +5207,7 @@ var Main = /*#__PURE__*/function () {
   function Main() {
     main_classCallCheck(this, Main);
     /* global JS_VERSION GIT_HASH */
-    console.log('\n'.concat(" %c bilibili-parse-download.user.js v", "2.9.3", " ").concat("c23ed09", " %c https://github.com/injahow/user.js ", '\n', '\n'), 'color: #fadfa3; background: #030307; padding:5px 0;', 'background: #fadfa3; padding:5px 0;');
+    console.log('\n'.concat(" %c bilibili-parse-download.user.js v", "2.9.3", " ").concat("94ffca7", " %c https://github.com/injahow/user.js ", '\n', '\n'), 'color: #fadfa3; background: #030307; padding:5px 0;', 'background: #fadfa3; padding:5px 0;');
   }
   main_createClass(Main, [{
     key: "loadToolbar",

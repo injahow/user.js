@@ -12,7 +12,9 @@ const ready = (async () => {
             ? 'export default {}'
             : specifier === '../ui/message'
                 ? 'export const Message = { warning() {} }'
-                : 'export function _ajax() { throw new Error("Unexpected network request") }'
+                : specifier === './common'
+                    ? 'export function biliPath() { return "/video/BV-test" }'
+                    : 'export function _ajax() { throw new Error("Unexpected network request") }'
     ))
     await videoModule.evaluate()
     return videoModule.namespace.Video
